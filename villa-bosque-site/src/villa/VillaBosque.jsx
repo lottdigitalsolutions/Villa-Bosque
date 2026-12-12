@@ -4448,6 +4448,29 @@ export function template(v) {
                 </svg>
                 <span style={__css("font-size:16px;line-height:1.4;color:#2b1d17")}>{"Criação de animais"}</span>
               </div>
+              <div
+                style={__css(
+                  "display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:8px",
+                )}
+              >
+                <svg
+                  aria-hidden={"true"}
+                  width={"34"}
+                  height={"34"}
+                  viewBox={"0 0 24 24"}
+                  fill={"none"}
+                  stroke={"#7a2a21"}
+                  strokeWidth={"1.4"}
+                  strokeLinecap={"round"}
+                  strokeLinejoin={"round"}
+                >
+                  <path d={"M2.5 9.5a14 14 0 0 1 19 0"} />
+                  <path d={"M6 13a9 9 0 0 1 12 0"} />
+                  <path d={"M9.5 16.5a4.2 4.2 0 0 1 5 0"} />
+                  <circle cx={"12"} cy={"19.5"} r={".7"} fill={"#7a2a21"} />
+                </svg>
+                <span style={__css("font-size:16px;line-height:1.4;color:#2b1d17")}>{"Wifi"}</span>
+              </div>
             </div>
             <button
               type={"button"}
