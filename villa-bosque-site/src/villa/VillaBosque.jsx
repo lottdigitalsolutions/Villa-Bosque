@@ -1760,7 +1760,7 @@ class Component extends DCLogic {
     const im = sec.querySelector(".kb-end img");
     if (!im) return;
     const W = sec.offsetWidth || sec.getBoundingClientRect().width,
-      H = Math.max(84, Math.min(128, W * 0.085));
+      H = W < 640 ? Math.max(56, Math.min(76, W * 0.17)) : Math.max(84, Math.min(128, W * 0.085));
     im.style.height = H * 0.78 + "px";
     im.style.left = H * 0.08 + "px";
     return H;
@@ -1793,7 +1793,7 @@ class Component extends DCLogic {
     const items = [...sec.querySelectorAll(".kd-item")];
     const cordY = (cord.getBoundingClientRect().top - S.top) / zs + 0.75,
       wrapRight = (wrap.getBoundingClientRect().right - S.left) / zs;
-    const H = Math.max(84, Math.min(128, W * 0.085)),
+    const H = W < 640 ? Math.max(56, Math.min(76, W * 0.17)) : Math.max(84, Math.min(128, W * 0.085)),
       k = H / 300;
     for (const n in SP) {
       const q = SP[n];
@@ -2783,16 +2783,20 @@ class Component extends DCLogic {
       accDir: wide ? "row" : "column",
       accH: wide ? "clamp(460px,62vh,640px)" : "640px",
       galImgs: (() => {
-        const ar = typeof window !== "undefined" && window.innerHeight ? window.innerWidth / window.innerHeight : 1.6;
+        const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+        const ar = typeof window !== "undefined" && window.innerHeight ? vw / window.innerHeight : 1.6;
+        const mobile = vw < 768;
         const q = Math.min(1, this.state.galP / 0.775);
         return this.galSpec.map((g) => {
+          const wPct = mobile ? Math.min(54, g.w * 2.15) : g.w;
+          const xPct = mobile ? Math.max(2, Math.min(98 - wPct, g.x * 0.75)) : g.x;
           const top = g.st - q * 480;
-          const hvh = g.w * g.r * ar;
+          const hvh = wPct * g.r * ar;
           const cy = top + hvh / 2;
           const o = Math.min(1, Math.max(0.35, 1 - ((cy - 55) / 55) * 0.65));
           return {
-            x: g.x + "%",
-            w: g.w + "vw",
+            x: xPct + "%",
+            w: wPct + "vw",
             ratio: `1/${g.r}`,
             src: g.src,
             pos: g.pos,
@@ -2868,18 +2872,19 @@ class Component extends DCLogic {
       })(),
       cats: this.cats.map((c, i) => {
         const act = this.state.catActive === i,
-          on = this.state.lazerIn;
+          on = this.state.lazerIn,
+          show = !wide || act;
         return {
           name: c.name,
           count: c.photos.length,
-          flex: act ? 6 : 1,
+          flex: wide ? (act ? 6 : 1) : 1,
           bg: c.cover
             ? `url('/assets/${c.cover}') center / cover no-repeat`
             : "repeating-linear-gradient(135deg,#8c3a30 0 12px,#85342a 12px 24px)",
-          filter: act ? "brightness(1)" : "brightness(.82)",
-          scale: act ? "1" : "1.08",
-          labelO: act ? 1 : 0,
-          labelY: act ? "0" : "14px",
+          filter: show ? "brightness(1)" : "brightness(.82)",
+          scale: show ? "1" : "1.08",
+          labelO: show ? 1 : 0,
+          labelY: show ? "0" : "14px",
           o: on ? 1 : 0,
           tf: on ? "none" : "translateY(60px)",
           delay: (i * 0.12).toFixed(2) + "s",
@@ -3062,6 +3067,7 @@ export function template(v) {
           )}
         >
           <div
+            className={"vb-hd-in"}
             style={__css(
               "max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px",
             )}
@@ -3075,12 +3081,14 @@ export function template(v) {
             >
               <span
                 aria-hidden={"true"}
+                className={"vb-logo-sub"}
                 style={__css("font:300 10px 'Montserrat',sans-serif;letter-spacing:.5em;padding-left:.5em")}
               >
                 {"VILLA"}
               </span>
               <span
                 aria-hidden={"true"}
+                className={"vb-logo-main"}
                 style={__css(
                   "font-family:'IM Fell English',serif;font-size:32px;line-height:.95;letter-spacing:-.03em;margin-top:2px",
                 )}
@@ -3109,8 +3117,8 @@ export function template(v) {
                 </nav>
               </>
             ) : null}
-            <div style={__css("display:flex;align-items:center;gap:14px;flex:none;white-space:nowrap")}>
-              <div style={__css("display:flex;gap:2px;font:700 11px 'Courier Prime',monospace")}>
+            <div className={"vb-hd-act"} style={__css("display:flex;align-items:center;gap:14px;flex:none;white-space:nowrap")}>
+              <div className={"vb-langs"} style={__css("display:flex;gap:2px;font:700 11px 'Courier Prime',monospace")}>
                 {(Array.isArray(v.langs) ? v.langs : []).map((l, $index) => (
                   <React.Fragment key={$index}>
                     <span
@@ -3125,7 +3133,7 @@ export function template(v) {
                 ))}
               </div>
               <a
-                className={"shine"}
+                className={"shine vb-hd-cta"}
                 href={"#reserva"}
                 style={__css(
                   "background:#7a2a21;color:#f6eee4;font-size:13px;font-weight:600;padding:10px 18px;border-radius:0;text-decoration:none",
@@ -3146,6 +3154,7 @@ export function template(v) {
             style={__css("position:absolute;inset:0;background:linear-gradient(rgba(36,20,14,.58),rgba(36,20,14,.66))")}
           />
           <div
+            className={"vb-hero-in"}
             style={__css(
               "position:relative;width:100%;max-width:1000px;margin:0 auto;padding:clamp(64px,9vw,112px) 24px;display:flex;flex-direction:column;align-items:center;text-align:center",
             )}
@@ -3160,6 +3169,7 @@ export function template(v) {
             </span>
             <h1
               aria-label={"Villa Bosque"}
+              className={"vb-hero-h1"}
               style={__css(
                 "margin:clamp(2px,.6vw,8px) 0 0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(84px,15vw,192px);line-height:.95;letter-spacing:-.03em;color:#fbf3ea;display:flex;align-items:baseline",
               )}
@@ -3187,6 +3197,7 @@ export function template(v) {
               </svg>
             </div>
             <span
+              className={"vb-hero-loc"}
               style={__css(
                 "margin-top:clamp(20px,2.6vw,32px);font:300 clamp(13px,1.5vw,18px) 'Montserrat',sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fbf3ea",
               )}
@@ -3194,6 +3205,7 @@ export function template(v) {
               {"BARRA DE SANTO ANTÔNIO · ALAGOAS"}
             </span>
             <div
+              className={"vb-hero-btns"}
               style={__css(
                 "margin-top:clamp(28px,3.4vw,44px);display:flex;flex-wrap:wrap;justify-content:center;gap:14px",
               )}
@@ -3221,7 +3233,7 @@ export function template(v) {
           </div>
         </section>
         <section id={"sobre"} style={__css("scroll-margin-top:0;position:relative;height:198vh")}>
-          <div style={__css("position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden")}>
+          <div className={"vb-sobre-sticky"} style={__css("position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden")}>
             <div
               aria-hidden={"true"}
               style={__css(`position:absolute;inset:0;pointer-events:none;z-index:${v.leafZ ?? ""}`)}
@@ -3266,11 +3278,12 @@ export function template(v) {
               ))}
             </div>
             <div
+              className={"vb-sobre-in"}
               style={__css(
                 "position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:96px 24px 40px",
               )}
             >
-              <div style={__css("display:flex;flex-direction:column;gap:clamp(36px,5vw,72px)")}>
+              <div className={"vb-sobre-stack"} style={__css("display:flex;flex-direction:column;gap:clamp(36px,5vw,72px)")}>
                 <span
                   style={__css(
                     `font:700 13px 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a4f37;opacity:${v.aboutEyebrowO ?? ""};transition:opacity .4s ease-out`,
@@ -3281,6 +3294,7 @@ export function template(v) {
                 <h2
                   translate={"no"}
                   aria-label={v.aboutTitle}
+                  className={"vb-sobre-h2"}
                   style={__css(
                     "margin:0;max-width:1080px;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5.8vw,86px);line-height:1.04;letter-spacing:-.01em",
                   )}
@@ -3307,6 +3321,7 @@ export function template(v) {
                 <p
                   translate={"no"}
                   aria-label={v.aboutBody}
+                  className={"vb-sobre-p"}
                   style={__css(
                     "margin:0;align-self:flex-end;max-width:700px;font-family:'Courier Prime',monospace;font-size:clamp(17px,1.55vw,22px);line-height:1.65;text-wrap:pretty",
                   )}
@@ -3354,7 +3369,7 @@ export function template(v) {
                 {"Passe pelas categorias e clique em uma delas para ver todas as fotos, da área de lazer aos quartos."}
               </p>
             </div>
-            <div style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
+            <div className={"vb-acc"} style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
               {(Array.isArray(v.cats) ? v.cats : []).map((c, $index) => (
                 <React.Fragment key={$index}>
                   <button
@@ -3379,6 +3394,7 @@ export function template(v) {
                       )}
                     />
                     <span
+                      className={"vb-acc-label"}
                       style={__css(
                         `position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;color:#fbf3ea;opacity:${c.labelO ?? ""};transform:translateY(${c.labelY ?? ""});transition:opacity .5s ease .2s,transform .7s cubic-bezier(.16,1,.3,1) .15s;white-space:nowrap`,
                       )}
@@ -3406,6 +3422,7 @@ export function template(v) {
             </div>
             <button
               type={"button"}
+              className={"vb-all-btn"}
               onClick={v.openAll}
               style={__css(
                 "align-self:center;margin-top:clamp(8px,1.5vw,20px);display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-bottom:1px solid rgba(251,243,234,.55);padding:0 2px 12px;cursor:pointer;color:#fbf3ea;font:500 15px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase",
@@ -3959,6 +3976,7 @@ export function template(v) {
               </p>
             </div>
             <div
+              className={"vb-stats"}
               style={__css(
                 "width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:32px",
               )}
@@ -4162,6 +4180,7 @@ export function template(v) {
               </div>
             </div>
             <div
+              className={"vb-amenities"}
               style={__css(
                 "width:100%;border-top:1px solid rgba(122,42,33,.22);padding-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(36px,4vw,56px) 24px",
               )}
@@ -4622,7 +4641,7 @@ export function template(v) {
           </div>
         </section>
         <section id={"galeria"} style={__css("background:#ece3d6;scroll-margin-top:0;position:relative;height:420vh")}>
-          <div style={__css("position:sticky;top:0;height:100vh;overflow:hidden")}>
+          <div className={"vb-gal-sticky"} style={__css("position:sticky;top:0;height:100vh;overflow:hidden")}>
             <div
               style={__css(
                 `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:0 24px;z-index:7;pointer-events:none;opacity:${v.galLogoO ?? ""}`,
@@ -4644,6 +4663,7 @@ export function template(v) {
                 </span>
                 <span
                   aria-hidden={"true"}
+                  className={"vb-gal-logo-main"}
                   style={__css(
                     "margin-top:clamp(2px,.5vw,8px);font-family:'IM Fell English',serif;font-size:clamp(84px,13vw,180px);line-height:.95;letter-spacing:-.03em",
                   )}
@@ -4696,11 +4716,13 @@ export function template(v) {
               )}
             />
             <div
+              className={"vb-gal-end"}
               style={__css(
                 `position:absolute;inset:0;z-index:6;opacity:${v.gf.textO ?? ""};pointer-events:${v.gf.pe ?? ""};overflow:hidden;color:#fbf3ea;transition:opacity .6s ease-out`,
               )}
             >
               <span
+                className={"vb-gal-eyebrow"}
                 style={__css(
                   "position:absolute;left:clamp(20px,4vw,64px);top:clamp(96px,14vh,140px);font:300 13px 'Montserrat',sans-serif;letter-spacing:.32em;text-transform:uppercase",
                 )}
@@ -4708,6 +4730,7 @@ export function template(v) {
                 {"Villa Bosque"}
               </span>
               <div
+                className={"vb-gal-headline"}
                 style={__css(
                   "position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);display:flex;align-items:baseline;gap:clamp(32px,5vw,80px);white-space:nowrap;padding-left:clamp(20px,4vw,64px)",
                 )}
@@ -4721,6 +4744,7 @@ export function template(v) {
                 </h3>
               </div>
               <div
+                className={"vb-gal-meta"}
                 style={__css(
                   `position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:calc(50% + clamp(56px,7vw,110px));display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(251,243,234,.35);padding-top:12px;font:300 12px 'Montserrat',sans-serif;letter-spacing:.24em;text-transform:uppercase;transform:${v.gf.lineTf ?? ""};transform-origin:left;opacity:.9;transition:transform 1.2s cubic-bezier(.65,0,.35,1) .35s`,
                 )}
@@ -4729,6 +4753,7 @@ export function template(v) {
                 <span>{"400 m da praia"}</span>
               </div>
               <a
+                className={"vb-gal-cta"}
                 href={"#reserva"}
                 style={__css(
                   "position:absolute;right:clamp(20px,4vw,64px);bottom:clamp(28px,6vh,64px);border:1px solid rgba(251,243,234,.75);color:#fbf3ea;font:400 14px 'Montserrat',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:14px 26px;text-decoration:none",
@@ -5350,12 +5375,14 @@ export function template(v) {
               </p>
             </div>
             <div
+              className={"vb-cal-card"}
               style={__css(
                 "position:relative;width:100%;background:#fbf6ef;border:1px solid rgba(122,42,33,.12);padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) clamp(20px,2.4vw,28px);box-shadow:0 20px 50px rgba(43,29,23,.06)",
               )}
             >
               <button
                 type={"button"}
+                className={"vb-cal-prev"}
                 aria-label={"Mês anterior"}
                 onClick={v.prevMonth}
                 style={__css(
@@ -5366,6 +5393,7 @@ export function template(v) {
               </button>
               <button
                 type={"button"}
+                className={"vb-cal-next"}
                 aria-label={"Próximo mês"}
                 onClick={v.nextMonth}
                 style={__css(
@@ -5383,9 +5411,11 @@ export function template(v) {
                   <React.Fragment key={$index}>
                     <div style={__css("display:flex;flex-direction:column;gap:14px")}>
                       <div
+                        className={"vb-cal-head"}
                         style={__css("display:flex;flex-direction:column;align-items:center;gap:6px;min-height:58px")}
                       >
                         <div
+                          className={"vb-cal-title"}
                           style={__css(
                             "font-family:'IM Fell English',serif;font-size:26px;line-height:1.1;color:#2b1d17",
                           )}
@@ -5416,7 +5446,7 @@ export function template(v) {
                           </React.Fragment>
                         ))}
                       </div>
-                      <div style={__css("display:grid;grid-template-columns:repeat(7,1fr);gap:6px")}>
+                      <div className={"vb-cal-days"} style={__css("display:grid;grid-template-columns:repeat(7,1fr);gap:6px")}>
                         {(Array.isArray(m.cells) ? m.cells : []).map((c, $index) => (
                           <React.Fragment key={$index}>
                             <div
@@ -5435,11 +5465,12 @@ export function template(v) {
                 ))}
               </div>
               <div
+                className={"vb-cal-foot"}
                 style={__css(
                   "margin-top:clamp(24px,3vw,36px);border-top:1px solid rgba(122,42,33,.14);padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px",
                 )}
               >
-                <div style={__css("display:flex;gap:clamp(20px,3vw,40px)")}>
+                <div className={"vb-cal-summary"} style={__css("display:flex;gap:clamp(20px,3vw,40px)")}>
                   <div style={__css("display:flex;flex-direction:column;gap:4px")}>
                     <span
                       style={__css(
@@ -5477,7 +5508,7 @@ export function template(v) {
                     </span>
                   </div>
                 </div>
-                <div style={__css("display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px")}>
+                <div className={"vb-cal-actions"} style={__css("display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px")}>
                   <span style={__css("display:flex;align-items:center;gap:6px;font-size:13px;color:#4a3a32")}>
                     <span style={__css("width:12px;height:12px;border-radius:3px;background:#e8dccb")} />
                     {"Ocupado"}
@@ -5502,7 +5533,7 @@ export function template(v) {
                   {v.ready ? (
                     <>
                       <a
-                        className={"shine"}
+                        className={"shine vb-cal-cta"}
                         href={v.waLink}
                         target={"_blank"}
                         style={__css(
@@ -5517,6 +5548,7 @@ export function template(v) {
                   {v.notReady ? (
                     <>
                       <span
+                        className={"vb-cal-cta"}
                         aria-live={"polite"}
                         style={__css(
                           "display:inline-flex;align-items:center;gap:10px;background:#7a2a21;color:#fbf3ea;font:400 14px 'Montserrat',sans-serif;padding:13px 22px",
@@ -5550,6 +5582,7 @@ export function template(v) {
                   {"Quem já ficou"}
                 </span>
                 <h2
+                  className={"vb-rev-h2"}
                   style={__css(
                     "position:relative;margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.02em;color:#2b1d17;padding-right:30px",
                   )}
@@ -5558,11 +5591,13 @@ export function template(v) {
                 </h2>
               </div>
               <div
+                className={"vb-rating-card"}
                 style={__css(
                   "display:flex;align-items:center;gap:22px;background:#fbf6ef;border:1px solid rgba(122,42,33,.12);border-radius:14px;padding:20px 30px",
                 )}
               >
                 <span
+                  className={"vb-rating-num"}
                   style={__css(
                     "font-family:'IM Fell English',serif;font-size:60px;line-height:1;letter-spacing:-.02em;color:#7a2a21",
                   )}
@@ -5594,6 +5629,7 @@ export function template(v) {
                       <span style={__css("font:400 13px 'Montserrat',sans-serif;color:#6e5a4c")}>{"Airbnb"}</span>
                     </div>
                     <blockquote
+                      className={"vb-rev-quote"}
                       style={__css(
                         `margin:0;font-size:16px;line-height:1.75;color:#2b1d17;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${rv.clamp ?? ""};overflow:hidden;min-height:12.25em`,
                       )}
@@ -5757,6 +5793,7 @@ export function template(v) {
                   {"Localização"}
                 </span>
                 <h2
+                  className={"vb-loc-h2"}
                   style={__css(
                     "position:relative;margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.02em;color:#2b1d17;padding-right:30px",
                   )}
@@ -5788,6 +5825,7 @@ export function template(v) {
               </div>
             </div>
             <div
+              className={"vb-map-box"}
               style={__css(
                 "position:relative;aspect-ratio:2/1;min-height:300px;border:1px solid rgba(122,42,33,.14);overflow:hidden;background:#efe5d6",
               )}
@@ -5987,6 +6025,7 @@ export function template(v) {
                 </g>
               </svg>
               <a
+                className={"vb-map-btn"}
                 href={
                   "https://www.google.com/maps/place/Condom%C3%ADnio+Bosque+Rio+Mar+408/@-9.4206605,-35.5118513,19.79z/data=!4m15!1m8!3m7!1s0x70119d9ebd1e557:0xefcf7b6fadba4baf!2sR.+Ybiara,+Barra+de+Santo+Ant%C3%B4nio+-+AL,+57925-000!3b1!8m2!3d-9.4209175!4d-35.5082459!16s%2Fg%2F1ymsfkrj0!3m5!1s0x70119b9d27ae099:0x218426d7b9432e0c!8m2!3d-9.420595!4d-35.5119049!16s%2Fg%2F11b6hmbvr7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
                 }
@@ -6009,7 +6048,7 @@ export function template(v) {
                   "O endereço completo e as instruções de acesso ao condomínio são enviados após a confirmação da reserva."
                 }
               </p>
-              <div style={__css("display:flex;flex-wrap:wrap;gap:12px")}>
+              <div className={"vb-loc-btns"} style={__css("display:flex;flex-wrap:wrap;gap:12px")}>
                 <a
                   className={"shine"}
                   href={
@@ -6073,6 +6112,7 @@ export function template(v) {
                   <div style={__css("border-bottom:1px solid rgba(43,29,23,.2)")}>
                     <button
                       type={"button"}
+                      className={"vb-faq-btn"}
                       onClick={f.toggle}
                       style={__css(
                         "width:100%;background:none;border:0;font:inherit;color:#2b1d17;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;cursor:pointer;font-size:19px;font-weight:600",
@@ -6134,7 +6174,7 @@ export function template(v) {
                 {"Fotos da casa, dos coelhos e dos fins de tarde no litoral norte de Alagoas."}
               </p>
               <a
-                className={"shine"}
+                className={"shine vb-ig-btn"}
                 href={"https://www.instagram.com/casadepraia_maceio/"}
                 target={"_blank"}
                 rel={"noopener"}
@@ -6158,7 +6198,7 @@ export function template(v) {
                 {"Seguir no Instagram"}
               </a>
             </div>
-            <div style={__css("flex:1.4 1 420px;display:flex;flex-wrap:wrap;gap:18px")}>
+            <div className={"vb-ig-grid"} style={__css("flex:1.4 1 420px;display:flex;flex-wrap:wrap;gap:18px")}>
               <a
                 href={"https://www.instagram.com/p/Da-1N3GBku9/"}
                 target={"_blank"}
@@ -6308,7 +6348,7 @@ export function template(v) {
             <p style={__css("margin:0;max-width:520px;font-size:17px;line-height:1.6;color:#e3d7b8;text-wrap:pretty")}>
               {"Veja as datas livres e fale com a gente pelo WhatsApp."}
             </p>
-            <div style={__css("margin-top:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px")}>
+            <div className={"vb-cta-btns"} style={__css("margin-top:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px")}>
               <a
                 className={"shine"}
                 href={v.waContact}
@@ -6553,6 +6593,7 @@ export function template(v) {
             </nav>
           </div>
           <div
+            className={"vb-ft-bottom"}
             style={__css(
               "max-width:1240px;margin:0 auto;padding:22px 24px 30px;border-top:1px solid rgba(243,217,196,.2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;font:400 12px 'Montserrat',sans-serif;letter-spacing:.08em;color:#e3b48f",
             )}
@@ -6697,6 +6738,7 @@ export function template(v) {
                   </div>
                 </div>
                 <div
+                  className={"cat-main"}
                   style={__css(
                     `flex:2 1 460px;position:relative;min-height:clamp(280px,56vh,640px);background:${v.cat.mainBg ?? ""};transition:background-color .4s`,
                   )}
@@ -7613,6 +7655,7 @@ export function template(v) {
           </>
         ) : null}
         <a
+          className={"vb-wa-fab"}
           href={v.waContact}
           target={"_blank"}
           aria-label={"Falar no WhatsApp"}
