@@ -977,6 +977,7 @@ class Component extends DCLogic {
       else if (e.key === "ArrowLeft") this.stepPhoto(-1);
     };
     this.aboutP = 0;
+    this.aboutTitleShown = false;
     this.galP = 0;
     this._scDom = null;
     this.getScrollDom = () => {
@@ -987,6 +988,7 @@ class Component extends DCLogic {
         topo: document.getElementById("topo"),
         sobre,
         lazer: document.getElementById("lazer"),
+        accStage: document.querySelector(".vb-acc-stage"),
         gal,
         eyebrow: sobre ? sobre.querySelector("[data-about-eyebrow]") : null,
         words: sobre ? [...sobre.querySelectorAll("[data-about-word]")] : [],
@@ -1003,18 +1005,18 @@ class Component extends DCLogic {
     };
     this.applyAboutP = (p) => {
       const dom = this.getScrollDom();
-      if (dom.eyebrow) dom.eyebrow.style.opacity = Math.min(1, Math.max(0.3, p / 0.054)).toFixed(3);
+      const shown = !!this.aboutTitleShown;
+      if (dom.eyebrow) dom.eyebrow.style.opacity = shown ? "1" : "0.25";
       const wn = dom.words.length;
       for (let i = 0; i < wn; i++) {
-        const k = Math.min(1, Math.max(0, (p / 0.39) * (wn + 1) - i));
         const rgb = i >= wn - 3 ? "192,100,63" : "43,29,23";
         const st = dom.words[i].style;
-        st.color = `rgba(${rgb},${(0.1 + 0.9 * k).toFixed(3)})`;
-        st.transform = `translate3d(0,${((1 - k) * 105).toFixed(1)}%,0) rotate(${((1 - k) * 4).toFixed(2)}deg)`;
+        st.color = shown ? `rgba(${rgb},1)` : `rgba(${rgb},0.1)`;
+        st.transform = shown ? "translate3d(0,0,0) rotate(0deg)" : "translate3d(0,105%,0) rotate(4deg)";
       }
       const bn = dom.bodyWords.length,
         soft = 5,
-        q = (p - 0.435) / 0.52;
+        q = (p - 0.08) / 0.84;
       for (let i = 0; i < bn; i++) {
         const k = Math.min(1, Math.max(0, (q * (bn + soft) - i) / soft));
         dom.bodyWords[i].style.color = `rgba(74,58,50,${(0.14 + 0.86 * k).toFixed(3)})`;
@@ -1060,12 +1062,21 @@ class Component extends DCLogic {
       const s = window.scrollY > lim;
       const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let p = 1;
+      let titleChanged = false;
       if (dom.sobre && !reduce) {
         const r = dom.sobre.getBoundingClientRect(),
           vh = window.innerHeight;
+        const shouldShow = this.aboutTitleShown ? r.top < vh * 0.85 : r.top < vh * 0.55;
+        if (shouldShow !== this.aboutTitleShown) {
+          this.aboutTitleShown = shouldShow;
+          titleChanged = true;
+        }
         p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / Math.max(1, r.height - vh * 0.5)));
+      } else if (reduce && !this.aboutTitleShown) {
+        this.aboutTitleShown = true;
+        titleChanged = true;
       }
-      if (Math.abs(p - this.aboutP) > 0.002 || this.aboutP === 0) {
+      if (titleChanged || Math.abs(p - this.aboutP) > 0.002 || this.aboutP === 0) {
         this.aboutP = p;
         this.applyAboutP(p);
       }
@@ -1082,6 +1093,20 @@ class Component extends DCLogic {
       if (s !== this.state.scrolled) upd.scrolled = s;
       if (dom.lazer && !this.state.lazerIn && dom.lazer.getBoundingClientRect().top < window.innerHeight * 0.75)
         upd.lazerIn = true;
+      if (!this.state.wide && dom.accStage) {
+        if (this._accTapY !== undefined && Math.abs(window.scrollY - this._accTapY) > 30) {
+          this._accTapY = undefined;
+        }
+        if (this._accTapY === undefined) {
+          const rs = dom.accStage.getBoundingClientRect();
+          const vh = window.innerHeight || 700;
+          const stickyH = Math.min(680, Math.max(460, vh - 104));
+          const travel = Math.max(1, rs.height - stickyH);
+          const t = Math.min(1, Math.max(0, (76 - rs.top) / travel));
+          const idx = Math.min(this.cats.length - 1, Math.floor(t * this.cats.length));
+          if (idx !== this.state.catActive) upd.catActive = idx;
+        }
+      }
       if (Object.keys(upd).length) this.setState(upd);
     };
   }
@@ -2775,18 +2800,19 @@ class Component extends DCLogic {
           : lang === "ES"
             ? ["D", "L", "M", "X", "J", "V", "S"]
             : ["D", "S", "T", "Q", "Q", "S", "S"],
-      aboutEyebrowO: Math.min(1, Math.max(0.3, (this.aboutP || 0) / 0.054)).toFixed(3),
+      aboutEyebrowO: this.aboutTitleShown ? "1" : "0.25",
       aboutWords: this.tr(this.aboutTitle)
         .split(" ")
         .map((t, i, arr) => {
           const n = arr.length;
-          const k = Math.min(1, Math.max(0, ((this.aboutP || 0) / 0.39) * (n + 1) - i));
           const accent = i >= n - 3;
           const rgb = accent ? "192,100,63" : "43,29,23";
+          const shown = !!this.aboutTitleShown;
           return {
             t,
-            color: `rgba(${rgb},${(0.1 + 0.9 * k).toFixed(3)})`,
-            tf: `translate3d(0,${((1 - k) * 105).toFixed(1)}%,0) rotate(${((1 - k) * 4).toFixed(2)}deg)`,
+            delay: `${i * 35}ms`,
+            color: shown ? `rgba(${rgb},1)` : `rgba(${rgb},0.1)`,
+            tf: shown ? "translate3d(0,0,0) rotate(0deg)" : "translate3d(0,105%,0) rotate(4deg)",
           };
         }),
       aboutBodyWords: this.tr(this.aboutBody)
@@ -2794,7 +2820,7 @@ class Component extends DCLogic {
         .map((t, i, arr) => {
           const n = arr.length,
             soft = 5;
-          const q = ((this.aboutP || 0) - 0.435) / 0.52;
+          const q = ((this.aboutP || 0) - 0.08) / 0.84;
           const k = Math.min(1, Math.max(0, (q * (n + soft) - i) / soft));
           return { t, color: `rgba(74,58,50,${(0.14 + 0.86 * k).toFixed(3)})` };
         }),
@@ -2940,26 +2966,32 @@ class Component extends DCLogic {
       })(),
       cats: this.cats.map((c, i) => {
         const act = this.state.catActive === i,
-          on = this.state.lazerIn,
-          show = !wide || act;
+          on = this.state.lazerIn;
         return {
           name: c.name,
           count: c.photos.length,
-          flex: wide ? (act ? 6 : 1) : 1,
+          flex: act ? 6 : 1,
           bg: c.cover
             ? `url('/assets/${c.cover}') center / cover no-repeat`
             : "repeating-linear-gradient(135deg,#8c3a30 0 12px,#85342a 12px 24px)",
-          filter: show ? "brightness(1)" : "brightness(.82)",
-          scale: show ? "1" : "1.08",
-          labelO: show ? 1 : 0,
-          labelY: show ? "0" : "14px",
+          filter: act ? "brightness(1)" : "brightness(.82)",
+          scale: act ? "1" : "1.08",
+          labelO: act ? 1 : 0,
+          labelY: act ? "0" : "14px",
           o: on ? 1 : 0,
           tf: on ? "none" : "translateY(60px)",
           delay: (i * 0.12).toFixed(2) + "s",
           hover: () => {
-            if (this.state.catActive !== i) this.setState({ catActive: i });
+            if (wide && this.state.catActive !== i) this.setState({ catActive: i });
           },
-          open: () => this.openCat(i),
+          open: () => {
+            if (this.state.catActive !== i) {
+              this._accTapY = typeof window !== "undefined" ? window.scrollY : undefined;
+              this.setState({ catActive: i });
+              return;
+            }
+            this.openCat(i);
+          },
         };
       }),
       catOpen: this.state.catOpen,
@@ -3401,7 +3433,7 @@ export function template(v) {
                         <span
                           data-about-word={$index}
                           style={__css(
-                            `display:inline-block;color:${w.color ?? ""};transform:${w.tf ?? ""};will-change:transform`,
+                            `display:inline-block;color:${w.color ?? ""};transform:${w.tf ?? ""};will-change:transform;transition:transform .8s cubic-bezier(.16,1,.3,1) ${w.delay ?? "0ms"},color .6s ease-out ${w.delay ?? "0ms"}`,
                           )}
                         >
                           {__t(w.t)}
@@ -3461,7 +3493,8 @@ export function template(v) {
                 {"Passe pelas categorias e clique em uma delas para ver todas as fotos, da área de lazer aos quartos."}
               </p>
             </div>
-            <div className={"vb-acc"} style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
+            <div className={"vb-acc-stage"}>
+              <div className={"vb-acc"} style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
               {(Array.isArray(v.cats) ? v.cats : []).map((c, $index) => (
                 <React.Fragment key={$index}>
                   <button
@@ -3511,6 +3544,7 @@ export function template(v) {
                   </button>
                 </React.Fragment>
               ))}
+              </div>
             </div>
             <button
               type={"button"}

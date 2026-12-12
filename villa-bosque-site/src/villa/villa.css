@@ -13,33 +13,36 @@ html, body {
   height: 100svh !important;
 }
 
-/* Tablet e Mobile (< 900px): cards de categorias em grade legível sem depender de hover */
+/* Tablet e Mobile (< 900px): acordeão vertical sticky guiado pelo scroll (mesma animação do desktop) */
 @media (max-width: 899px) {
-  .vb-acc {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    height: auto !important;
-    gap: 12px !important;
+  .vb-acc-stage {
+    position: relative;
+    height: 220svh;
   }
-  .vb-acc > button.lz-anim {
-    flex: none !important;
-    aspect-ratio: 4 / 3;
-    min-height: 180px !important;
+  .vb-acc {
+    position: sticky !important;
+    top: 76px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: calc(100svh - 104px) !important;
+    max-height: 680px !important;
+    min-height: 460px !important;
+    gap: 8px !important;
   }
   .vb-acc-label {
-    left: 14px !important;
-    right: 14px !important;
-    bottom: 14px !important;
+    left: 16px !important;
+    right: 16px !important;
+    bottom: 16px !important;
     white-space: normal !important;
   }
   .vb-acc-label > span:first-child {
-    font-size: clamp(19px, 3.6vw, 24px) !important;
-    gap: 8px !important;
+    font-size: clamp(22px, 5vw, 28px) !important;
+    gap: 10px !important;
   }
   .vb-acc-label > span:last-child {
-    font-size: 10.5px !important;
-    letter-spacing: .12em !important;
-    padding-left: 10px !important;
+    font-size: 11px !important;
+    letter-spacing: .14em !important;
+    padding-left: 12px !important;
   }
 }
 
@@ -208,11 +211,17 @@ html, body {
     gap: 10px !important;
   }
 
-  /* Quartos: SVG decorativo discreto + grades 2 colunas */
+  /* Quartos: SVGs decorativos discretos (topo-esquerdo e inferior-direito) + grades 2 colunas */
   #quartos > svg.nat-sway {
     width: 130px !important;
-    top: -54px !important;
     opacity: .65;
+  }
+  #quartos > svg.nat-sway:first-of-type {
+    top: -54px !important;
+  }
+  #quartos > svg.nat-sway:last-of-type {
+    top: auto !important;
+    bottom: -44px !important;
   }
   .vb-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -418,13 +427,4 @@ html, body {
   }
 }
 
-/* Telas bem estreitas (<= 420px): categorias em 1 coluna panorâmica */
-@media (max-width: 420px) {
-  .vb-acc {
-    grid-template-columns: 1fr !important;
-  }
-  .vb-acc > button.lz-anim {
-    aspect-ratio: 16 / 10;
-    min-height: 165px !important;
-  }
-}
+
