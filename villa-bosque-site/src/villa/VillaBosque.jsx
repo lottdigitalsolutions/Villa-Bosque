@@ -2,7 +2,7 @@
 // Gerado a partir do protótipo (Claude Design): a lógica é a mesma classe do protótipo
 // e o template foi convertido para JSX. Edite aqui normalmente.
 import React from "react";
-import { DCLogic, __t, __css } from "./dc-runtime.js";
+import { DCLogic, __t, __css } from "./dc-runtime.jsx";
 
 class Component extends DCLogic {
   constructor(p) {

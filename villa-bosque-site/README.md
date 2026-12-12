@@ -28,7 +28,7 @@ villa-bosque/index.html     página da Villa Bosque
 src/villa/main.jsx          ponto de entrada
 src/villa/VillaBosque.jsx   lógica (classe Component) + template JSX da página
 src/villa/villa.css         estilos globais da página
-src/villa/dc-runtime.js     base que liga a lógica ao template
+src/villa/dc-runtime.jsx    base que liga a lógica ao template
 public/assets/              fotos (WebP), vídeo e imagens da CasaBelga
 ```
 
@@ -37,7 +37,7 @@ public/assets/              fotos (WebP), vídeo e imagens da CasaBelga
 - `class Component extends DCLogic`: estado, galeria, calendário, traduções (`this.I18N`), animação do coelho, guia do hóspede etc. O `renderVals()` devolve os valores que o template usa.
 - `template(v)`: o HTML da página em JSX. Valores dinâmicos vêm de `v.algumaCoisa`.
 - Os estilos inline do protótipo foram mantidos como texto (`__css("...")`) para ficar idêntico ao protótipo.
-- `setState` é síncrono como no protótipo (`dc-runtime.js`), então a lógica funciona sem adaptações.
+- `setState` é síncrono como no protótipo (`dc-runtime.jsx`), então a lógica funciona sem adaptações.
 
 ## Antes de publicar
 

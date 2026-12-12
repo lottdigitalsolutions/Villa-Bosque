@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import Logic, { template, defaultProps } from "./VillaBosque.jsx";
-import { createPage } from "./dc-runtime.js";
+import { createPage } from "./dc-runtime.jsx";
 import "./villa.css";
 
 const VillaBosque = createPage(Logic, template, defaultProps);
