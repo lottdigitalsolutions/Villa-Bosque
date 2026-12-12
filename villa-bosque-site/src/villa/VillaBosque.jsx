@@ -972,51 +972,112 @@ class Component extends DCLogic {
       else if (e.key === "ArrowRight") this.stepPhoto(1);
       else if (e.key === "ArrowLeft") this.stepPhoto(-1);
     };
+    this.aboutP = 0;
+    this.galP = 0;
+    this._scDom = null;
+    this.getScrollDom = () => {
+      if (this._scDom && this._scDom.sobre && this._scDom.sobre.isConnected) return this._scDom;
+      const sobre = document.getElementById("sobre");
+      const gal = document.getElementById("galeria");
+      this._scDom = {
+        topo: document.getElementById("topo"),
+        sobre,
+        lazer: document.getElementById("lazer"),
+        gal,
+        eyebrow: sobre ? sobre.querySelector("[data-about-eyebrow]") : null,
+        words: sobre ? [...sobre.querySelectorAll("[data-about-word]")] : [],
+        bodyWords: sobre ? [...sobre.querySelectorAll("[data-about-body]")] : [],
+        galLogo: gal ? gal.querySelector("[data-gal-logo]") : null,
+        galImgs: gal ? [...gal.querySelectorAll("[data-gal-img]")] : [],
+        galBg: gal ? gal.querySelector("[data-gal-bg]") : null,
+        galDim: gal ? gal.querySelector("[data-gal-dim]") : null,
+        galEnd: gal ? gal.querySelector(".vb-gal-end") : null,
+        galTitle: gal ? gal.querySelector("[data-gal-title]") : null,
+        galMeta: gal ? gal.querySelector(".vb-gal-meta") : null,
+      };
+      return this._scDom;
+    };
+    this.applyAboutP = (p) => {
+      const dom = this.getScrollDom();
+      if (dom.eyebrow) dom.eyebrow.style.opacity = Math.min(1, Math.max(0.3, p / 0.054)).toFixed(3);
+      const wn = dom.words.length;
+      for (let i = 0; i < wn; i++) {
+        const k = Math.min(1, Math.max(0, (p / 0.39) * (wn + 1) - i));
+        const rgb = i >= wn - 3 ? "192,100,63" : "43,29,23";
+        const st = dom.words[i].style;
+        st.color = `rgba(${rgb},${(0.1 + 0.9 * k).toFixed(3)})`;
+        st.transform = `translate3d(0,${((1 - k) * 105).toFixed(1)}%,0) rotate(${((1 - k) * 4).toFixed(2)}deg)`;
+      }
+      const bn = dom.bodyWords.length,
+        soft = 5,
+        q = (p - 0.435) / 0.52;
+      for (let i = 0; i < bn; i++) {
+        const k = Math.min(1, Math.max(0, (q * (bn + soft) - i) / soft));
+        dom.bodyWords[i].style.color = `rgba(74,58,50,${(0.14 + 0.86 * k).toFixed(3)})`;
+      }
+    };
+    this.applyGalP = (gp) => {
+      const dom = this.getScrollDom();
+      const vw = window.innerWidth || 1280,
+        vh = window.innerHeight || 800,
+        ar = vw / vh,
+        mobile = vw < 768;
+      const q = Math.min(1, gp / 0.775);
+      if (dom.galLogo) dom.galLogo.style.opacity = Math.min(1, Math.max(0, 1 - (gp - 0.3) / 0.25)).toFixed(3);
+      for (let i = 0; i < this.galSpec.length; i++) {
+        const el = dom.galImgs[i];
+        if (!el) continue;
+        const g = this.galSpec[i];
+        const wPct = mobile ? Math.min(54, g.w * 2.15) : g.w;
+        const top = g.st - q * 480;
+        const cy = top + (wPct * g.r * ar) / 2;
+        const o = Math.min(1, Math.max(0.35, 1 - ((cy - 55) / 55) * 0.65));
+        el.style.opacity = o.toFixed(3);
+        el.style.transform = `translate3d(0,${top.toFixed(2)}vh,0)`;
+      }
+      const cl = (v) => Math.min(1, Math.max(0, v));
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const ty = Math.max(0, 331 - (gp / 0.775) * 480);
+      const e = ease(cl((gp - 0.625) / 0.275));
+      const sc = 0.34 + 0.66 * e;
+      const on = e >= 0.995;
+      if (dom.galBg) dom.galBg.style.transform = `translate3d(0,${ty.toFixed(2)}vh,0) scale(${sc.toFixed(4)})`;
+      if (dom.galDim) dom.galDim.style.opacity = e.toFixed(3);
+      if (dom.galEnd) {
+        dom.galEnd.style.opacity = on ? "1" : "0";
+        dom.galEnd.style.pointerEvents = on ? "auto" : "none";
+      }
+      if (dom.galTitle) dom.galTitle.style.transform = on ? "translateX(0)" : "translateX(-60vw)";
+      if (dom.galMeta) dom.galMeta.style.transform = on ? "scaleX(1)" : "scaleX(0)";
+    };
     this.onScroll = () => {
-      const h = document.getElementById("topo");
-      const lim = (h ? h.offsetHeight : 600) - 80;
+      const dom = this.getScrollDom();
+      const lim = (dom.topo ? dom.topo.offsetHeight : 600) - 80;
       const s = window.scrollY > lim;
-      const a = document.getElementById("sobre");
-      let p = 1;
       const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (a && !reduce) {
-        const r = a.getBoundingClientRect(),
+      let p = 1;
+      if (dom.sobre && !reduce) {
+        const r = dom.sobre.getBoundingClientRect(),
           vh = window.innerHeight;
         p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / Math.max(1, r.height - vh * 0.5)));
       }
-      const upd = {};
-      if (s !== this.state.scrolled) upd.scrolled = s;
-      const cta = document.getElementById("chamada");
-      if (cta) {
-        const rc = cta.getBoundingClientRect();
-        const inC = rc.top < window.innerHeight * 0.65 && rc.bottom > 0;
-        if (inC && !this.ctaIn) upd.ctaRun = this.state.ctaRun + 1;
-        this.ctaIn = inC;
+      if (Math.abs(p - this.aboutP) > 0.002 || this.aboutP === 0) {
+        this.aboutP = p;
+        this.applyAboutP(p);
       }
-      const rba = document.querySelector(".rb-area");
-      if (rba) {
-        const rr = rba.getBoundingClientRect();
-        const inV = rr.top < window.innerHeight * 0.7 && rr.bottom > 0;
-        if (inV && !this.rbIn) upd.rbRun = this.state.rbRun + 1;
-        this.rbIn = inV;
-      }
-      const gl = document.getElementById("galeria");
-      if (gl) {
-        const rg = gl.getBoundingClientRect(),
+      if (dom.gal) {
+        const rg = dom.gal.getBoundingClientRect(),
           vhg = window.innerHeight;
         const gp = Math.min(1, Math.max(0, -rg.top / Math.max(1, rg.height - vhg)));
-        if (Math.abs(gp - this.state.galP) > 0.0015) upd.galP = gp;
+        if (Math.abs(gp - this.galP) > 0.0015 || this.galP === 0) {
+          this.galP = gp;
+          this.applyGalP(gp);
+        }
       }
-      const lz = document.getElementById("lazer");
-      if (lz && !this.state.lazerIn && lz.getBoundingClientRect().top < window.innerHeight * 0.75) upd.lazerIn = true;
-      if (a) {
-        const r2 = a.getBoundingClientRect(),
-          vh2 = window.innerHeight;
-        const inView = r2.top < vh2 * 0.6 && r2.bottom > vh2 * 0.4;
-        if (inView && !this.aboutIn) upd.gust = this.state.gust + 1;
-        this.aboutIn = inView;
-      }
-      if (Math.abs(p - this.state.aboutP) > 0.002) upd.aboutP = p;
+      const upd = {};
+      if (s !== this.state.scrolled) upd.scrolled = s;
+      if (dom.lazer && !this.state.lazerIn && dom.lazer.getBoundingClientRect().top < window.innerHeight * 0.75)
+        upd.lazerIn = true;
       if (Object.keys(upd).length) this.setState(upd);
     };
   }
@@ -1085,7 +1146,7 @@ class Component extends DCLogic {
   setupI18n() {
     if (typeof MutationObserver === "undefined" || this.i18nObs) return;
     this.i18nObs = new MutationObserver((muts) => {
-      if (this.i18nBusy) return;
+      if (this.i18nBusy || this.state.lang === "PT") return;
       this.i18nBusy = true;
       try {
         const lang = this.state.lang;
@@ -1645,25 +1706,36 @@ class Component extends DCLogic {
         lx = 0,
         lt = 0,
         hover = false;
-      const setW = () => track.scrollWidth / 3;
+      let cachedSetW = track.scrollWidth / 3;
+      const updateSetW = () => {
+        cachedSetW = track.scrollWidth / 3;
+      };
+      this.kdResize = updateSetW;
+      window.addEventListener("resize", updateSetW);
+      let kdVisible = true;
       const wrapOff = () => {
-        const w = setW();
+        const w = cachedSetW;
         if (w > 0) {
           while (off <= -w) off += w;
           while (off > 0) off -= w;
         }
       };
       const tick = (t) => {
+        if (!kdVisible && !drag) {
+          this.kdRaf = 0;
+          return;
+        }
         const dt = Math.min(0.05, (t - last) / 1000);
         last = t;
         if (!drag) {
+          if (!cachedSetW) cachedSetW = track.scrollWidth / 3;
           const auto =
             reduce ||
             hover ||
             sec.classList.contains("kd-lbopen") ||
             (sec.classList.contains("kd-play") && !sec.classList.contains("kd-roll"))
               ? 0
-              : setW() / 60;
+              : cachedSetW / 60;
           if (Math.abs(vel) > 5) {
             off += vel * dt;
             vel *= Math.pow(0.04, dt);
@@ -1674,10 +1746,30 @@ class Component extends DCLogic {
         track.style.transform = "translate3d(" + off.toFixed(2) + "px,0,0)";
         this.kdRaf = requestAnimationFrame(tick);
       };
+      const startKdRaf = () => {
+        if (!this.kdRaf) {
+          last = performance.now();
+          this.kdRaf = requestAnimationFrame(tick);
+        }
+      };
+      if ("IntersectionObserver" in window) {
+        this.kdVisObs = new IntersectionObserver(
+          (es) => {
+            kdVisible = es[0].isIntersecting;
+            if (kdVisible) {
+              updateSetW();
+              startKdRaf();
+            }
+          },
+          { rootMargin: "200px 0px" },
+        );
+        this.kdVisObs.observe(sec);
+      }
       this.kdKick = (v) => {
         vel = v;
+        startKdRaf();
       };
-      this.kdRaf = requestAnimationFrame(tick);
+      startKdRaf();
       wrap.addEventListener("pointerenter", (e) => {
         if (e.pointerType === "mouse") hover = true;
       });
@@ -2246,53 +2338,7 @@ class Component extends DCLogic {
   setupSmooth() {
     if (typeof window === "undefined" || this.smOn) return;
     this.smOn = true;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const root = document.documentElement;
-    root.style.scrollBehavior = "auto";
-    let target = window.scrollY,
-      cur = window.scrollY,
-      anim = false;
-    const max = () => Math.max(0, root.scrollHeight - window.innerHeight);
-    const step = () => {
-      cur += (target - cur) * 0.11;
-      if (Math.abs(target - cur) < 0.5) {
-        cur = target;
-        anim = false;
-      }
-      window.scrollTo(0, cur);
-      if (anim) requestAnimationFrame(step);
-    };
-    const go = (y) => {
-      target = Math.max(0, Math.min(max(), y));
-      if (!anim) {
-        cur = window.scrollY;
-        anim = true;
-        requestAnimationFrame(step);
-      }
-    };
-    const scrollable = (el) => {
-      for (let n = el; n && n !== document.body; n = n.parentElement) {
-        const cs = getComputedStyle(n);
-        if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 1) return true;
-      }
-      return false;
-    };
-    this.smWheel = (e) => {
-      if (e.ctrlKey || e.defaultPrevented) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (scrollable(e.target) || document.body.style.overflow === "hidden") return;
-      e.preventDefault();
-      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-      if (!anim) target = window.scrollY;
-      go(target + d);
-    };
-    window.addEventListener("wheel", this.smWheel, { passive: false });
-    this.smNative = () => {
-      if (!anim) {
-        target = cur = window.scrollY;
-      }
-    };
-    window.addEventListener("scroll", this.smNative, { passive: true });
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.smClick = (e) => {
       const a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a) return;
@@ -2300,13 +2346,16 @@ class Component extends DCLogic {
       const el = id ? document.getElementById(id) : null;
       if (!id) {
         e.preventDefault();
-        go(0);
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
         return;
       }
       if (!el) return;
       e.preventDefault();
       const off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-      go(el.getBoundingClientRect().top + window.scrollY - off);
+      window.scrollTo({
+        top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off),
+        behavior: reduce ? "auto" : "smooth",
+      });
     };
     document.addEventListener("click", this.smClick);
   }
@@ -2400,11 +2449,9 @@ class Component extends DCLogic {
       window.removeEventListener("scroll", this.cgScroll);
       window.removeEventListener("resize", this.cgResize);
     }
-    if (this.smWheel) {
-      window.removeEventListener("wheel", this.smWheel);
-      window.removeEventListener("scroll", this.smNative);
-      document.removeEventListener("click", this.smClick);
-    }
+    if (this.smClick) document.removeEventListener("click", this.smClick);
+    if (this.kdResize) window.removeEventListener("resize", this.kdResize);
+    if (this.kdVisObs) this.kdVisObs.disconnect();
     if (this.kdRaf) cancelAnimationFrame(this.kdRaf);
     if (this.kdKey) document.removeEventListener("keydown", this.kdKey);
     if (this.kdObs) this.kdObs.disconnect();
@@ -2710,19 +2757,18 @@ class Component extends DCLogic {
           : lang === "ES"
             ? ["D", "L", "M", "X", "J", "V", "S"]
             : ["D", "S", "T", "Q", "Q", "S", "S"],
-      aboutEyebrowO: Math.min(1, Math.max(0.3, this.state.aboutP / 0.054)).toFixed(3),
+      aboutEyebrowO: Math.min(1, Math.max(0.3, (this.aboutP || 0) / 0.054)).toFixed(3),
       aboutWords: this.tr(this.aboutTitle)
         .split(" ")
         .map((t, i, arr) => {
           const n = arr.length;
-          const k = Math.min(1, Math.max(0, (this.state.aboutP / 0.39) * (n + 1) - i));
+          const k = Math.min(1, Math.max(0, ((this.aboutP || 0) / 0.39) * (n + 1) - i));
           const accent = i >= n - 3;
           const rgb = accent ? "192,100,63" : "43,29,23";
           return {
             t,
             color: `rgba(${rgb},${(0.1 + 0.9 * k).toFixed(3)})`,
-            tf: `translateY(${((1 - k) * 105).toFixed(1)}%) rotate(${((1 - k) * 4).toFixed(2)}deg)`,
-            blur: `blur(${((1 - k) * 4).toFixed(2)}px)`,
+            tf: `translate3d(0,${((1 - k) * 105).toFixed(1)}%,0) rotate(${((1 - k) * 4).toFixed(2)}deg)`,
           };
         }),
       aboutBodyWords: this.tr(this.aboutBody)
@@ -2730,7 +2776,7 @@ class Component extends DCLogic {
         .map((t, i, arr) => {
           const n = arr.length,
             soft = 5;
-          const q = (this.state.aboutP - 0.435) / 0.52;
+          const q = ((this.aboutP || 0) - 0.435) / 0.52;
           const k = Math.min(1, Math.max(0, (q * (n + soft) - i) / soft));
           return { t, color: `rgba(74,58,50,${(0.14 + 0.86 * k).toFixed(3)})` };
         }),
@@ -2745,8 +2791,12 @@ class Component extends DCLogic {
         color: c === lang ? (onHero ? "#fbf3ea" : "#7a2a21") : onHero ? "#e6d6c6" : "#7d6d60",
         line: c === lang ? (onHero ? "#e3b48f" : "#c0643f") : "transparent",
         click: () => {
+          this._scDom = null;
           this.setState({ lang: c });
-          setTimeout(() => this.applyLang(), 0);
+          setTimeout(() => {
+            this.applyLang();
+            this.applyAboutP(this.aboutP || 0);
+          }, 0);
           setTimeout(() => this.applyLang(), 120);
         },
       })),
@@ -2786,7 +2836,7 @@ class Component extends DCLogic {
         const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
         const ar = typeof window !== "undefined" && window.innerHeight ? vw / window.innerHeight : 1.6;
         const mobile = vw < 768;
-        const q = Math.min(1, this.state.galP / 0.775);
+        const q = Math.min(1, (this.galP || 0) / 0.775);
         return this.galSpec.map((g) => {
           const wPct = mobile ? Math.min(54, g.w * 2.15) : g.w;
           const xPct = mobile ? Math.max(2, Math.min(98 - wPct, g.x * 0.75)) : g.x;
@@ -2807,9 +2857,9 @@ class Component extends DCLogic {
           };
         });
       })(),
-      galLogoO: Math.min(1, Math.max(0, 1 - (this.state.galP - 0.3) / 0.25)).toFixed(3),
+      galLogoO: Math.min(1, Math.max(0, 1 - ((this.galP || 0) - 0.3) / 0.25)).toFixed(3),
       gf: (() => {
-        const p = this.state.galP;
+        const p = this.galP || 0;
         const cl = (v) => Math.min(1, Math.max(0, v));
         const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         const s0 = 0.34;
@@ -3285,6 +3335,7 @@ export function template(v) {
             >
               <div className={"vb-sobre-stack"} style={__css("display:flex;flex-direction:column;gap:clamp(36px,5vw,72px)")}>
                 <span
+                  data-about-eyebrow={"1"}
                   style={__css(
                     `font:700 13px 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a4f37;opacity:${v.aboutEyebrowO ?? ""};transition:opacity .4s ease-out`,
                   )}
@@ -3308,8 +3359,9 @@ export function template(v) {
                         )}
                       >
                         <span
+                          data-about-word={$index}
                           style={__css(
-                            `display:inline-block;color:${w.color ?? ""};transform:${w.tf ?? ""};filter:${w.blur ?? ""};transition:transform .7s cubic-bezier(.16,1,.3,1),color .5s ease-out,filter .5s ease-out`,
+                            `display:inline-block;color:${w.color ?? ""};transform:${w.tf ?? ""};will-change:transform`,
                           )}
                         >
                           {__t(w.t)}
@@ -3328,7 +3380,7 @@ export function template(v) {
                 >
                   {(Array.isArray(v.aboutBodyWords) ? v.aboutBodyWords : []).map((w, $index) => (
                     <React.Fragment key={$index}>
-                      <span aria-hidden={"true"} style={__css(`color:${w.color ?? ""};transition:color .25s linear`)}>
+                      <span aria-hidden={"true"} data-about-body={$index} style={__css(`color:${w.color ?? ""}`)}>
                         {__t(w.t)}{" "}
                       </span>
                     </React.Fragment>
@@ -4643,6 +4695,7 @@ export function template(v) {
         <section id={"galeria"} style={__css("background:#ece3d6;scroll-margin-top:0;position:relative;height:420vh")}>
           <div className={"vb-gal-sticky"} style={__css("position:sticky;top:0;height:100vh;overflow:hidden")}>
             <div
+              data-gal-logo={"1"}
               style={__css(
                 `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:0 24px;z-index:7;pointer-events:none;opacity:${v.galLogoO ?? ""}`,
               )}
@@ -4696,6 +4749,7 @@ export function template(v) {
               <React.Fragment key={$index}>
                 <div
                   role={"img"}
+                  data-gal-img={$index}
                   aria-label={gi.alt}
                   style={__css(
                     `position:absolute;top:0;left:${gi.x ?? ""};width:${gi.w ?? ""};aspect-ratio:${gi.ratio ?? ""};z-index:${gi.z ?? ""};opacity:${gi.o ?? ""};background:#d9ccb8 url('${gi.src ?? ""}') ${gi.pos ?? ""}/cover no-repeat;transform:${gi.tf ?? ""};will-change:transform,opacity`,
@@ -4705,12 +4759,14 @@ export function template(v) {
             ))}
             <div
               role={"img"}
+              data-gal-bg={"1"}
               aria-label={"Praia com piscinas naturais no litoral norte de Alagoas"}
               style={__css(
                 `position:absolute;inset:0;z-index:4;background:#2b4a52 url('/assets/destaque-praia-hq.webp') center/cover no-repeat;transform:${v.gf.tf ?? ""};transform-origin:center;will-change:transform`,
               )}
             />
             <div
+              data-gal-dim={"1"}
               style={__css(
                 `position:absolute;inset:0;z-index:5;background:linear-gradient(rgba(24,12,8,.35),rgba(24,12,8,.6));opacity:${v.gf.dim ?? ""};pointer-events:none`,
               )}
@@ -4736,6 +4792,7 @@ export function template(v) {
                 )}
               >
                 <h3
+                  data-gal-title={"1"}
                   style={__css(
                     `margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(52px,8.4vw,150px);line-height:1;letter-spacing:-.02em;transform:${v.gf.titleTf ?? ""};transition:transform 1.3s cubic-bezier(.16,1,.3,1)`,
                   )}
