@@ -964,12 +964,16 @@ class Component extends DCLogic {
     ];
     this.state.catActive = 0;
     this.state.catOpen = false;
+    this.state.catZoom = false;
+    this.state.catZoom2x = false;
     this.state.catIdx = 0;
     this.state.photoIdx = 0;
     this.onKey = (e) => {
       if (!this.state.catOpen) return;
-      if (e.key === "Escape") this.closeCat();
-      else if (e.key === "ArrowRight") this.stepPhoto(1);
+      if (e.key === "Escape") {
+        if (this.state.catZoom) this.setState({ catZoom: false, catZoom2x: false });
+        else this.closeCat();
+      } else if (e.key === "ArrowRight") this.stepPhoto(1);
       else if (e.key === "ArrowLeft") this.stepPhoto(-1);
     };
     this.aboutP = 0;
@@ -2515,13 +2519,31 @@ class Component extends DCLogic {
       });
     });
   }
-  openCat(i) {
-    this.setState({ catOpen: true, catIdx: i, photoIdx: 0, catActive: i });
+  lockScroll() {
+    if (typeof window === "undefined") return;
+    this._savedY = window.scrollY;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
   }
-  closeCat() {
-    this.setState({ catOpen: false });
+  unlockScroll() {
+    if (typeof window === "undefined") return;
+    const y = typeof this._savedY === "number" ? this._savedY : null;
+    document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
+    if (y !== null) {
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => {
+        if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y);
+      });
+    }
+  }
+  openCat(i) {
+    this.lockScroll();
+    this.setState({ catOpen: true, catZoom: false, catZoom2x: false, catIdx: i, photoIdx: 0, catActive: i });
+  }
+  closeCat() {
+    this.setState({ catOpen: false, catZoom: false, catZoom2x: false });
+    this.unlockScroll();
   }
   getCat(i) {
     if (i === -1) {
@@ -2703,16 +2725,12 @@ class Component extends DCLogic {
     const gdV = {
       guideOpen: !!this.state.guideOpen,
       openGuide: () => {
+        this.lockScroll();
         this.setState({ guideOpen: true });
-        try {
-          document.documentElement.style.overflow = "hidden";
-        } catch (e) {}
       },
       closeGuide: () => {
         this.setState({ guideOpen: false });
-        try {
-          document.documentElement.style.overflow = "";
-        } catch (e) {}
+        this.unlockScroll();
       },
       gdTabs: gN.map((l, i) => ({
         label: this.tr(l),
@@ -2945,14 +2963,35 @@ class Component extends DCLogic {
         };
       }),
       catOpen: this.state.catOpen,
+      catZoom: this.state.catZoom,
+      catZoom2x: this.state.catZoom2x,
+      openZoom: () => {
+        const c = this.getCat(this.state.catIdx),
+          pi = Math.min(this.state.photoIdx, c.photos.length - 1),
+          ph = c.photos[pi];
+        if (ph && ph.src && !ph.video) this.setState({ catZoom: true, catZoom2x: false });
+      },
+      closeZoom: () => this.setState({ catZoom: false, catZoom2x: false }),
+      toggleZoom2x: (e) => {
+        e && e.stopPropagation();
+        this.setState((s) => ({ catZoom2x: !s.catZoom2x }));
+      },
       closeCat: () => this.closeCat(),
       prevCat: () => this.stepCat(-1),
       nextCat: () => this.stepCat(1),
-      prevPhoto: () => this.stepPhoto(-1),
-      nextPhoto: () => this.stepPhoto(1),
+      prevPhoto: (e) => {
+        e && e.stopPropagation();
+        this.setState({ catZoom2x: false });
+        this.stepPhoto(-1);
+      },
+      nextPhoto: (e) => {
+        e && e.stopPropagation();
+        this.setState({ catZoom2x: false });
+        this.stepPhoto(1);
+      },
       openAll: () => {
-        this.setState({ catOpen: true, catIdx: -1, photoIdx: 0 });
-        document.body.style.overflow = "hidden";
+        this.lockScroll();
+        this.setState({ catOpen: true, catZoom: false, catZoom2x: false, catIdx: -1, photoIdx: 0 });
       },
       cat: (() => {
         const n = this.cats.length,
@@ -2969,6 +3008,7 @@ class Component extends DCLogic {
             : `${i + 1} ${{ EN: "of", ES: "de" }[this.state.lang] || "de"} ${n}`,
           prevName: all ? this.cats[n - 1].name : this.cats[(i - 1 + n) % n].name,
           nextName: all ? this.cats[0].name : this.cats[(i + 1) % n].name,
+          mainSrc: ph && ph.src ? ph.src : "",
           mainBg:
             ph && ph.src
               ? `url('${ph.src}') center / contain no-repeat, linear-gradient(rgba(43,29,23,.82),rgba(43,29,23,.82)), url('${ph.src}') center / cover no-repeat`
@@ -6819,8 +6859,11 @@ export function template(v) {
                 </div>
                 <div
                   className={"cat-main"}
+                  onClick={!v.cat.isVideo && v.cat.mainSrc ? v.openZoom : undefined}
+                  role={!v.cat.isVideo && v.cat.mainSrc ? "button" : undefined}
+                  aria-label={!v.cat.isVideo && v.cat.mainSrc ? "Ampliar foto" : undefined}
                   style={__css(
-                    `flex:2 1 460px;position:relative;min-height:clamp(280px,56vh,640px);background:${v.cat.mainBg ?? ""};transition:background-color .4s`,
+                    `flex:2 1 460px;position:relative;min-height:clamp(280px,56vh,640px);background:${v.cat.mainBg ?? ""};transition:background-color .4s;${!v.cat.isVideo && v.cat.mainSrc ? "cursor:zoom-in" : ""}`,
                   )}
                 >
                   {v.cat.isVideo ? (
@@ -6893,6 +6936,29 @@ export function template(v) {
                       </span>
                     </>
                   ) : null}
+                  {!v.cat.isVideo && v.cat.mainSrc ? (
+                    <span
+                      aria-hidden={"true"}
+                      style={__css(
+                        "position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;font:700 11px 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#fbf3ea;background:rgba(30,12,8,.62);padding:6px 10px;pointer-events:none",
+                      )}
+                    >
+                      <svg
+                        width={"14"}
+                        height={"14"}
+                        viewBox={"0 0 24 24"}
+                        fill={"none"}
+                        stroke={"currentColor"}
+                        strokeWidth={"2"}
+                        strokeLinecap={"round"}
+                        strokeLinejoin={"round"}
+                      >
+                        <circle cx={"11"} cy={"11"} r={"7"} />
+                        <path d={"M21 21l-4.35-4.35M11 8v6M8 11h6"} />
+                      </svg>
+                      {"Ampliar"}
+                    </span>
+                  ) : null}
                   <span
                     style={__css(
                       "position:absolute;right:16px;bottom:16px;font:700 12px 'Courier Prime',monospace;letter-spacing:.1em;color:#fbf3ea;background:rgba(30,12,8,.6);padding:6px 10px",
@@ -6904,6 +6970,66 @@ export function template(v) {
               </div>
             </div>
           </>
+        ) : null}
+        {v.catOpen && v.catZoom && v.cat.mainSrc && !v.cat.isVideo ? (
+          <div
+            role={"dialog"}
+            aria-modal={"true"}
+            aria-label={"Foto ampliada"}
+            onClick={v.closeZoom}
+            style={__css(
+              "position:fixed;inset:0;z-index:80;background:rgba(20,10,7,.96);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,36px);overflow:auto;animation:catFade .25s ease-out",
+            )}
+          >
+            <button
+              type={"button"}
+              aria-label={"Fechar ampliação"}
+              onClick={v.closeZoom}
+              style={__css(
+                "position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px);z-index:82;width:44px;height:44px;border:1px solid rgba(251,243,234,.55);background:rgba(20,10,7,.7);color:#fbf3ea;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center",
+              )}
+            >
+              {"×"}
+            </button>
+            <button
+              type={"button"}
+              aria-label={"Foto anterior"}
+              onClick={v.prevPhoto}
+              style={__css(
+                "position:fixed;left:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:82;width:44px;height:44px;border:0;background:rgba(243,236,226,.9);color:#2b1d17;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center",
+              )}
+            >
+              {"‹"}
+            </button>
+            <button
+              type={"button"}
+              aria-label={"Próxima foto"}
+              onClick={v.nextPhoto}
+              style={__css(
+                "position:fixed;right:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:82;width:44px;height:44px;border:0;background:rgba(243,236,226,.9);color:#2b1d17;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center",
+              )}
+            >
+              {"›"}
+            </button>
+            <img
+              src={v.cat.mainSrc}
+              alt={v.cat.mainLabel || v.cat.name || ""}
+              onClick={v.toggleZoom2x}
+              style={__css(
+                v.catZoom2x
+                  ? "display:block;width:min(180vw,1600px);max-width:none;height:auto;cursor:zoom-out;box-shadow:0 24px 64px rgba(0,0,0,.55);transition:width .25s ease"
+                  : "display:block;max-width:94vw;max-height:86svh;width:auto;height:auto;object-fit:contain;cursor:zoom-in;box-shadow:0 24px 64px rgba(0,0,0,.55);transition:transform .25s ease",
+              )}
+            />
+            <div
+              style={__css(
+                "position:fixed;left:50%;bottom:clamp(12px,2.5vw,24px);transform:translateX(-50%);z-index:82;display:inline-flex;align-items:center;gap:12px;background:rgba(20,10,7,.78);color:#fbf3ea;padding:7px 14px;font:700 12px 'Courier Prime',monospace;letter-spacing:.1em;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none",
+              )}
+            >
+              {v.cat.mainLabel ? <span>{__t(v.cat.mainLabel)}</span> : null}
+              <span style={__css("opacity:.75")}>{__t(v.cat.counter)}</span>
+            </div>
+          </div>
         ) : null}
         {v.guideOpen ? (
           <>
