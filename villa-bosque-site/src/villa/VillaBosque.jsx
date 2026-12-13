@@ -44,7 +44,7 @@ class Component extends DCLogic {
     ];
     this.aboutTitle = "Conforto, tranquilidade e espaço de sobra para curtir com a família";
     this.aboutBody =
-      "São 3 mil m² em condomínio fechado no litoral norte de Alagoas, a 400 m da praia e 45 km de Maceió. Piscina adulto e infantil, redário, fogo de chão, campo de futebol e uma criação de coelhos que as crianças adoram. São 4 quartos com ar-condicionado, para até 16 pessoas, ou 20 com crianças pequenas.";
+      "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. São 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.";
     this.aboutBodyWords = this.aboutBody.split(" ");
     this.aboutTitleWords = this.aboutTitle.split(" ");
     this.I18N = {
@@ -364,8 +364,8 @@ class Component extends DCLogic {
         "Slackline e parquinho infantil": "Slackline and kids' playground",
         "Sua chácara para reunir todo mundo": "Your villa to bring everyone together",
         "Sua estadia": "Your stay",
-        "São 3 mil m² em condomínio fechado no litoral norte de Alagoas, a 400 m da praia e 45 km de Maceió. Piscina adulto e infantil, redário, fogo de chão, campo de futebol e uma criação de coelhos que as crianças adoram. São 4 quartos com ar-condicionado, para até 16 pessoas, ou 20 com crianças pequenas.":
-          "3,000 m² in a gated condominium on the north coast of Alagoas, 400 m from the beach and 45 km from Maceió. An adult and kids' pool, hammock area, fire pit, soccer field and rabbits the kids love. 4 air-conditioned bedrooms for up to 16 guests, or 20 with young children.",
+        "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. São 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
+          "Our beach house brings together the charm, space, and freedom of a true country retreat. 3,000 m² of green area, surrounded by nature and designed for leisure, fun, and quality time for the whole family. Here, every experience has its own charm: connecting with nature, the joy of interacting with the animals, and gathering friends around the fire pit over good wine and conversation under a starry sky. Much more than a stay, an invitation to live unique moments, create memories, and enjoy the best of life.",
         "Também estamos no": "Also find us on",
         "Texto de exemplo: as crianças passaram o dia entre a piscina e os coelhos.":
           "Sample text: the kids spent the day between the pool and the rabbits.",
@@ -738,8 +738,8 @@ class Component extends DCLogic {
         "Slackline e parquinho infantil": "Slackline y parque infantil",
         "Sua chácara para reunir todo mundo": "Tu quinta para reunir a todos",
         "Sua estadia": "Tu estadía",
-        "São 3 mil m² em condomínio fechado no litoral norte de Alagoas, a 400 m da praia e 45 km de Maceió. Piscina adulto e infantil, redário, fogo de chão, campo de futebol e uma criação de coelhos que as crianças adoram. São 4 quartos com ar-condicionado, para até 16 pessoas, ou 20 com crianças pequenas.":
-          "Son 3.000 m² en un condominio cerrado en el litoral norte de Alagoas, a 400 m de la playa y a 45 km de Maceió. Piscina para adultos y niños, zona de hamacas, fogón, cancha de fútbol y conejos que encantan a los niños. 4 habitaciones con aire acondicionado, para hasta 16 personas, o 20 con niños pequeños.",
+        "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. São 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
+          "Nuestra casa de playa reúne el encanto, la amplitud y la libertad de una verdadera quinta. Son 3.000 m² de área verde, rodeados de naturaleza y preparados para ofrecer momentos de ocio, diversión y convivencia para toda la familia. Aquí, cada experiencia tiene un encanto especial: la conexión con la naturaleza, la alegría de interactuar con los animales y el placer de reunir a los amigos alrededor del fogón, disfrutando de un buen vino y buenas conversaciones bajo el cielo estrellado. Mucho más que un hospedaje, una invitación a vivir momentos únicos, crear recuerdos y disfrutar lo mejor de la vida.",
         "Também estamos no": "También estamos en",
         "Texto de exemplo: as crianças passaram o dia entre a piscina e os coelhos.":
           "Texto de ejemplo: los niños pasaron el día entre la piscina y los conejos.",
@@ -806,17 +806,17 @@ class Component extends DCLogic {
     this.ctaIn = false;
     this.galSpec = [
       {
-        x: 0,
-        st: 100,
-        w: 20.5,
+        x: 5,
+        st: 102,
+        w: 21,
         r: 4 / 3,
         src: "/assets/galv-parquinho.webp",
         pos: "center 60%",
         alt: "Parquinho e rede no jardim",
       },
       {
-        x: 54,
-        st: 112,
+        x: 70,
+        st: 124,
         w: 19,
         r: 4 / 3,
         src: "/assets/galv-piscina.webp",
@@ -824,44 +824,71 @@ class Component extends DCLogic {
         alt: "Piscina vista do espaço gourmet",
       },
       {
-        x: 75,
-        st: 150,
-        w: 16,
+        x: 24,
+        st: 158,
+        w: 18,
         r: 4 / 3,
         src: "/assets/galv-quiosque.webp",
         pos: "center 65%",
         alt: "Varanda e quiosque ao entardecer",
       },
       {
-        x: 20.5,
-        st: 172,
-        w: 21,
+        x: 58,
+        st: 184,
+        w: 22,
         r: 4 / 3,
         src: "/assets/galv-mangueira.webp",
         pos: "center 70%",
         alt: "Balanço e escorregador sob a mangueira",
       },
       {
-        x: 58.5,
-        st: 214,
-        w: 23,
+        x: 8,
+        st: 218,
+        w: 19,
         r: 4 / 3,
         src: "/assets/galv-quarto.webp",
         pos: "center",
         alt: "Quarto com duas camas de casal",
       },
-      { x: 1, st: 240, w: 18, r: 4 / 3, src: "/assets/lazer-n04.webp", pos: "center 60%", alt: "Fogo de chão" },
       {
-        x: 38.5,
-        st: 280,
-        w: 24,
+        x: 74,
+        st: 244,
+        w: 20,
+        r: 4 / 3,
+        src: "/assets/lazer-n04.webp",
+        pos: "center 60%",
+        alt: "Fogo de chão",
+      },
+      {
+        x: 30,
+        st: 278,
+        w: 22,
         r: 4 / 3,
         src: "/assets/galv-redenet.webp",
         pos: "center 55%",
         alt: "Rede de descanso ao lado da piscina",
       },
-      { x: 76, st: 305, w: 17, r: 4 / 3, src: "/assets/galv-jogos.webp", pos: "center", alt: "Salão de jogos" },
+      {
+        x: 64,
+        st: 308,
+        w: 19,
+        r: 4 / 3,
+        src: "/assets/galv-jogos.webp",
+        pos: "center",
+        alt: "Salão de jogos",
+      },
     ];
+    this.galMob = [
+      { xPct: 5, wPct: 44, st: 102 },
+      { xPct: 54, wPct: 40, st: 124 },
+      { xPct: 12, wPct: 46, st: 158 },
+      { xPct: 50, wPct: 44, st: 184 },
+      { xPct: 4, wPct: 41, st: 218 },
+      { xPct: 53, wPct: 42, st: 244 },
+      { xPct: 16, wPct: 45, st: 278 },
+      { xPct: 52, wPct: 42, st: 306 },
+    ];
+    this.galLayout = (g, i, mobile) => (mobile ? this.galMob[i] : { xPct: g.x, wPct: g.w, st: g.st });
     this.state.galP = 0;
     const ph = (l) => ({ src: null, label: l });
     const im = (f, l, pos, tag) => ({
@@ -1030,12 +1057,18 @@ class Component extends DCLogic {
         mobile = vw < 768;
       const q = Math.min(1, gp / 0.775);
       if (dom.galLogo) dom.galLogo.style.opacity = Math.min(1, Math.max(0, 1 - (gp - 0.3) / 0.25)).toFixed(3);
+      const modeChanged = this._lastGalMobile !== mobile;
+      this._lastGalMobile = mobile;
       for (let i = 0; i < this.galSpec.length; i++) {
         const el = dom.galImgs[i];
         if (!el) continue;
         const g = this.galSpec[i];
-        const wPct = mobile ? Math.min(54, g.w * 2.15) : g.w;
-        const top = g.st - q * 480;
+        const { xPct, wPct, st } = this.galLayout(g, i, mobile);
+        if (modeChanged) {
+          el.style.left = xPct + "%";
+          el.style.width = wPct + "vw";
+        }
+        const top = st - q * 465;
         const cy = top + (wPct * g.r * ar) / 2;
         const o = Math.min(1, Math.max(0.35, 1 - ((cy - 55) / 55) * 0.65));
         el.style.opacity = o.toFixed(3);
@@ -1043,7 +1076,7 @@ class Component extends DCLogic {
       }
       const cl = (v) => Math.min(1, Math.max(0, v));
       const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-      const ty = Math.max(0, 331 - (gp / 0.775) * 480);
+      const ty = Math.max(0, 325 - (gp / 0.775) * 465);
       const e = ease(cl((gp - 0.625) / 0.275));
       const sc = 0.34 + 0.66 * e;
       const on = e >= 0.995;
@@ -2881,10 +2914,9 @@ class Component extends DCLogic {
         const ar = typeof window !== "undefined" && window.innerHeight ? vw / window.innerHeight : 1.6;
         const mobile = vw < 768;
         const q = Math.min(1, (this.galP || 0) / 0.775);
-        return this.galSpec.map((g) => {
-          const wPct = mobile ? Math.min(54, g.w * 2.15) : g.w;
-          const xPct = mobile ? Math.max(2, Math.min(98 - wPct, g.x * 0.75)) : g.x;
-          const top = g.st - q * 480;
+        return this.galSpec.map((g, i) => {
+          const { xPct, wPct, st } = this.galLayout(g, i, mobile);
+          const top = st - q * 465;
           const hvh = wPct * g.r * ar;
           const cy = top + hvh / 2;
           const o = Math.min(1, Math.max(0.35, 1 - ((cy - 55) / 55) * 0.65));
@@ -2907,7 +2939,7 @@ class Component extends DCLogic {
         const cl = (v) => Math.min(1, Math.max(0, v));
         const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         const s0 = 0.34;
-        const ty = Math.max(0, 331 - (p / 0.775) * 480);
+        const ty = Math.max(0, 325 - (p / 0.775) * 465);
         const e = ease(cl((p - 0.625) / 0.275));
         const sc = s0 + (1 - s0) * e;
         const on = e >= 0.995;
@@ -3402,10 +3434,10 @@ export function template(v) {
             <div
               className={"vb-sobre-in"}
               style={__css(
-                "position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:96px 24px 40px",
+                "position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:clamp(72px,9vh,96px) 24px 32px",
               )}
             >
-              <div className={"vb-sobre-stack"} style={__css("display:flex;flex-direction:column;gap:clamp(36px,5vw,72px)")}>
+              <div className={"vb-sobre-stack"} style={__css("display:flex;flex-direction:column;gap:clamp(22px,3.2vh,44px)")}>
                 <span
                   data-about-eyebrow={"1"}
                   style={__css(
@@ -3419,7 +3451,7 @@ export function template(v) {
                   aria-label={v.aboutTitle}
                   className={"vb-sobre-h2"}
                   style={__css(
-                    "margin:0;max-width:1080px;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5.8vw,86px);line-height:1.04;letter-spacing:-.01em",
+                    "margin:0;max-width:1080px;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(34px,4.8vw,74px);line-height:1.04;letter-spacing:-.01em",
                   )}
                 >
                   {(Array.isArray(v.aboutWords) ? v.aboutWords : []).map((w, $index) => (
@@ -3447,7 +3479,7 @@ export function template(v) {
                   aria-label={v.aboutBody}
                   className={"vb-sobre-p"}
                   style={__css(
-                    "margin:0;align-self:flex-end;max-width:700px;font-family:'Courier Prime',monospace;font-size:clamp(17px,1.55vw,22px);line-height:1.65;text-wrap:pretty",
+                    "margin:clamp(14px,2.2vh,28px) 0 0;align-self:flex-end;max-width:960px;font-family:'Courier Prime',monospace;font-size:clamp(15px,1.35vw,19px);line-height:1.58;text-wrap:pretty",
                   )}
                 >
                   {(Array.isArray(v.aboutBodyWords) ? v.aboutBodyWords : []).map((w, $index) => (
@@ -4523,6 +4555,7 @@ export function template(v) {
                 <span style={__css("font-size:16px;line-height:1.4;color:#2b1d17")}>{"Criação de animais"}</span>
               </div>
               <div
+                className={"vb-amenity-wifi"}
                 style={__css(
                   "display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:8px",
                 )}

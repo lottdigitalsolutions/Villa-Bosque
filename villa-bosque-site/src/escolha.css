@@ -17,7 +17,7 @@ body{margin:0;background:#1d1a16;color:#fbf3ea;font-family:'Montserrat',system-u
 .ch-rule{display:block;height:2px;width:48px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .ch-half:hover .ch-rule{width:96px}
 .ch-detail{display:flex;flex-wrap:wrap;gap:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
-.ch-half:hover .ch-detail,.ch-half:focus-within .ch-detail{max-height:120px;opacity:1}
+.ch-half:hover .ch-detail,.ch-half:focus-within .ch-detail{max-height:220px;opacity:1}
 .ch-cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,gap .3s}
 .ch-cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .ch-cta:hover::after,.ch-cta:focus-visible::after{transform:translateX(130%)}
@@ -27,10 +27,10 @@ body{margin:0;background:#1d1a16;color:#fbf3ea;font-family:'Montserrat',system-u
 .ch-n .ch-shade{background:linear-gradient(180deg,rgba(36,20,14,.66) 0%,rgba(36,20,14,.36) 30%,rgba(36,20,14,.62) 55%,rgba(36,20,14,.94) 100%),linear-gradient(90deg,rgba(36,20,14,.45) 0%,rgba(36,20,14,0) 70%)}
 .ch-n .ch-veil{background:#2b1d17}
 .ch-n .ch-rule{background:#8a9a5b}
-.ch-n .ch-cta{font:400 16px 'Montserrat',sans-serif;padding:16px 34px;border-radius:0;background:#7a2a21;color:#fbf3ea}
+.ch-n .ch-cta{font:400 16px 'Montserrat',sans-serif;padding:16px 34px;border-radius:999px;background:#7a2a21;color:#fbf3ea}
 .ch-n .ch-cta:hover{color:#fbf3ea}
 .ch-n a:focus-visible{outline:2px solid #e3b48f;outline-offset:4px}
-.ch-n .ch-chip{font:400 13px 'Courier Prime',monospace;letter-spacing:.04em;padding:7px 14px;border-radius:0;background:rgba(43,29,23,.42);border:1px solid rgba(227,180,143,.45);color:#fbf3ea}
+.ch-n .ch-chip{font:400 13px 'Courier Prime',monospace;letter-spacing:.04em;padding:7px 14px;border-radius:999px;background:rgba(43,29,23,.42);border:1px solid rgba(227,180,143,.45);color:#fbf3ea}
 
 /* Litoral Sul · CasaBelga */
 .ch-s .ch-shade{background:linear-gradient(180deg,rgba(18,26,20,.66) 0%,rgba(18,26,20,.34) 30%,rgba(18,26,20,.6) 55%,rgba(18,26,20,.93) 100%),linear-gradient(90deg,rgba(18,26,20,.45) 0%,rgba(18,26,20,0) 70%)}

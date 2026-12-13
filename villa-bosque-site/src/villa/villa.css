@@ -75,19 +75,19 @@ html, body {
 @media (max-width: 899px) {
   /* Sobre: evita corte vertical dentro do sticky 100svh */
   .vb-sobre-in {
-    padding: 76px 20px 28px !important;
+    padding: 72px 20px 24px !important;
   }
   .vb-sobre-stack {
-    gap: 20px !important;
+    gap: 16px !important;
   }
   .vb-sobre-h2 {
-    font-size: clamp(27px, 7vw, 38px) !important;
-    line-height: 1.08 !important;
+    font-size: clamp(26px, 6.8vw, 36px) !important;
+    line-height: 1.06 !important;
   }
   .vb-sobre-p {
     align-self: flex-start !important;
-    font-size: clamp(14.5px, 3.8vw, 17px) !important;
-    line-height: 1.55 !important;
+    font-size: clamp(13.5px, 3.5vw, 16px) !important;
+    line-height: 1.48 !important;
   }
 
   /* Galeria final: sem nowrap cortando o título nem colisão com botão WhatsApp */
@@ -428,3 +428,30 @@ html, body {
 }
 
 
+
+
+/* ===== Botões arredondados (Villa Bosque) & Wifi centralizado em 3 colunas ===== */
+.vb-hd-cta,
+.vb-hero-btns > a,
+.gd-open,
+.vb-gal-cta,
+.vb-cal-prev,
+.vb-cal-next,
+.vb-cal-cta,
+.vb-map-btn,
+.vb-loc-btns > a,
+.vb-ig-btn,
+.vb-cta-btns > a,
+.kd-lb-x,
+.cat-card button[aria-label="Fechar galeria"],
+.cat-main > button,
+.gd-card button[aria-label="Fechar"],
+[aria-label="Foto ampliada"] > button {
+  border-radius: 999px !important;
+}
+
+@media (min-width: 996px) {
+  .vb-amenity-wifi {
+    grid-column: 2;
+  }
+}
