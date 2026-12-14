@@ -3508,6 +3508,9 @@ class Component extends DCLogic {
           toggle: () => this.setState({ reviewOpen: open ? -1 : i }),
         };
       }),
+      revIdx: this.state.revIdx || 0,
+      onRevScroll: (e) => this.onRevScroll(e),
+      scrollRevTo: (idx) => this.scrollRevTo(idx),
       rb: (() => {
         const g = this.state.rbRun;
         if (!g) return { move: "none", hole: "none", cover: "none", squash: "none" };
@@ -6231,7 +6234,7 @@ export function template(v) {
             </div>
             <div
               className={"vb-rev-track"}
-              onScroll={(e) => this.onRevScroll(e)}
+              onScroll={v.onRevScroll}
               style={__css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px")}
             >
               {(Array.isArray(v.reviews) ? v.reviews : []).map((rv, $index) => (
@@ -6300,8 +6303,8 @@ export function template(v) {
                 type={"button"}
                 aria-label={"Depoimento anterior"}
                 className={"vb-rev-arrow"}
-                disabled={this.state.revIdx <= 0}
-                onClick={() => this.scrollRevTo((this.state.revIdx || 0) - 1)}
+                disabled={v.revIdx <= 0}
+                onClick={() => v.scrollRevTo(v.revIdx - 1)}
               >
                 {"←"}
               </button>
@@ -6311,9 +6314,9 @@ export function template(v) {
                     key={$index}
                     type={"button"}
                     aria-label={`Depoimento ${$index + 1}`}
-                    aria-current={this.state.revIdx === $index ? "true" : undefined}
-                    className={`vb-rev-dot${this.state.revIdx === $index ? " is-active" : ""}`}
-                    onClick={() => this.scrollRevTo($index)}
+                    aria-current={v.revIdx === $index ? "true" : undefined}
+                    className={`vb-rev-dot${v.revIdx === $index ? " is-active" : ""}`}
+                    onClick={() => v.scrollRevTo($index)}
                   />
                 ))}
               </div>
@@ -6321,8 +6324,8 @@ export function template(v) {
                 type={"button"}
                 aria-label={"Próximo depoimento"}
                 className={"vb-rev-arrow"}
-                disabled={this.state.revIdx >= (Array.isArray(v.reviews) ? v.reviews.length - 1 : 0)}
-                onClick={() => this.scrollRevTo((this.state.revIdx || 0) + 1)}
+                disabled={v.revIdx >= (Array.isArray(v.reviews) ? v.reviews.length - 1 : 0)}
+                onClick={() => v.scrollRevTo(v.revIdx + 1)}
               >
                 {"→"}
               </button>
