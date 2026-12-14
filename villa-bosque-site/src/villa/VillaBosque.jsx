@@ -13,18 +13,13 @@ class Component extends DCLogic {
     t.setHours(0, 0, 0, 0);
     this.today = t;
     this.booked = new Set();
-    [
-      [9, 13],
-      [20, 26],
-      [34, 36],
-      [48, 52],
-    ].forEach(([a, b]) => {
-      for (let i = a; i <= b; i++) this.booked.add(this.key(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i)));
-    });
     this.state = {
       offset: 0,
       start: null,
       end: null,
+      calRev: 0,
+      calLoading: true,
+      calSynced: false,
       lang: "PT",
       faq: 0,
       guideOpen: false,
@@ -216,7 +211,7 @@ class Component extends DCLogic {
         "400 m da praia": "400 m from the beach",
         "5 estrelas": "5 stars",
         "A casa": "The house",
-        "A chácara": "The villa",
+        "A casa": "The house",
         "Praia paradisíaca e preservada, com coqueiros ao longo da orla e mar tranquilo. Por não ter estrutura de bar na areia, vale levar cadeiras, guarda-sol e cooler.":
           "A preserved paradise beach lined with coconut palms and calm waters. Since there are no beach bars, bring chairs, an umbrella, and a cooler.",
         "A praia fica a 400 m. Maceió está a 45 km.": "The beach is 400 m away. Maceió is 45 km away.",
@@ -226,7 +221,7 @@ class Component extends DCLogic {
         "Abrir post 1 no Instagram": "Open post 1 on Instagram",
         "Abrir post 2 no Instagram": "Open post 2 on Instagram",
         "Acessar Airbnb": "Go to Airbnb",
-        "Acompanhe a chácara no Instagram.": "Follow the villa on Instagram.",
+        "Acompanhe a casa no Instagram.": "Follow the house on Instagram.",
         Agenda: "Calendar",
         Agosto: "August",
         "Alta temporada": "High season",
@@ -253,7 +248,7 @@ class Component extends DCLogic {
         "Cozinha completa": "Full kitchen",
         "Área de Lazer": "Leisure Area",
         Experiências: "Experiences",
-        "Nossa Praia": "Our Beach",
+        "Praia e Rio": "Beach & River",
         "VER FOTOS": "VIEW PHOTOS",
         "2 quartos, 2 banheiros, sala de estar, cozinha completa e churrasqueira.":
           "2 bedrooms, 2 bathrooms, living room, full kitchen, and barbecue grill.",
@@ -287,7 +282,7 @@ class Component extends DCLogic {
         "Como é a piscina?": "What is the pool like?",
         "Conforto, tranquilidade e espaço de sobra para curtir com a família":
           "Comfort, peace and plenty of room to enjoy with your family",
-        "Conheça cada canto da chácara.": "Discover every corner of the villa.",
+        "Conheça cada canto da casa.": "Discover every corner of the house.",
         Contato: "Contact",
         Cozinha: "Kitchen",
         "Cozinha e fogo": "Kitchen and fire",
@@ -296,6 +291,7 @@ class Component extends DCLogic {
         "Criação de animais": "Farm animals",
         "Criação de coelhos e pássaros, a parte favorita das crianças": "Rabbits and birds, the kids' favorite part",
         Depoimentos: "Reviews",
+        Reserva: "Booking",
         Dezembro: "December",
         Dúvidas: "FAQ",
         "Dúvidas comuns.": "Common questions.",
@@ -349,7 +345,7 @@ class Component extends DCLogic {
         "O endereço completo e as instruções de acesso ao condomínio são enviados após a confirmação da reserva.":
           "The full address and directions to the condominium are sent once your booking is confirmed.",
         Ocupado: "Booked",
-        "Onde fica a chácara": "Where the villa is",
+        "Onde fica a casa": "Where the house is",
         Outubro: "October",
         Parquinho: "Playground",
         "Parquinho infantil": "Kids' playground",
@@ -378,7 +374,7 @@ class Component extends DCLogic {
         "Quadras de vôlei e basquete": "Volleyball and basketball courts",
         "Qual a distância até a praia?": "How far is the beach?",
         "Qual o horário de check-in e check-out?": "What are the check-in and check-out times?",
-        "Quantas pessoas a chácara comporta?": "How many guests does the villa sleep?",
+        "Quantas pessoas a casa comporta?": "How many guests does the house sleep?",
         Quarto: "Bedroom",
         "Quarto 1": "Bedroom 1",
         "Quarto 2": "Bedroom 2",
@@ -400,7 +396,7 @@ class Component extends DCLogic {
         "Sim, pets são bem-vindos.": "Yes, pets are welcome.",
         Sinuca: "Pool table",
         "Slackline e parquinho infantil": "Slackline and kids' playground",
-        "Sua chácara para reunir todo mundo": "Your villa to bring everyone together",
+        "Sua casa para reunir todo mundo": "Your beach house to bring everyone together",
         "Sua estadia": "Your stay",
         "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. A 400 m da praia e bem próxima do Rio Santo Antônio, são 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
           "Our beach house brings together the charm, space, and freedom of a true country retreat. Just 400 m from the beach and close to the Santo Antônio River, it offers 3,000 m² of green area surrounded by nature and designed for leisure, fun, and quality time for the whole family. Here, every experience has its own charm: connecting with nature, the joy of interacting with the animals, and gathering friends around the fire pit over good wine and conversation under a starry sky. Much more than a stay, an invitation to live unique moments, create memories, and enjoy the best of life.",
@@ -414,7 +410,7 @@ class Component extends DCLogic {
         "Todas as fotos": "All photos",
         Totó: "Foosball",
         "Piscina com cascata": "Pool with a waterfall",
-        "Uma chácara ampla e ventilada, pensada para grupos grandes sem perder o aconchego. Veja o que ela oferece.":
+        "Uma casa ampla e ventilada, pensada para grupos grandes sem perder o aconchego. Veja o que ela oferece.":
           "A spacious, airy villa designed for large groups without losing its cozy feel. See what it offers.",
         "Veja as datas livres": "See available dates",
         "Veja as datas livres e fale com a gente pelo WhatsApp.":
@@ -623,7 +619,7 @@ class Component extends DCLogic {
         "400 m da praia": "a 400 m de la playa",
         "5 estrelas": "5 estrellas",
         "A casa": "La casa",
-        "A chácara": "La quinta",
+        "A casa": "La casa",
         "Praia paradisíaca e preservada, com coqueiros ao longo da orla e mar tranquilo. Por não ter estrutura de bar na areia, vale levar cadeiras, guarda-sol e cooler.":
           "Playa paradisíaca y preservada, con cocoteros a lo largo de la orilla y mar tranquilo. Al no contar con bares en la arena, conviene llevar sillas, sombrilla y conservadora.",
         "A praia fica a 400 m. Maceió está a 45 km.": "La playa está a 400 m. Maceió está a 45 km.",
@@ -633,7 +629,7 @@ class Component extends DCLogic {
         "Abrir post 1 no Instagram": "Abrir publicación 1 en Instagram",
         "Abrir post 2 no Instagram": "Abrir publicación 2 en Instagram",
         "Acessar Airbnb": "Ir a Airbnb",
-        "Acompanhe a chácara no Instagram.": "Sigue la quinta en Instagram.",
+        "Acompanhe a casa no Instagram.": "Sigue la casa en Instagram.",
         Agenda: "Agenda",
         Agosto: "Agosto",
         "Alta temporada": "Temporada alta",
@@ -660,7 +656,7 @@ class Component extends DCLogic {
         "Cozinha completa": "Cocina completa",
         "Área de Lazer": "Área de Ocio",
         Experiências: "Experiencias",
-        "Nossa Praia": "Nuestra Playa",
+        "Praia e Rio": "Playa y Río",
         "VER FOTOS": "VER FOTOS",
         "2 quartos, 2 banheiros, sala de estar, cozinha completa e churrasqueira.":
           "2 habitaciones, 2 baños, sala de estar, cocina completa y parrilla.",
@@ -694,7 +690,7 @@ class Component extends DCLogic {
         "Como é a piscina?": "¿Cómo es la piscina?",
         "Conforto, tranquilidade e espaço de sobra para curtir com a família":
           "Confort, tranquilidad y espacio de sobra para disfrutar en familia",
-        "Conheça cada canto da chácara.": "Conoce cada rincón de la quinta.",
+        "Conheça cada canto da casa.": "Conoce cada rincón de la casa.",
         Contato: "Contacto",
         Cozinha: "Cocina",
         "Cozinha e fogo": "Cocina y fuego",
@@ -758,7 +754,7 @@ class Component extends DCLogic {
         "O endereço completo e as instruções de acesso ao condomínio são enviados após a confirmação da reserva.":
           "La dirección completa y las instrucciones de acceso al condominio se envían tras confirmar la reserva.",
         Ocupado: "Ocupado",
-        "Onde fica a chácara": "Dónde está la quinta",
+        "Onde fica a casa": "Dónde está la casa",
         Outubro: "Octubre",
         Parquinho: "Parque infantil",
         "Parquinho infantil": "Parque infantil",
@@ -787,7 +783,7 @@ class Component extends DCLogic {
         "Quadras de vôlei e basquete": "Pistas de vóley y básquet",
         "Qual a distância até a praia?": "¿A qué distancia está la playa?",
         "Qual o horário de check-in e check-out?": "¿Cuál es el horario de check-in y check-out?",
-        "Quantas pessoas a chácara comporta?": "¿Cuántas personas caben en la quinta?",
+        "Quantas pessoas a casa comporta?": "¿Cuántas personas caben en la casa?",
         Quarto: "Habitación",
         "Quarto 1": "Habitación 1",
         "Quarto 2": "Habitación 2",
@@ -809,7 +805,7 @@ class Component extends DCLogic {
         "Sim, pets são bem-vindos.": "Sí, las mascotas son bienvenidas.",
         Sinuca: "Billar",
         "Slackline e parquinho infantil": "Slackline y parque infantil",
-        "Sua chácara para reunir todo mundo": "Tu quinta para reunir a todos",
+        "Sua casa para reunir todo mundo": "Tu casa para reunir a todos",
         "Sua estadia": "Tu estadía",
         "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. A 400 m da praia e bem próxima do Rio Santo Antônio, são 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
           "Nuestra casa de playa reúne el encanto, la amplitud y la libertad de una verdadera quinta. A 400 m de la playa y muy cerca del Río Santo Antônio, son 3.000 m² de área verde, rodeados de naturaleza y preparados para ofrecer momentos de ocio, diversión y convivencia para toda la familia. Aquí, cada experiencia tiene un encanto especial: la conexión con la naturaleza, la alegría de interactuar con los animales y el placer de reunir a los amigos alrededor del fogón, disfrutando de un buen vino y buenas conversaciones bajo el cielo estrellado. Mucho más que un hospedaje, una invitación a vivir momentos únicos, crear recuerdos y disfrutar lo mejor de la vida.",
@@ -823,7 +819,7 @@ class Component extends DCLogic {
         "Todas as fotos": "Todas las fotos",
         Totó: "Futbolín",
         "Piscina com cascata": "Piscina con cascada",
-        "Uma chácara ampla e ventilada, pensada para grupos grandes sem perder o aconchego. Veja o que ela oferece.":
+        "Uma casa ampla e ventilada, pensada para grupos grandes sem perder o aconchego. Veja o que ela oferece.":
           "Una quinta amplia y ventilada, pensada para grupos grandes sin perder la calidez. Mira lo que ofrece.",
         "Veja as datas livres": "Mira las fechas libres",
         "Veja as datas livres e fale com a gente pelo WhatsApp.":
@@ -973,116 +969,193 @@ class Component extends DCLogic {
     this.cats = [
       {
         name: "Anexo",
-        cover: "cozinha-n04.webp",
-        desc: "2 quartos, 2 banheiros, sala de estar, cozinha completa e churrasqueira.",
-        items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa", "Churrasqueira"],
+        cover: "anexo-novo-05.jpg",
+        desc: "Área gourmet, churrasqueira e sala integrada.",
+        items: [
+          "Churrasqueira e bancada com banquetas",
+          "Cozinha completa com pia dupla e geladeiras",
+          "Mesa ampla para refeições e mesa de jogos",
+          "Sala de estar com TV e bebedouro",
+          "2 suítes",
+        ],
         photos: [
-          im("cozinha-n04.webp", "Espaço gourmet com churrasqueira", null, "ext"),
-          im("cozinha-n05.webp", "Pia e bancada do espaço gourmet", null, "ext"),
-          im("cat-cozinha.webp", "Churrasqueira", null, "ext"),
-          im("cozinha-n06.webp", "Sala na varanda", null, "ext"),
-          im("quarto-n04.webp", "Quarto do anexo"),
-          im("quarto-n05.webp", "Quarto amplo do anexo"),
+          im("anexo-novo-05.jpg", "Área gourmet completa com churrasqueira, bancada, mesa ampla e estar"),
+          im("anexo-novo-01.jpg", "Fachada do Anexo de frente para a piscina e quiosques"),
+          im("anexo-novo-02.jpg", "Churrasqueira e bancada com banquetas voltadas para a piscina"),
+          im("anexo-novo-03.jpg", "Sala de estar integrada com TV, sofá, poltronas e bebedouro"),
+          im("anexo-novo-06.jpg", "Estar aconchegante com TV, sofá, poltronas e aparador"),
+          im("anexo-novo-07.jpg", "Vista panorâmica da cozinha gourmet, bancada e sala voltadas para a piscina"),
+          im("anexo-novo-08.jpg", "Mesa de jogos, mesa de refeições, estar e vista para a piscina"),
         ],
       },
       {
         name: "Casa Principal",
-        cover: "hero-chacara-2.webp",
-        desc: "2 quartos, 2 banheiros, sala de estar e cozinha completa.",
-        items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa"],
+        cover: "casa-principal-01.jpg",
+        coverPos: "center 35%",
+        desc: "Varanda, sala com TV, cozinha e 2 suítes.",
+        items: ["Varanda com rede", "Sala de estar com TV", "Cozinha completa", "2 suítes"],
         photos: [
-          im("hero-chacara-2.webp", "Fachada da Casa Principal e piscina"),
-          im("cozinha-n01.webp", "Cozinha completa", null, "int"),
-          im("cozinha-n02.webp", "Sala de estar", null, "int"),
-          im("cozinha-n03.webp", "Sala com TV", null, "int"),
-          im("lazer-n06.webp", "Lounge para leitura e descanso"),
+          im("casa-principal-03.jpg", "Fachada da Casa Principal com varanda e rede no jardim"),
+          im("casa-principal-01.jpg", "Alameda de entrada arborizada com vista para a Casa Principal"),
+          im("casa-principal-04.jpg", "Vista lateral da Casa Principal ao lado da piscina com cascata"),
+          im("casa-principal-02.jpg", "Casa Principal iluminada à noite com varanda e jardim"),
+          im("casa-principal-05.jpg", "Sala de estar com TV integrada à cozinha"),
+          im("casa-principal-06.jpg", "Sala aconchegante e cozinha completa com área de serviço"),
         ],
       },
       {
         name: "Área de Lazer",
-        cover: "lazer-n01.webp",
-        desc: "Piscina adulto e infantil com cascata, redário, quiosques e jardim.",
+        cover: "lazer-novo-01.jpg",
+        desc: "Piscinas, jogos, parquinho e campinho.",
         items: [
-          "Piscina adulto e infantil privativa, com cascata",
-          "Redário e rede de descanso no jardim",
-          "Quiosques e amplo gramado",
+          "Piscina adulto e infantil com cascata",
+          "Redário e quiosques",
+          "Salão de jogos (sinuca e totó)",
+          "Campinho de futebol, parquinho e slackline",
         ],
         photos: [
-          im("lazer-n01.webp", "Piscina infantil com cascata"),
-          im("lazer-n09.webp", "Piscina adulto e infantil vista de cima"),
-          im("lazer-n02.webp", "Redário", "82% center"),
-          im("lazer-n03.webp", "Quiosque no jardim", "center 88%"),
-          im("lazer-n05.webp", "Jardim e piscina à noite"),
-          im("lazer-n07.webp", "Quiosques ao redor da piscina"),
-          im("lazer-n08.webp", "Rede no jardim"),
+          im("lazer-capa.jpg", "Piscina adulto e infantil com cascata vista de cima"),
+          im("lazer-novo-01.jpg", "Piscina adulto e infantil com vista para a casa e o jardim"),
+          im("lazer-novo-07.jpg", "Quiosques com mesas ao redor da piscina e gramado"),
+          im("lazer-novo-08.jpg", "Jardim arborizado com mesa rústica e vista para a piscina"),
+          im("lazer-novo-10.jpg", "Rede de descanso no gramado com piscina e cascata ao fundo"),
+          im("lazer-novo-04.jpg", "Piscina com cascata, redário e jardim iluminados à noite"),
+          im("lazer-novo-05.jpg", "Redário à sombra das árvores no jardim"),
+          im("lazer-novo-09.jpg", "Salão de jogos coberto com mesa de sinuca e totó"),
+          im("lazer-novo-02.jpg", "Parquinho infantil e cantinho de descanso à sombra das árvores"),
+          im("lazer-novo-03.jpg", "Parquinho com escorregador, balanços e gangorra"),
+          im("lazer-novo-06.jpg", "Campinho de futebol gramado e telado com iluminação noturna"),
+          im("lazer-novo-11.jpg", "Campinho de futebol gramado para diversão em família"),
+          im("lazer-novo-12.jpg", "Slackline no gramado entre os coqueiros"),
+          im("lazer-novo-13.jpg", "Diversão no slackline para crianças e adultos"),
+          {
+            src: "",
+            video: "/assets/lazer-vid-01.mp4",
+            label: "Vídeo: área de lazer da Villa Bosque",
+            pos: "center",
+            tag: "",
+          },
+          {
+            src: "",
+            video: "/assets/lazer-vid-02.mp4",
+            label: "Vídeo: momentos de lazer no jardim e área externa",
+            pos: "center",
+            tag: "",
+          },
         ],
       },
       {
         name: "Quartos",
-        cover: "quarto-n03.webp",
-        desc: "4 quartos com ar-condicionado, camas de casal e de solteiro.",
-        items: ["4 quartos com ar-condicionado", "11 camas", "16 adultos, até 20 com crianças"],
+        cover: "suite-1-anexo.jpg",
+        desc: "4 suítes climatizadas com TV.",
+        items: ["4 suítes com ar-condicionado", "TV em todos os quartos", "16 adultos, até 20 com crianças"],
+        subgroups: [
+          {
+            name: "Suíte 1 Anexo",
+            items: ["Cama queen", "Cama de solteiro", "TV", "Ar-condicionado"],
+            photos: [im("suite-1-anexo.jpg", "")],
+          },
+          {
+            name: "Suíte 2 Anexo",
+            items: ["2 camas queen", "TV", "Ar-condicionado"],
+            photos: [
+              im("suite-2-anexo-1.jpg", ""),
+              im("suite-2-anexo-2.jpg", ""),
+            ],
+          },
+          {
+            name: "Suíte 3 Casa Principal",
+            items: ["Cama queen", "2 camas de solteiro", "TV", "Ar-condicionado"],
+            photos: [im("suite-3-principal.jpg", "")],
+          },
+          {
+            name: "Suíte 4 Casa Principal",
+            items: ["2 camas queen", "1 cama de solteiro", "TV", "Ar-condicionado"],
+            photos: [im("suite-4-principal.jpg", "")],
+          },
+        ],
         photos: [
-          im("quarto-n01.webp", "Cama de casal e de solteiro"),
-          im("quarto-n03.webp", "Duas camas de casal, com TV"),
-          im("quarto-n04.webp", "Cama de casal e duas de solteiro"),
-          im("quarto-n05.webp", "Duas camas de casal e uma de solteiro"),
+          im("suite-1-anexo.jpg", "Suíte 1 Anexo — cama queen, cama de solteiro, TV e ar-condicionado"),
+          im("suite-2-anexo-1.jpg", "Suíte 2 Anexo — 2 camas queen, TV e ar-condicionado"),
+          im("suite-2-anexo-2.jpg", "Suíte 2 Anexo — vista das 2 camas queen e TV"),
+          im("suite-3-principal.jpg", "Suíte 3 Casa Principal — cama queen, 2 camas de solteiro, TV e ar-condicionado"),
+          im("suite-4-principal.jpg", "Suíte 4 Casa Principal — 2 camas queen, 1 cama de solteiro, TV e ar-condicionado"),
         ],
       },
       {
         name: "Banheiros",
-        cover: "banheiro-n02.webp",
-        desc: "4 banheiros com box de vidro, chuveiro elétrico e bancadas em granito.",
+        cover: "banheiro-suite-2.jpg",
+        desc: "4 banheiros com box de vidro.",
         items: ["4 banheiros", "Box de vidro e chuveiro elétrico", "Bancadas em granito"],
+        subgroups: [
+          {
+            name: "Banheiro Suíte 1 Anexo",
+            items: ["Box de vidro", "Chuveiro elétrico", "Bancada em granito"],
+            photos: [im("banheiro-suite-1.jpg", "")],
+          },
+          {
+            name: "Banheiro Suíte 2 Anexo",
+            items: ["Box de vidro", "Chuveiro elétrico", "Barras de apoio", "Bancada em granito"],
+            photos: [im("banheiro-suite-2.jpg", "")],
+          },
+          {
+            name: "Banheiro Suíte 3 Casa Principal",
+            items: ["Box de vidro", "Chuveiro elétrico", "Bancada em granito"],
+            photos: [im("banheiro-suite-3.jpg", "")],
+          },
+          {
+            name: "Banheiro Suíte 4 Casa Principal",
+            items: ["Box de vidro", "Chuveiro elétrico", "Cuba de apoio", "Bancada em granito"],
+            photos: [im("banheiro-suite-4.jpg", "")],
+          },
+        ],
         photos: [
-          im("banheiro-n01.webp", "Banheiro com barras de apoio"),
-          im("banheiro-n02.webp", "Banheiro com janela e box de vidro"),
-          im("banheiro-n03.webp", "Bancada em granito e box de vidro"),
-          im("banheiro-n05.webp", "Pia e box de vidro"),
+          im("banheiro-suite-1.jpg", "Banheiro Suíte 1 Anexo"),
+          im("banheiro-suite-2.jpg", "Banheiro Suíte 2 Anexo"),
+          im("banheiro-suite-3.jpg", "Banheiro Suíte 3 Casa Principal"),
+          im("banheiro-suite-4.jpg", "Banheiro Suíte 4 Casa Principal"),
         ],
       },
       {
         name: "Experiências",
-        cover: "animais-n01.webp",
-        desc: "Fogo de chão, criação de coelhos e aves, salão de jogos, campo e parquinho.",
+        cover: "exp-novo-02.jpg",
+        coverPos: "42% 28%",
+        desc: "Fogo de chão, animais, natureza e paz.",
         items: [
           "Fogo de chão para noites inesquecíveis",
-          "Criação de coelhos e aves em viveiro coberto",
-          "Campo de futebol, salão de jogos, parquinho e slackline",
+          "Interação com coelhos e calopsitas",
+          "Espaço para meditação e oração em meio ao jardim",
         ],
         photos: [
-          im("lazer-n04.webp", "Fogo de chão"),
-          im("animais-n01.webp", "Viveiro com coelhos e patos"),
-          im("animais-n02.webp", "Hora de alimentar os coelhos"),
+          im("exp-novo-06.jpg", "Noite ao redor do fogo de chão assando marshmallow em família"),
+          im("exp-novo-01.jpg", "Fogo de chão à noite com vinho e boa companhia"),
+          im("exp-novo-02.jpg", "Interação das crianças alimentando os coelhos"),
+          im("exp-novo-03.jpg", "Coelhos do viveiro da Villa Bosque"),
+          im("exp-novo-04.jpg", "Calopsitas no viveiro arborizado"),
+          im("exp-novo-05.jpg", "Espaço para meditação e oração"),
           {
-            src: "/assets/animais-v01-poster.webp",
-            video: "/assets/animais-v01.mp4",
-            label: "Coelhos na hora da comida",
+            src: "",
+            video: "/assets/exp-vid-01.mp4",
+            label: "Vídeo: experiências na Villa Bosque",
             pos: "center",
             tag: "",
           },
-          im("esporte-m01.webp", "Campo de futebol"),
-          im("esporte-m02.webp", "Salão de jogos com sinuca e totó"),
-          im("esporte-m03.webp", "Parquinho"),
-          im("esporte-m04.webp", "Parquinho na sombra"),
-          im("esporte-m05.webp", "Slackline"),
-          im("esporte-m06.webp", "Jogos de tabuleiro e frescobol"),
-          im("esporte-m07.webp", "Sinuca no salão de jogos, à noite"),
         ],
       },
       {
-        name: "Nossa Praia",
-        cover: "destaque-praia-hq.webp",
-        desc: "A 400 m da praia paradisíaca da Barra de Santo Antônio e perto do Rio.",
+        name: "Praia e Rio",
+        cover: "praia-rio-01.jpg",
+        desc: "Acesso exclusivo à praia e banho de rio.",
         items: [
-          "A 400 m da praia da Barra de Santo Antônio",
-          "Praia preservada com coqueiros e mar tranquilo",
-          "Próxima ao Rio Santo Antônio",
+          "Acesso à praia a 400 m da casa",
+          "Praia preservada e tranquila",
+          "Banho de rio no Rio Santo Antônio",
         ],
         photos: [
-          im("destaque-praia-hq.webp", "Praia com piscinas naturais no litoral norte"),
-          im("guia-praia-barra-hq.webp", "Praia de Barra de Santo Antônio"),
-          im("guia-rio-2.webp", "Rio Santo Antônio"),
+          im("praia-rio-01.jpg", "Rio Santo Antônio com águas calmas e faixa de areia"),
+          im("praia-rio-02.jpg", "Praia preservada com ampla faixa de areia e mar tranquilo"),
+          im("praia-rio-03.jpg", "Frescobol e lazer à beira-mar na Barra de Santo Antônio"),
+          im("praia-rio-04.jpg", "Acesso à praia"),
         ],
       },
     ];
@@ -2523,7 +2596,7 @@ class Component extends DCLogic {
       sobre: "#sobre",
       lazer: "#lazer",
       localizacao: "#localizacao",
-      depoimentos: "#depoimentos",
+      reserva: "#reserva",
       faq: "#faq",
     };
     const ids = [
@@ -2794,7 +2867,35 @@ class Component extends DCLogic {
     });
     this._map = map;
   }
+  async loadAirbnbCalendar() {
+    if (typeof window === "undefined") return;
+    try {
+      const res = await fetch("/api/ical", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.booked)) {
+        const nextBooked = new Set(data.booked);
+        this.booked = nextBooked;
+        this.setState((s) => {
+          const invalidStart = s.start && nextBooked.has(s.start);
+          const invalidEnd = s.end && nextBooked.has(s.end);
+          return {
+            calLoading: false,
+            calSynced: true,
+            calRev: (s.calRev || 0) + 1,
+            ...(invalidStart || invalidEnd ? { start: null, end: null } : {}),
+          };
+        });
+        return;
+      }
+    } catch {
+      // mantém estado atual caso haja falha temporária de rede
+    }
+    this.setState({ calLoading: false });
+  }
   componentDidMount() {
+    this.loadAirbnbCalendar();
+    this._icalTimer = setInterval(() => this.loadAirbnbCalendar(), 5 * 60 * 1000);
     setTimeout(() => this.setupReveal(), 60);
     setTimeout(() => this.setupNavSpy(), 130);
     this.setupSmooth();
@@ -2845,6 +2946,7 @@ class Component extends DCLogic {
       window.removeEventListener("pointercancel", this.glcUp);
       window.removeEventListener("blur", this.glcUp);
     }
+    if (this._icalTimer) clearInterval(this._icalTimer);
     if (this.glcVisObs) this.glcVisObs.disconnect();
     if (this.glcRaf) cancelAnimationFrame(this.glcRaf);
     if (this._map) {
@@ -2937,7 +3039,7 @@ class Component extends DCLogic {
   }
   openCat(i) {
     this.lockScroll();
-    this.setState({ catOpen: true, catZoom: false, catZoom2x: false, catIdx: i, photoIdx: 0, catActive: i });
+    this.setState({ catOpen: true, catZoom: false, catZoom2x: false, catIdx: i, subIdx: 0, photoIdx: 0, catActive: i });
   }
   closeCat() {
     this.setState({ catOpen: false, catZoom: false, catZoom2x: false });
@@ -2950,8 +3052,9 @@ class Component extends DCLogic {
           photos = [];
         this.cats.forEach((c) =>
           c.photos.forEach((ph) => {
-            if (ph.src && !seen.has(ph.src)) {
-              seen.add(ph.src);
+            const key = ph.video || ph.src;
+            if (key && !seen.has(key)) {
+              seen.add(key);
               photos.push(ph);
             }
           }),
@@ -2966,12 +3069,42 @@ class Component extends DCLogic {
     }
     return this.cats[i];
   }
+  getActivePhotos(cat, subIdx) {
+    if (cat && Array.isArray(cat.subgroups) && cat.subgroups.length > 0) {
+      const sg = cat.subgroups[subIdx || 0] || cat.subgroups[0];
+      return sg.photos;
+    }
+    return cat ? cat.photos : [];
+  }
   stepCat(d) {
     const n = this.cats.length;
-    this.setState((s) => ({ catIdx: s.catIdx === -1 ? (d > 0 ? 0 : n - 1) : (s.catIdx + d + n) % n, photoIdx: 0 }));
+    this.setState((s) => ({
+      catIdx: s.catIdx === -1 ? (d > 0 ? 0 : n - 1) : (s.catIdx + d + n) % n,
+      subIdx: 0,
+      photoIdx: 0,
+    }));
   }
   stepPhoto(d) {
-    const n = this.getCat(this.state.catIdx).photos.length;
+    const cat = this.getCat(this.state.catIdx);
+    if (cat && Array.isArray(cat.subgroups) && cat.subgroups.length > 0) {
+      this.setState((s) => {
+        const sgs = cat.subgroups;
+        const si = s.subIdx || 0;
+        const curLen = sgs[si].photos.length;
+        const nextPi = s.photoIdx + d;
+        if (nextPi >= curLen) {
+          const nextSi = (si + 1) % sgs.length;
+          return { subIdx: nextSi, photoIdx: 0 };
+        }
+        if (nextPi < 0) {
+          const prevSi = (si - 1 + sgs.length) % sgs.length;
+          return { subIdx: prevSi, photoIdx: sgs[prevSi].photos.length - 1 };
+        }
+        return { photoIdx: nextPi };
+      });
+      return;
+    }
+    const n = cat.photos.length;
     this.setState((s) => ({ photoIdx: (s.photoIdx + d + n) % n }));
   }
   photoBg(ph) {
@@ -3105,7 +3238,7 @@ class Component extends DCLogic {
         "Como faço a reserva?",
         "Escolha as datas no calendário e envie o pedido pelo WhatsApp. Confirmamos disponibilidade e valores por lá.",
       ],
-      ["Quantas pessoas a chácara comporta?", "16 adultos, até 20 com crianças."],
+      ["Quantas pessoas a casa comporta?", "16 adultos, até 20 com crianças."],
       ["Posso levar meu pet?", "Sim, pets são bem-vindos."],
       ["Qual a distância até a praia?", "A praia fica a 400 m. Maceió está a 45 km."],
       ["Como é a piscina?", "Piscina privativa com área adulto e área infantil, com cascata, aquecida naturalmente no verão."],
@@ -3361,7 +3494,7 @@ class Component extends DCLogic {
         desc: c.desc || "",
         count: c.photos.length,
         bg: c.cover
-          ? `url('/assets/${c.cover}') center / cover no-repeat`
+          ? `url('/assets/${c.cover}') ${c.coverPos || "center"} / cover no-repeat`
           : "repeating-linear-gradient(135deg,#8c3a30 0 12px,#85342a 12px 24px)",
         open: () => this.openCat(i),
       })),
@@ -3370,8 +3503,9 @@ class Component extends DCLogic {
       catZoom2x: this.state.catZoom2x,
       openZoom: () => {
         const c = this.getCat(this.state.catIdx),
-          pi = Math.min(this.state.photoIdx, c.photos.length - 1),
-          ph = c.photos[pi];
+          phs = this.getActivePhotos(c, this.state.subIdx),
+          pi = Math.min(this.state.photoIdx, phs.length - 1),
+          ph = phs[pi];
         if (ph && ph.src && !ph.video) this.setState({ catZoom: true, catZoom2x: false });
       },
       closeZoom: () => this.setState({ catZoom: false, catZoom2x: false }),
@@ -3394,34 +3528,43 @@ class Component extends DCLogic {
       },
       openAll: () => {
         this.lockScroll();
-        this.setState({ catOpen: true, catZoom: false, catZoom2x: false, catIdx: -1, photoIdx: 0 });
+        this.setState({ catOpen: true, catZoom: false, catZoom2x: false, catIdx: -1, subIdx: 0, photoIdx: 0 });
       },
       cat: (() => {
         const n = this.cats.length,
           i = this.state.catIdx,
           c = this.getCat(i),
-          pi = Math.min(this.state.photoIdx, c.photos.length - 1),
-          ph = c.photos[pi];
+          hasSub = Array.isArray(c.subgroups) && c.subgroups.length > 0,
+          si = hasSub ? Math.min(this.state.subIdx || 0, c.subgroups.length - 1) : 0,
+          activeGroup = hasSub ? c.subgroups[si] : c,
+          phs = activeGroup.photos,
+          pi = Math.min(this.state.photoIdx, phs.length - 1),
+          ph = phs[pi];
         const all = i === -1;
         const pad2 = (x) => String(x).padStart(2, "0");
         const tabPrefix =
-          c.name === "Quartos"
-            ? { EN: "Bedroom", ES: "Habitación" }[this.state.lang] || "Quarto"
-            : c.name === "Banheiros"
-              ? { EN: "Bathroom", ES: "Baño" }[this.state.lang] || "Banheiro"
-              : "";
+          !hasSub && c.name === "Banheiros"
+            ? { EN: "Bathroom", ES: "Baño" }[this.state.lang] || "Banheiro"
+            : "";
         return {
           idx: i,
           name: c.name,
-          items: c.items,
-          tabs: tabPrefix
-            ? c.photos.map((_, j) => ({
+          items: activeGroup.items || c.items,
+          tabs: hasSub
+            ? c.subgroups.map((sg, j) => ({
                 idx: j,
-                name: `${tabPrefix} ${j + 1}`,
-                active: j === pi,
-                pick: () => this.setState({ photoIdx: j, catZoom: false, catZoom2x: false }),
+                name: sg.name,
+                active: j === si,
+                pick: () => this.setState({ subIdx: j, photoIdx: 0, catZoom: false, catZoom2x: false }),
               }))
-            : [],
+            : tabPrefix
+              ? phs.map((_, j) => ({
+                  idx: j,
+                  name: `${tabPrefix} ${j + 1}`,
+                  active: j === pi,
+                  pick: () => this.setState({ photoIdx: j, catZoom: false, catZoom2x: false }),
+                }))
+              : [],
           pos: all
             ? { EN: "all", ES: "todas" }[this.state.lang] || "todas"
             : `${i + 1} ${{ EN: "of", ES: "de" }[this.state.lang] || "de"} ${n}`,
@@ -3440,11 +3583,13 @@ class Component extends DCLogic {
           mainCap: !!ph.src && !!ph.label && !ph.video,
           mainTag: this.tr(ph.tag || ""),
           hasTag: !!ph.src && !!ph.tag,
-          counter: `${pad2(pi + 1)} / ${pad2(c.photos.length)}`,
-          thumbs: c.photos.map((t, j) => ({
+          counter: `${pad2(pi + 1)} / ${pad2(phs.length)}`,
+          thumbs: phs.map((t, j) => ({
             n: j + 1,
             vid: !!t.video,
-            bg: this.photoBg(t),
+            vidSrc: t.video || "",
+            hasPoster: !!t.src,
+            bg: t.src ? this.photoBg(t) : "#24100c",
             active: j === pi,
             ring: j === pi ? "2px solid #e3b48f" : "2px solid transparent",
             o: j === pi ? 1 : 0.55,
@@ -3615,8 +3760,8 @@ export function template(v) {
                   <a href={"#lazer"} style={__css(`color:${v.navLink ?? ""};text-decoration:none`)}>
                     {"Galeria"}
                   </a>
-                  <a href={"#depoimentos"} style={__css(`color:${v.navLink ?? ""};text-decoration:none`)}>
-                    {"Depoimentos"}
+                  <a href={"#reserva"} style={__css(`color:${v.navLink ?? ""};text-decoration:none`)}>
+                    {"Reserva"}
                   </a>
                   <a href={"#localizacao"} style={__css(`color:${v.navLink ?? ""};text-decoration:none`)}>
                     {"Localização"}
@@ -3800,7 +3945,7 @@ export function template(v) {
                     `font:700 13px 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a4f37;opacity:${v.aboutEyebrowO ?? ""};transition:opacity .4s ease-out`,
                   )}
                 >
-                  {"A chácara"}
+                  {"A casa"}
                 </span>
                 <h2
                   translate={"no"}
@@ -4372,7 +4517,7 @@ export function template(v) {
                 style={__css("margin:0;font-size:17px;line-height:1.65;color:#4a3a32;max-width:600px;text-wrap:pretty")}
               >
                 {
-                  "Uma chácara ampla e ventilada, pensada para grupos grandes sem perder o aconchego. Veja o que ela oferece."
+                  "Uma casa ampla e ventilada, pensada para grupos grandes sem perder o aconchego. Veja o que ela oferece."
                 }
               </p>
             </div>
@@ -4803,7 +4948,7 @@ export function template(v) {
                   "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;color:#f6eee4",
                 )}
               >
-                {"Conheça cada canto da chácara."}
+                {"Conheça cada canto da casa."}
               </h2>
             </div>
           </div>
@@ -4829,8 +4974,6 @@ export function template(v) {
                         <span className={"glc-title"}>{__t(c.name)}</span>
                         <span className={"glc-desc"}>
                           <span style={__css("color:#e3b48f;margin-right:4px")}>{"•"}</span>
-                          {__t(c.count)}
-                          {" fotos · "}
                           {__t(c.desc)}
                         </span>
                         <span className={"glc-cta"}>
@@ -6248,7 +6391,7 @@ export function template(v) {
                     "position:relative;margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.02em;color:#2b1d17;padding-right:30px",
                   )}
                 >
-                  {"Onde fica a chácara"}
+                  {"Onde fica a casa"}
                 </h2>
               </div>
               <div style={__css("display:flex;align-items:flex-start;gap:12px")}>
@@ -6425,7 +6568,7 @@ export function template(v) {
                   "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,4.8vw,64px);line-height:1.02;letter-spacing:-.02em;color:#2b1d17;text-wrap:balance",
                 )}
               >
-                {"Acompanhe a chácara no Instagram."}
+                {"Acompanhe a casa no Instagram."}
               </h2>
               <p style={__css("margin:0;font-size:17px;line-height:1.65;color:#4a3a32")}>
                 {"Fotos da casa, dos coelhos e dos fins de tarde no litoral norte de Alagoas."}
@@ -6604,7 +6747,7 @@ export function template(v) {
                 "margin:0;max-width:780px;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em;color:#fbf3ea;text-wrap:balance",
               )}
             >
-              {"Sua chácara para reunir todo mundo"}
+              {"Sua casa para reunir todo mundo"}
             </h2>
             <p style={__css("margin:0;max-width:520px;font-size:17px;line-height:1.6;color:#e3d7b8;text-wrap:pretty")}>
               {"Veja as datas livres e fale com a gente pelo WhatsApp."}
@@ -6897,6 +7040,15 @@ export function template(v) {
                     className={`vblb-thumb${t.active ? " is-active" : ""}`}
                     style={__css(`background:${t.bg ?? ""}`)}
                   >
+                    {t.vid && !t.hasPoster ? (
+                      <video
+                        src={`${t.vidSrc}#t=0.5`}
+                        muted={true}
+                        playsInline={true}
+                        preload={"metadata"}
+                        style={__css("position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;border-radius:2px")}
+                      />
+                    ) : null}
                     {t.vid ? (
                       <span aria-hidden={"true"} className={"vblb-thumb-play"}>
                         <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"#fbf3ea"}>
@@ -6911,13 +7063,20 @@ export function template(v) {
               <div className={"vblb-stage"}>
                 {v.cat.isVideo ? (
                   <video
+                    key={v.cat.mainVideo}
                     src={v.cat.mainVideo}
-                    poster={v.cat.mainPoster}
+                    poster={v.cat.mainPoster || undefined}
                     autoPlay={true}
                     muted={true}
                     loop={true}
                     playsInline={true}
                     controls={true}
+                    onVolumeChange={(e) => {
+                      if (!e.currentTarget.muted || e.currentTarget.volume > 0) {
+                        e.currentTarget.muted = true;
+                        e.currentTarget.volume = 0;
+                      }
+                    }}
                     className={"vblb-media"}
                   />
                 ) : v.cat.mainSrc ? (
