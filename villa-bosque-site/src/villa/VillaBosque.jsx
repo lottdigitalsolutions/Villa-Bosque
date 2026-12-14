@@ -244,6 +244,7 @@ class Component extends DCLogic {
         "Campo de futebol": "Soccer field",
         "Campo e quadras": "Field and courts",
         "2 quartos": "2 bedrooms",
+        Sobre: "About",
         "O lugar é aconchegante, equipe super atenciosa e a praia maravilhosa!!!":
           "The place is cozy, the team is super attentive, and the beach is wonderful!!!",
         "A casa de Karyna é perfeita para dias de tranquilidade com a família ou amigos. A casa tem muitas opções de lazer e toda a estrutura. O campinho e a piscina são perfeitos para divertir crianças e adultos. O condomínio é tranquilo e possui outras opções de lazer.":
@@ -650,6 +651,7 @@ class Component extends DCLogic {
         "Campo de futebol": "Cancha de fútbol",
         "Campo e quadras": "Cancha y pistas",
         "2 quartos": "2 habitaciones",
+        Sobre: "Acerca",
         "O lugar é aconchegante, equipe super atenciosa e a praia maravilhosa!!!":
           "El lugar es acogedor, el equipo súper atento y la playa maravillosa!!!",
         "A casa de Karyna é perfeita para dias de tranquilidade com a família ou amigos. A casa tem muitas opções de lazer e toda a estrutura. O campinho e a piscina são perfeitos para divertir crianças e adultos. O condomínio é tranquilo e possui outras opções de lazer.":
@@ -3542,7 +3544,7 @@ export function template(v) {
               <>
                 <nav style={__css("display:flex;gap:30px;font-size:14px;white-space:nowrap")}>
                   <a href={"#sobre"} style={__css(`color:${v.navLink ?? ""};text-decoration:none`)}>
-                    {"A chácara"}
+                    {"Sobre"}
                   </a>
                   <a href={"#lazer"} style={__css(`color:${v.navLink ?? ""};text-decoration:none`)}>
                     {"Galeria"}
