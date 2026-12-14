@@ -20,6 +20,7 @@ class Component extends DCLogic {
       calRev: 0,
       calLoading: true,
       calSynced: false,
+      revIdx: 0,
       lang: "PT",
       faq: 0,
       guideOpen: false,
@@ -2893,6 +2894,34 @@ class Component extends DCLogic {
     }
     this.setState({ calLoading: false });
   }
+  scrollRevTo(idx) {
+    const track = document.querySelector(".vb-rev-track");
+    if (!track) return;
+    const cards = [...track.querySelectorAll(".vb-rev-card")];
+    if (!cards.length) return;
+    const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+    const card = cards[clamped];
+    const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    track.scrollTo({ left: Math.max(0, card.offsetLeft - padLeft), behavior: "smooth" });
+    this.setState({ revIdx: clamped });
+  }
+  onRevScroll(e) {
+    const track = e.currentTarget;
+    const cards = [...track.querySelectorAll(".vb-rev-card")];
+    if (!cards.length) return;
+    const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const sl = track.scrollLeft + padLeft;
+    let best = 0,
+      bestDist = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft - sl);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    });
+    if (best !== this.state.revIdx) this.setState({ revIdx: best });
+  }
   componentDidMount() {
     this.loadAirbnbCalendar();
     this._icalTimer = setInterval(() => this.loadAirbnbCalendar(), 5 * 60 * 1000);
@@ -3061,7 +3090,15 @@ class Component extends DCLogic {
         );
         this.allCat = {
           name: "Todas as fotos",
-          items: ["Casa Principal, Anexo, área de lazer, esportes e criação de animais"],
+          items: [
+            "Anexo",
+            "Casa Principal",
+            "Área de Lazer",
+            "Quartos",
+            "Banheiros",
+            "Experiências",
+            "Praia e Rio",
+          ],
           photos,
         };
       }
@@ -6193,11 +6230,14 @@ export function template(v) {
               </h2>
             </div>
             <div
+              className={"vb-rev-track"}
+              onScroll={(e) => this.onRevScroll(e)}
               style={__css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px")}
             >
               {(Array.isArray(v.reviews) ? v.reviews : []).map((rv, $index) => (
                 <React.Fragment key={$index}>
                   <figure
+                    className={"vb-rev-card"}
                     style={__css(
                       "margin:0;background:#fbf6ef;border:1px solid rgba(122,42,33,.1);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:18px",
                     )}
@@ -6254,6 +6294,38 @@ export function template(v) {
                   </figure>
                 </React.Fragment>
               ))}
+            </div>
+            <div className={"vb-rev-nav"} aria-label={"Navegar depoimentos"}>
+              <button
+                type={"button"}
+                aria-label={"Depoimento anterior"}
+                className={"vb-rev-arrow"}
+                disabled={this.state.revIdx <= 0}
+                onClick={() => this.scrollRevTo((this.state.revIdx || 0) - 1)}
+              >
+                {"←"}
+              </button>
+              <div className={"vb-rev-dots"}>
+                {(Array.isArray(v.reviews) ? v.reviews : []).map((_, $index) => (
+                  <button
+                    key={$index}
+                    type={"button"}
+                    aria-label={`Depoimento ${$index + 1}`}
+                    aria-current={this.state.revIdx === $index ? "true" : undefined}
+                    className={`vb-rev-dot${this.state.revIdx === $index ? " is-active" : ""}`}
+                    onClick={() => this.scrollRevTo($index)}
+                  />
+                ))}
+              </div>
+              <button
+                type={"button"}
+                aria-label={"Próximo depoimento"}
+                className={"vb-rev-arrow"}
+                disabled={this.state.revIdx >= (Array.isArray(v.reviews) ? v.reviews.length - 1 : 0)}
+                onClick={() => this.scrollRevTo((this.state.revIdx || 0) + 1)}
+              >
+                {"→"}
+              </button>
             </div>
           </div>
         </section>
