@@ -17,7 +17,7 @@ html, body {
 @media (max-width: 899px) {
   .vb-acc-stage {
     position: relative;
-    height: 220svh;
+    height: 145svh;
   }
   .vb-acc {
     position: sticky !important;

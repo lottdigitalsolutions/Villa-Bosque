@@ -27,6 +27,7 @@ class Component extends DCLogic {
       faq: 0,
       guideOpen: false,
       guideTab: 0,
+      toursOpen: false,
       wide: typeof window !== "undefined" ? window.innerWidth >= 900 : true,
     };
     this.onResize = () => {
@@ -44,7 +45,7 @@ class Component extends DCLogic {
     ];
     this.aboutTitle = "Conforto, tranquilidade e espaço de sobra para curtir com a família";
     this.aboutBody =
-      "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. São 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.";
+      "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. A 400 m da praia e bem próxima do Rio Santo Antônio, são 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.";
     this.aboutBodyWords = this.aboutBody.split(" ");
     this.aboutTitleWords = this.aboutTitle.split(" ");
     this.I18N = {
@@ -214,8 +215,8 @@ class Component extends DCLogic {
         "5 estrelas": "5 stars",
         "A casa": "The house",
         "A chácara": "The villa",
-        "A praia da vila, com barracas na areia, coqueiros ao longo da orla e mar tranquilo para as crianças.":
-          "The village beach, with kiosks on the sand, coconut palms along the shore and calm water for the kids.",
+        "Praia paradisíaca e preservada, com coqueiros ao longo da orla e mar tranquilo. Por não ter estrutura de bar na areia, vale levar cadeiras, guarda-sol e cooler.":
+          "A preserved paradise beach lined with coconut palms and calm waters. Since there are no beach bars, bring chairs, an umbrella, and a cooler.",
         "A praia fica a 400 m. Maceió está a 45 km.": "The beach is 400 m away. Maceió is 45 km away.",
         Abril: "April",
         "Abrir no Google Maps": "Open in Google Maps",
@@ -229,7 +230,7 @@ class Component extends DCLogic {
         "Alta temporada": "High season",
         "Ar-condicionado": "Air conditioning",
         "Até 16 pessoas, ou 20 com crianças pequenas": "Up to 16 guests, or 20 with young children",
-        "Até 16 pessoas. Com crianças pequenas, até 20.": "Up to 16 guests. With young children, up to 20.",
+        "16 adultos, até 20 com crianças.": "16 adults, up to 20 with children.",
         "Banheiro 2": "Bathroom 2",
         "Banheiro 3": "Bathroom 3",
         "Banheiro 4": "Bathroom 4",
@@ -240,6 +241,11 @@ class Component extends DCLogic {
           "Calendar updated with current bookings. Pick your check-in and check-out and send them via WhatsApp.",
         "Campo de futebol": "Soccer field",
         "Campo e quadras": "Field and courts",
+        "2 quartos": "2 bedrooms",
+        "2 banheiros": "2 bathrooms",
+        "Cozinha completa": "Full kitchen",
+        "Casa Principal": "Main House",
+        Anexo: "Annex",
         "Casa maravilhosa, ambientes internos e externos muito acolhedores e tranquilos. Todos os presentes ficaram querendo retornar outras vezes, Karyna está de parabéns por ter um ambiente tão agradável. Assim como o tratamento dela, carismática e prestativa em todos os momentos, o que facilitou cada vez mais a estadia. Estamos todos ansiosos para voltar!":
           "Wonderful house, with very cozy and peaceful indoor and outdoor spaces. Everyone who came wants to return again. Congratulations to Karyna for such a pleasant place, and for her warm, helpful attention at every moment, which made the stay even easier. We are all looking forward to coming back!",
         "A experiência da estadia foi extremamente satisfatória, vivemos dias felizes e de descanso na casa. O espaço é exatamente igual às fotos, muito limpo, organizado e com diversas opções de lazer para tirar as crianças das telas. A piscina é outro ponto forte, sempre com uma temperatura agradável e durante a noite a água fica ainda mais quentinha, parecendo ser aquecida. A anfitriã, Karyna, estava sempre em prontidão para qualquer necessidade que surgisse. Do mesmo modo, o zelador, Antônio, e a cozinheira, Maria, foram cordiais e muito solícitos. O condomínio é tranquilo e arborizado, próximo à praia, entretanto o trecho não nos agradou muito, pois apesar de ser um lugar bonito, por ser próximo ao rio, a água estava um pouco turva e com vegetações, o que não tornou o banho tão convidativo. Entretanto, isso não foi um grande empecilho, pois a casa fica bem próxima a duas outras praias (cerca de 4 km). Enfim, a experiência foi excelente e queremos voltar outras vezes.":
@@ -248,8 +254,8 @@ class Component extends DCLogic {
           "My experience with my family was great; I recommend the place and will come back one day. The house is in a strategic spot for exploring the area: within about 2 hours by car you can reach the best beaches north of Maceió. It has a very large kids' pool, the animals and the playground, so it's well thought out for families. The condominium is super quiet and we heard no outside noise. The caretaker and the cleaning staff were very proactive and gave us tips about the house and the surroundings. Overall, the house made the experience very pleasant.",
         Churrasqueira: "Barbecue grill",
         "Churrasqueira e fogo de chão": "Barbecue grill and fire pit",
-        "Chácara de temporada no Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.":
-          "Vacation villa in Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.",
+        "Casa de praia com o encanto, o espaço e a liberdade de uma chácara — Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.":
+          "A beach house with the charm, space, and freedom of a country retreat — Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.",
         Coelhos: "Rabbits",
         "Coelhos e pássaros": "Rabbits and birds",
         "Como faço a reserva?": "How do I book?",
@@ -290,7 +296,14 @@ class Component extends DCLogic {
         "Guia da região": "Local guide",
         "Histórias de quem passou por aqui": "Stories from those who stayed here",
         "Hóspede no Airbnb": "Airbnb guest",
-        "Informação a confirmar.": "To be confirmed.",
+        "O check-in é às 12:00 e o check-out às 14:00, mas esses horários podem variar conforme a época do ano e a disponibilidade.":
+          "Check-in is at 12:00 PM and check-out is at 2:00 PM, though these times may vary depending on the time of year and availability.",
+        "Pode fazer festa com som alto?": "Are parties with loud music allowed?",
+        "Comemorações familiares são permitidas e o som deve ser ambiente. Evitar som alto principalmente entre 22:00 e 8:00 horas.":
+          "Family celebrations are allowed with ambient music. Avoid loud music, especially between 10:00 PM and 8:00 AM.",
+        "O que está incluído no pacote?": "What is included in the package?",
+        "Taxa de limpeza, piscineiro e energia até 50kw/dia. Para estimular o consumo consciente da energia, só cobramos quando ultrapassa essa média estabelecida.":
+          "Cleaning fee, pool attendant, and electricity up to 50 kW/day. To encourage mindful energy use, we only charge if usage exceeds this daily average.",
         Janeiro: "January",
         Julho: "July",
         Junho: "June",
@@ -322,8 +335,8 @@ class Component extends DCLogic {
         Piscina: "Pool",
         "Piscina adulto e infantil privativa": "Private adult and kids' pool",
         "Piscina adulto e infantil privativa, com cascata": "Private adult and kids' pool with a waterfall",
-        "Piscina privativa com área adulto e área infantil, com cascata.":
-          "Private pool with an adult area and a kids' area, with a waterfall.",
+        "Piscina privativa com área adulto e área infantil, com cascata, aquecida naturalmente no verão.":
+          "Private pool with an adult area and a kids' area, with a waterfall, naturally heated in the summer.",
         "Piscina adulto e infantil": "Adult and kids' pool",
         "Piscina e gramado": "Pool and lawn",
         "Piscina infantil": "Kids' pool",
@@ -364,8 +377,8 @@ class Component extends DCLogic {
         "Slackline e parquinho infantil": "Slackline and kids' playground",
         "Sua chácara para reunir todo mundo": "Your villa to bring everyone together",
         "Sua estadia": "Your stay",
-        "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. São 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
-          "Our beach house brings together the charm, space, and freedom of a true country retreat. 3,000 m² of green area, surrounded by nature and designed for leisure, fun, and quality time for the whole family. Here, every experience has its own charm: connecting with nature, the joy of interacting with the animals, and gathering friends around the fire pit over good wine and conversation under a starry sky. Much more than a stay, an invitation to live unique moments, create memories, and enjoy the best of life.",
+        "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. A 400 m da praia e bem próxima do Rio Santo Antônio, são 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
+          "Our beach house brings together the charm, space, and freedom of a true country retreat. Just 400 m from the beach and close to the Santo Antônio River, it offers 3,000 m² of green area surrounded by nature and designed for leisure, fun, and quality time for the whole family. Here, every experience has its own charm: connecting with nature, the joy of interacting with the animals, and gathering friends around the fire pit over good wine and conversation under a starry sky. Much more than a stay, an invitation to live unique moments, create memories, and enjoy the best of life.",
         "Também estamos no": "Also find us on",
         "Texto de exemplo: as crianças passaram o dia entre a piscina e os coelhos.":
           "Sample text: the kids spent the day between the pool and the rabbits.",
@@ -405,8 +418,8 @@ class Component extends DCLogic {
         "com crianças pequenas": "with young children",
         noites: "nights",
         "Área de lazer": "Leisure area",
-        "Área de lazer, cozinha, quartos, banheiros, esportes e criação de animais":
-          "Leisure area, kitchen, bedrooms, bathrooms, sports and farm animals",
+        "Casa Principal, Anexo, área de lazer, esportes e criação de animais":
+          "Main House, Annex, leisure area, sports and farm animals",
         "Área gourmet": "Gourmet area",
         "Esportes e parquinho": "Sports and playground",
         Idioma: "Language",
@@ -586,8 +599,8 @@ class Component extends DCLogic {
         "5 estrelas": "5 estrellas",
         "A casa": "La casa",
         "A chácara": "La quinta",
-        "A praia da vila, com barracas na areia, coqueiros ao longo da orla e mar tranquilo para as crianças.":
-          "La playa del pueblo, con chiringuitos en la arena, cocoteros a lo largo de la orilla y mar tranquilo para los niños.",
+        "Praia paradisíaca e preservada, com coqueiros ao longo da orla e mar tranquilo. Por não ter estrutura de bar na areia, vale levar cadeiras, guarda-sol e cooler.":
+          "Playa paradisíaca y preservada, con cocoteros a lo largo de la orilla y mar tranquilo. Al no contar con bares en la arena, conviene llevar sillas, sombrilla y conservadora.",
         "A praia fica a 400 m. Maceió está a 45 km.": "La playa está a 400 m. Maceió está a 45 km.",
         Abril: "Abril",
         "Abrir no Google Maps": "Abrir en Google Maps",
@@ -601,7 +614,7 @@ class Component extends DCLogic {
         "Alta temporada": "Temporada alta",
         "Ar-condicionado": "Aire acondicionado",
         "Até 16 pessoas, ou 20 com crianças pequenas": "Hasta 16 personas, o 20 con niños pequeños",
-        "Até 16 pessoas. Com crianças pequenas, até 20.": "Hasta 16 personas. Con niños pequeños, hasta 20.",
+        "16 adultos, até 20 com crianças.": "16 adultos, hasta 20 con niños.",
         "Banheiro 2": "Baño 2",
         "Banheiro 3": "Baño 3",
         "Banheiro 4": "Baño 4",
@@ -612,6 +625,11 @@ class Component extends DCLogic {
           "Calendario actualizado con las reservas. Elige la entrada y la salida y envíalas por WhatsApp.",
         "Campo de futebol": "Cancha de fútbol",
         "Campo e quadras": "Cancha y pistas",
+        "2 quartos": "2 habitaciones",
+        "2 banheiros": "2 baños",
+        "Cozinha completa": "Cocina completa",
+        "Casa Principal": "Casa Principal",
+        Anexo: "Anexo",
         "Casa maravilhosa, ambientes internos e externos muito acolhedores e tranquilos. Todos os presentes ficaram querendo retornar outras vezes, Karyna está de parabéns por ter um ambiente tão agradável. Assim como o tratamento dela, carismática e prestativa em todos os momentos, o que facilitou cada vez mais a estadia. Estamos todos ansiosos para voltar!":
           "Casa maravillosa, con espacios interiores y exteriores muy acogedores y tranquilos. Todos los presentes quisieron volver otras veces. Felicitaciones a Karyna por un lugar tan agradable, y por su trato carismático y servicial en todo momento, que facilitó aún más la estadía. ¡Estamos todos ansiosos por volver!",
         "A experiência da estadia foi extremamente satisfatória, vivemos dias felizes e de descanso na casa. O espaço é exatamente igual às fotos, muito limpo, organizado e com diversas opções de lazer para tirar as crianças das telas. A piscina é outro ponto forte, sempre com uma temperatura agradável e durante a noite a água fica ainda mais quentinha, parecendo ser aquecida. A anfitriã, Karyna, estava sempre em prontidão para qualquer necessidade que surgisse. Do mesmo modo, o zelador, Antônio, e a cozinheira, Maria, foram cordiais e muito solícitos. O condomínio é tranquilo e arborizado, próximo à praia, entretanto o trecho não nos agradou muito, pois apesar de ser um lugar bonito, por ser próximo ao rio, a água estava um pouco turva e com vegetações, o que não tornou o banho tão convidativo. Entretanto, isso não foi um grande empecilho, pois a casa fica bem próxima a duas outras praias (cerca de 4 km). Enfim, a experiência foi excelente e queremos voltar outras vezes.":
@@ -620,8 +638,8 @@ class Component extends DCLogic {
           "Mi experiencia con la familia fue excelente; recomiendo el lugar y volveré algún día. La casa está en un punto estratégico para explorar la región: en unas 2 horas en coche llegas a las mejores playas al norte de Maceió. Tiene una piscina infantil muy grande, los animales y el parque infantil, así que está muy pensada para ir en familia. El condominio es súper tranquilo y no oímos ruidos externos. El casero y la responsable de la limpieza fueron muy proactivos y nos dieron consejos sobre la casa y los alrededores. En general, la casa hizo de la experiencia algo muy agradable.",
         Churrasqueira: "Parrilla",
         "Churrasqueira e fogo de chão": "Parrilla y fogón",
-        "Chácara de temporada no Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.":
-          "Quinta de temporada en el Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.",
+        "Casa de praia com o encanto, o espaço e a liberdade de uma chácara — Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.":
+          "Casa de playa con el encanto, el espacio y la libertad de una quinta — Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas.",
         Coelhos: "Conejos",
         "Coelhos e pássaros": "Conejos y pájaros",
         "Como faço a reserva?": "¿Cómo hago la reserva?",
@@ -664,7 +682,14 @@ class Component extends DCLogic {
         "Guia da região": "Guía de la región",
         "Histórias de quem passou por aqui": "Historias de quienes pasaron por aquí",
         "Hóspede no Airbnb": "Huésped en Airbnb",
-        "Informação a confirmar.": "Información por confirmar.",
+        "O check-in é às 12:00 e o check-out às 14:00, mas esses horários podem variar conforme a época do ano e a disponibilidade.":
+          "El check-in es a las 12:00 y el check-out a las 14:00, aunque estos horarios pueden variar según la época del año y la disponibilidad.",
+        "Pode fazer festa com som alto?": "¿Se pueden hacer fiestas con música alta?",
+        "Comemorações familiares são permitidas e o som deve ser ambiente. Evitar som alto principalmente entre 22:00 e 8:00 horas.":
+          "Se permiten celebraciones familiares con música ambiental. Evitar música alta principalmente entre las 22:00 y las 8:00 horas.",
+        "O que está incluído no pacote?": "¿Qué está incluido en el paquete?",
+        "Taxa de limpeza, piscineiro e energia até 50kw/dia. Para estimular o consumo consciente da energia, só cobramos quando ultrapassa essa média estabelecida.":
+          "Tarifa de limpieza, mantenimiento de piscina y energía hasta 50 kW/día. Para fomentar el consumo consciente de energía, solo cobramos cuando se supera este promedio establecido.",
         Janeiro: "Enero",
         Julho: "Julio",
         Junho: "Junio",
@@ -696,8 +721,8 @@ class Component extends DCLogic {
         Piscina: "Piscina",
         "Piscina adulto e infantil privativa": "Piscina privada para adultos y niños",
         "Piscina adulto e infantil privativa, com cascata": "Piscina privada para adultos y niños, con cascada",
-        "Piscina privativa com área adulto e área infantil, com cascata.":
-          "Piscina privada con área para adultos y área infantil, con cascada.",
+        "Piscina privativa com área adulto e área infantil, com cascata, aquecida naturalmente no verão.":
+          "Piscina privada con área para adultos y área infantil, con cascada, climatizada naturalmente en el verano.",
         "Piscina adulto e infantil": "Piscina para adultos y niños",
         "Piscina e gramado": "Piscina y césped",
         "Piscina infantil": "Piscina infantil",
@@ -738,8 +763,8 @@ class Component extends DCLogic {
         "Slackline e parquinho infantil": "Slackline y parque infantil",
         "Sua chácara para reunir todo mundo": "Tu quinta para reunir a todos",
         "Sua estadia": "Tu estadía",
-        "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. São 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
-          "Nuestra casa de playa reúne el encanto, la amplitud y la libertad de una verdadera quinta. Son 3.000 m² de área verde, rodeados de naturaleza y preparados para ofrecer momentos de ocio, diversión y convivencia para toda la familia. Aquí, cada experiencia tiene un encanto especial: la conexión con la naturaleza, la alegría de interactuar con los animales y el placer de reunir a los amigos alrededor del fogón, disfrutando de un buen vino y buenas conversaciones bajo el cielo estrellado. Mucho más que un hospedaje, una invitación a vivir momentos únicos, crear recuerdos y disfrutar lo mejor de la vida.",
+        "Nossa casa de praia reúne o encanto, a amplitude e a liberdade de uma verdadeira chácara. A 400 m da praia e bem próxima do Rio Santo Antônio, são 3 mil m² de área verde, cercados pela natureza e preparados para proporcionar momentos de lazer, diversão e convivência para toda a família. Aqui, cada experiência tem um encanto especial: a conexão com a natureza, a alegria de interagir com os animais e o prazer de reunir os amigos ao redor do fogo de chão, apreciando um bom vinho e boas conversas sob o céu estrelado. Muito mais que uma hospedagem, um convite para viver momentos únicos, criar memórias e desfrutar o melhor da vida.":
+          "Nuestra casa de playa reúne el encanto, la amplitud y la libertad de una verdadera quinta. A 400 m de la playa y muy cerca del Río Santo Antônio, son 3.000 m² de área verde, rodeados de naturaleza y preparados para ofrecer momentos de ocio, diversión y convivencia para toda la familia. Aquí, cada experiencia tiene un encanto especial: la conexión con la naturaleza, la alegría de interactuar con los animales y el placer de reunir a los amigos alrededor del fogón, disfrutando de un buen vino y buenas conversaciones bajo el cielo estrellado. Mucho más que un hospedaje, una invitación a vivir momentos únicos, crear recuerdos y disfrutar lo mejor de la vida.",
         "Também estamos no": "También estamos en",
         "Texto de exemplo: as crianças passaram o dia entre a piscina e os coelhos.":
           "Texto de ejemplo: los niños pasaron el día entre la piscina y los conejos.",
@@ -779,8 +804,8 @@ class Component extends DCLogic {
         "com crianças pequenas": "con niños pequeños",
         noites: "noches",
         "Área de lazer": "Área de ocio",
-        "Área de lazer, cozinha, quartos, banheiros, esportes e criação de animais":
-          "Área de ocio, cocina, habitaciones, baños, deportes y cría de animales",
+        "Casa Principal, Anexo, área de lazer, esportes e criação de animais":
+          "Casa Principal, Anexo, área de ocio, deportes y cría de animales",
         "Área gourmet": "Área gourmet",
         "Esportes e parquinho": "Deportes y parque infantil",
         Idioma: "Idioma",
@@ -899,59 +924,41 @@ class Component extends DCLogic {
     });
     this.cats = [
       {
-        name: "Área de lazer",
+        name: "Casa Principal",
         cover: "lazer-n01.webp",
-        items: [
-          "Piscina adulto e infantil privativa, com cascata",
-          "Redário e rede de descanso no jardim",
-          "Fogo de chão para as noites",
-        ],
+        items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa"],
         photos: [
           im("lazer-n01.webp", "Piscina infantil com cascata"),
-          im("lazer-n02.webp", "Redário", "82% center"),
-          im("lazer-n03.webp", "Quiosque no jardim", "center 88%"),
-          im("lazer-n04.webp", "Fogo de chão"),
-          im("lazer-n05.webp", "Jardim e piscina à noite"),
-          im("lazer-n06.webp", "Lounge para leitura e descanso"),
-          im("lazer-n07.webp", "Quiosques ao redor da piscina"),
-          im("lazer-n08.webp", "Rede no jardim"),
           im("lazer-n09.webp", "Piscina adulto e infantil vista de cima"),
-        ],
-      },
-      {
-        name: "Cozinha e Sala de Estar",
-        cover: "cozinha-n04.webp",
-        items: ["Cozinha equipada", "Sala de estar com TV", "Espaço gourmet com churrasqueira"],
-        photos: [
           im("cozinha-n01.webp", "Cozinha", null, "int"),
           im("cozinha-n02.webp", "Sala de estar", null, "int"),
           im("cozinha-n03.webp", "Sala com TV", null, "int"),
-          im("cozinha-n04.webp", "Espaço gourmet com churrasqueira", null, "ext"),
-          im("cozinha-n05.webp", "Pia e bancada do espaço gourmet", null, "ext"),
-          im("cat-cozinha.webp", "Churrasqueira", null, "ext"),
-          im("cozinha-n06.webp", "Sala na varanda", null, "ext"),
-        ],
-      },
-      {
-        name: "Quartos",
-        cover: "quarto-n03.webp",
-        items: ["4 quartos com ar-condicionado", "Até 16 pessoas, ou 20 com crianças pequenas"],
-        photos: [
           im("quarto-n01.webp", "Cama de casal e de solteiro"),
           im("quarto-n03.webp", "Duas camas de casal, com TV"),
           im("quarto-n04.webp", "Cama de casal e duas de solteiro"),
           im("quarto-n05.webp", "Duas camas de casal e uma de solteiro"),
+          im("banheiro-n01.webp", "Banheiro com barras de apoio"),
+          im("banheiro-n02.webp", "Banheiro com janela e box de vidro"),
+          im("banheiro-n03.webp", "Bancada em granito e box de vidro"),
+          im("banheiro-n05.webp", "Pia e box de vidro"),
+          im("lazer-n02.webp", "Redário", "82% center"),
+          im("lazer-n04.webp", "Fogo de chão"),
+          im("lazer-n05.webp", "Jardim e piscina à noite"),
+          im("lazer-n06.webp", "Lounge para leitura e descanso"),
+          im("lazer-n08.webp", "Rede no jardim"),
         ],
       },
       {
-        name: "Esportes e parquinhos",
-        cover: "esporte-m01.webp",
-        items: [
-          "Campo de futebol gramado com rede de proteção",
-          "Salão de jogos com sinuca e totó",
-          "Parquinho, slackline e jogos de tabuleiro",
-        ],
+        name: "Anexo",
+        cover: "cozinha-n04.webp",
+        items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa", "Churrasqueira"],
         photos: [
+          im("cozinha-n04.webp", "Espaço gourmet com churrasqueira", null, "ext"),
+          im("cozinha-n05.webp", "Pia e bancada do espaço gourmet", null, "ext"),
+          im("cat-cozinha.webp", "Churrasqueira", null, "ext"),
+          im("cozinha-n06.webp", "Sala na varanda", null, "ext"),
+          im("lazer-n03.webp", "Quiosque no jardim", "center 88%"),
+          im("lazer-n07.webp", "Quiosques ao redor da piscina"),
           im("esporte-m01.webp", "Campo de futebol"),
           im("esporte-m02.webp", "Salão de jogos com sinuca e totó"),
           im("esporte-m03.webp", "Parquinho"),
@@ -959,24 +966,6 @@ class Component extends DCLogic {
           im("esporte-m05.webp", "Slackline"),
           im("esporte-m06.webp", "Jogos de tabuleiro e frescobol"),
           im("esporte-m07.webp", "Sinuca no salão de jogos, à noite"),
-        ],
-      },
-      {
-        name: "Banheiros",
-        cover: "banheiro-n02.webp",
-        items: ["4 banheiros", "Box de vidro e chuveiro elétrico", "Bancadas em granito"],
-        photos: [
-          im("banheiro-n01.webp", "Banheiro com barras de apoio"),
-          im("banheiro-n02.webp", "Banheiro com janela e box de vidro"),
-          im("banheiro-n03.webp", "Bancada em granito e box de vidro"),
-          im("banheiro-n05.webp", "Pia e box de vidro"),
-        ],
-      },
-      {
-        name: "Criação de animais",
-        cover: "animais-n01.webp",
-        items: ["Criação de coelhos e aves, a parte favorita das crianças", "Viveiro amplo, coberto e telado"],
-        photos: [
           im("animais-n01.webp", "Viveiro com coelhos e patos"),
           im("animais-n02.webp", "Hora de alimentar os coelhos"),
           {
@@ -996,6 +985,18 @@ class Component extends DCLogic {
     this.state.catIdx = 0;
     this.state.photoIdx = 0;
     this.onKey = (e) => {
+      if (e.key === "Escape") {
+        if (this.state.toursOpen) {
+          this.setState({ toursOpen: false });
+          this.unlockScroll();
+          return;
+        }
+        if (this.state.guideOpen) {
+          this.setState({ guideOpen: false });
+          this.unlockScroll();
+          return;
+        }
+      }
       if (!this.state.catOpen) return;
       if (e.key === "Escape") {
         if (this.state.catZoom) this.setState({ catZoom: false, catZoom2x: false });
@@ -1448,8 +1449,8 @@ class Component extends DCLogic {
     const ids = [
       "topo",
       "sobre",
-      "lazer",
       "quartos",
+      "lazer",
       "criancas",
       "galeria",
       "reserva",
@@ -2434,8 +2435,8 @@ class Component extends DCLogic {
     const ids = [
       "topo",
       "sobre",
-      "lazer",
       "quartos",
+      "lazer",
       "criancas",
       "galeria",
       "reserva",
@@ -2618,7 +2619,7 @@ class Component extends DCLogic {
         );
         this.allCat = {
           name: "Todas as fotos",
-          items: ["Área de lazer, cozinha, quartos, banheiros, esportes e criação de animais"],
+          items: ["Casa Principal, Anexo, área de lazer, esportes e criação de animais"],
           photos,
         };
       }
@@ -2765,11 +2766,22 @@ class Component extends DCLogic {
         "Como faço a reserva?",
         "Escolha as datas no calendário e envie o pedido pelo WhatsApp. Confirmamos disponibilidade e valores por lá.",
       ],
-      ["Quantas pessoas a chácara comporta?", "Até 16 pessoas. Com crianças pequenas, até 20."],
+      ["Quantas pessoas a chácara comporta?", "16 adultos, até 20 com crianças."],
       ["Posso levar meu pet?", "Sim, pets são bem-vindos."],
       ["Qual a distância até a praia?", "A praia fica a 400 m. Maceió está a 45 km."],
-      ["Como é a piscina?", "Piscina privativa com área adulto e área infantil, com cascata."],
-      ["Qual o horário de check-in e check-out?", "Informação a confirmar."],
+      ["Como é a piscina?", "Piscina privativa com área adulto e área infantil, com cascata, aquecida naturalmente no verão."],
+      [
+        "Qual o horário de check-in e check-out?",
+        "O check-in é às 12:00 e o check-out às 14:00, mas esses horários podem variar conforme a época do ano e a disponibilidade.",
+      ],
+      [
+        "Pode fazer festa com som alto?",
+        "Comemorações familiares são permitidas e o som deve ser ambiente. Evitar som alto principalmente entre 22:00 e 8:00 horas.",
+      ],
+      [
+        "O que está incluído no pacote?",
+        "Taxa de limpeza, piscineiro e energia até 50kw/dia. Para estimular o consumo consciente da energia, só cobramos quando ultrapassa essa média estabelecida.",
+      ],
     ];
     const gN = [
       "Regras da casa",
@@ -2781,6 +2793,15 @@ class Component extends DCLogic {
     ];
     const gT = this.state.guideTab || 0;
     const gdV = {
+      toursOpen: !!this.state.toursOpen,
+      openTours: () => {
+        this.lockScroll();
+        this.setState({ toursOpen: true });
+      },
+      closeTours: () => {
+        this.setState({ toursOpen: false });
+        this.unlockScroll();
+      },
       guideOpen: !!this.state.guideOpen,
       openGuide: () => {
         this.lockScroll();
@@ -3002,17 +3023,17 @@ class Component extends DCLogic {
         return {
           name: c.name,
           count: c.photos.length,
-          flex: act ? 6 : 1,
+          flex: act ? (wide ? 1.55 : 1.85) : 1,
           bg: c.cover
             ? `url('/assets/${c.cover}') center / cover no-repeat`
             : "repeating-linear-gradient(135deg,#8c3a30 0 12px,#85342a 12px 24px)",
-          filter: act ? "brightness(1)" : "brightness(.82)",
-          scale: act ? "1" : "1.08",
-          labelO: act ? 1 : 0,
-          labelY: act ? "0" : "14px",
+          filter: act ? "brightness(1)" : "brightness(.76)",
+          scale: act ? "1" : "1.05",
+          labelO: act ? 1 : 0.8,
+          labelY: act ? "0" : "4px",
           o: on ? 1 : 0,
           tf: on ? "none" : "translateY(60px)",
-          delay: (i * 0.12).toFixed(2) + "s",
+          delay: (i * 0.14).toFixed(2) + "s",
           hover: () => {
             if (wide && this.state.catActive !== i) this.setState({ catActive: i });
           },
@@ -3163,7 +3184,7 @@ class Component extends DCLogic {
           pos: "15% center",
           title: "Praia de Barra de Santo Antônio",
           photo: "Praia de Barra de Santo Antônio",
-          text: "A praia da vila, com barracas na areia, coqueiros ao longo da orla e mar tranquilo para as crianças.",
+          text: "Praia paradisíaca e preservada, com coqueiros ao longo da orla e mar tranquilo. Por não ter estrutura de bar na areia, vale levar cadeiras, guarda-sol e cooler.",
         },
         {
           n: "02",
@@ -3183,8 +3204,8 @@ class Component extends DCLogic {
         },
         {
           n: "04",
-          img: "/assets/guia-milagres.webp",
-          pos: "54% center",
+          img: "/assets/guia-milagres.jpg",
+          pos: "center",
           title: "São Miguel dos Milagres",
           photo: "São Miguel dos Milagres",
           text: "Destino imperdível do litoral norte de Alagoas, com piscinas naturais e passeios de jangada.",
@@ -3492,119 +3513,6 @@ export function template(v) {
                 </p>
               </div>
             </div>
-          </div>
-        </section>
-        <section id={"lazer"} style={__css("background:#7a2a21;color:#f3ece2;scroll-margin-top:70px")}>
-          <div
-            style={__css(
-              "max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,160px) 24px;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)",
-            )}
-          >
-            <div
-              style={__css(
-                "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 64px;align-items:end",
-              )}
-            >
-              <div style={__css("display:flex;flex-direction:column;gap:24px")}>
-                <span
-                  style={__css(
-                    "font:700 13px 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:#e3b48f",
-                  )}
-                >
-                  {"Galeria"}
-                </span>
-                <h2
-                  style={__css(
-                    "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;color:#f6eee4",
-                  )}
-                >
-                  {"Conheça cada canto da chácara."}
-                </h2>
-              </div>
-              <p style={__css("margin:0;font-size:17px;line-height:1.65;color:#f3d9c4;max-width:440px")}>
-                {"Passe pelas categorias e clique em uma delas para ver todas as fotos, da área de lazer aos quartos."}
-              </p>
-            </div>
-            <div className={"vb-acc-stage"}>
-              <div className={"vb-acc"} style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
-              {(Array.isArray(v.cats) ? v.cats : []).map((c, $index) => (
-                <React.Fragment key={$index}>
-                  <button
-                    type={"button"}
-                    aria-label={`Ver fotos: ${c.name ?? ""}`}
-                    onClick={c.open}
-                    onMouseEnter={c.hover}
-                    onFocus={c.hover}
-                    className={"lz-anim"}
-                    style={__css(
-                      `position:relative;flex:${c.flex ?? ""} 1 0;min-width:0;min-height:0;border:0;padding:0;margin:0;cursor:pointer;overflow:hidden;background:#5e2a22;text-align:left;opacity:${c.o ?? ""};transform:${c.tf ?? ""};transition:flex .9s cubic-bezier(.16,1,.3,1),opacity 1s ease-out ${c.delay ?? ""},transform 1.2s cubic-bezier(.16,1,.3,1) ${c.delay ?? ""}`,
-                    )}
-                  >
-                    <span
-                      style={__css(
-                        `position:absolute;inset:0;background:${c.bg ?? ""};background-size:cover;background-position:center;filter:${c.filter ?? ""};transform:scale(${c.scale ?? ""});transition:filter .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1)`,
-                      )}
-                    />
-                    <span
-                      style={__css(
-                        "position:absolute;inset:0;background:linear-gradient(to top,rgba(30,12,8,.78),rgba(30,12,8,0) 50%)",
-                      )}
-                    />
-                    <span
-                      className={"vb-acc-label"}
-                      style={__css(
-                        `position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;color:#fbf3ea;opacity:${c.labelO ?? ""};transform:translateY(${c.labelY ?? ""});transition:opacity .5s ease .2s,transform .7s cubic-bezier(.16,1,.3,1) .15s;white-space:nowrap`,
-                      )}
-                    >
-                      <span
-                        style={__css(
-                          "display:flex;align-items:center;gap:12px;font-family:'IM Fell English',serif;font-size:clamp(22px,2.2vw,30px)",
-                        )}
-                      >
-                        <span style={__css("width:2px;height:.9em;background:#e3b48f;flex:none")} />
-                        {__t(c.name)}
-                      </span>
-                      <span
-                        style={__css(
-                          "font:700 12px 'Courier Prime',monospace;letter-spacing:.16em;text-transform:uppercase;color:#e3b48f;padding-left:14px",
-                        )}
-                      >
-                        {__t(c.count)}
-                        {" fotos · ver galeria"}
-                      </span>
-                    </span>
-                  </button>
-                </React.Fragment>
-              ))}
-              </div>
-            </div>
-            <button
-              type={"button"}
-              className={"vb-all-btn"}
-              onClick={v.openAll}
-              style={__css(
-                "align-self:center;margin-top:clamp(8px,1.5vw,20px);display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-bottom:1px solid rgba(251,243,234,.55);padding:0 2px 12px;cursor:pointer;color:#fbf3ea;font:500 15px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase",
-              )}
-            >
-              <svg
-                aria-hidden={"true"}
-                width={"20"}
-                height={"20"}
-                viewBox={"0 0 24 24"}
-                fill={"none"}
-                stroke={"currentColor"}
-                strokeWidth={"1.6"}
-              >
-                <rect x={"4"} y={"4"} width={"6.5"} height={"6.5"} rx={"1"} />
-                <rect x={"13.5"} y={"4"} width={"6.5"} height={"6.5"} rx={"1"} />
-                <rect x={"4"} y={"13.5"} width={"6.5"} height={"6.5"} rx={"1"} />
-                <rect x={"13.5"} y={"13.5"} width={"6.5"} height={"6.5"} rx={"1"} />
-              </svg>
-              {"Ver todas as fotos"}
-              <span aria-hidden={"true"} style={__css("font-size:20px;letter-spacing:0")}>
-                {"→"}
-              </span>
-            </button>
           </div>
         </section>
         <section
@@ -4156,38 +4064,6 @@ export function template(v) {
                   strokeLinecap={"round"}
                   strokeLinejoin={"round"}
                 >
-                  <path d={"M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6"} />
-                  <rect x={"8.5"} y={"8.5"} width={"7"} height={"7"} />
-                </svg>
-                <span
-                  style={__css(
-                    "font-family:'IM Fell English',serif;font-size:clamp(40px,3.6vw,56px);line-height:1;height:1em;letter-spacing:-.02em;color:#7a2a21;white-space:nowrap;display:flex;align-items:flex-end;justify-content:center",
-                  )}
-                >
-                  {"3.000"}
-                  <span style={__css("font-size:.5em;margin-left:.15em")}>{" m²"}</span>
-                </span>
-                <span style={__css("font-size:14px;line-height:1.45;color:#4a3a32;max-width:16ch;text-wrap:balance")}>
-                  {"de área"}
-                </span>
-              </div>
-              <div
-                style={__css(
-                  "display:flex;flex-direction:column;align-items:center;gap:14px;border-top:1px solid rgba(122,42,33,.22);padding:clamp(28px,3vw,40px) 8px 0;text-align:center",
-                )}
-              >
-                <svg
-                  style={__css("display:block;flex:none")}
-                  aria-hidden={"true"}
-                  width={"24"}
-                  height={"24"}
-                  viewBox={"0 0 24 24"}
-                  fill={"none"}
-                  stroke={"#c0643f"}
-                  strokeWidth={"1.6"}
-                  strokeLinecap={"round"}
-                  strokeLinejoin={"round"}
-                >
                   <path d={"M3 19V6"} />
                   <path d={"M3 15h18v4"} />
                   <path d={"M21 15v-3a3 3 0 0 0-3-3h-7v6"} />
@@ -4301,39 +4177,6 @@ export function template(v) {
                 </span>
                 <span style={__css("font-size:14px;line-height:1.45;color:#4a3a32;max-width:16ch;text-wrap:balance")}>
                   {"hóspedes, até 20 com crianças"}
-                </span>
-              </div>
-              <div
-                style={__css(
-                  "display:flex;flex-direction:column;align-items:center;gap:14px;border-top:1px solid rgba(122,42,33,.22);padding:clamp(28px,3vw,40px) 8px 0;text-align:center",
-                )}
-              >
-                <svg
-                  style={__css("display:block;flex:none")}
-                  aria-hidden={"true"}
-                  width={"24"}
-                  height={"24"}
-                  viewBox={"0 0 24 24"}
-                  fill={"none"}
-                  stroke={"#c0643f"}
-                  strokeWidth={"1.6"}
-                  strokeLinecap={"round"}
-                  strokeLinejoin={"round"}
-                >
-                  <path d={"M2 15c2.5 2 4.5 2 7 0s4.5-2 7 0 4.5 2 6 0"} />
-                  <path d={"M2 19c2.5 2 4.5 2 7 0s4.5-2 7 0 4.5 2 6 0"} />
-                  <circle cx={"17"} cy={"7"} r={"3"} />
-                </svg>
-                <span
-                  style={__css(
-                    "font-family:'IM Fell English',serif;font-size:clamp(40px,3.6vw,56px);line-height:1;height:1em;letter-spacing:-.02em;color:#7a2a21;white-space:nowrap;display:flex;align-items:flex-end;justify-content:center",
-                  )}
-                >
-                  {"400"}
-                  <span style={__css("font-size:.5em;margin-left:.15em")}>{" m"}</span>
-                </span>
-                <span style={__css("font-size:14px;line-height:1.45;color:#4a3a32;max-width:16ch;text-wrap:balance")}>
-                  {"da praia"}
                 </span>
               </div>
             </div>
@@ -4606,11 +4449,115 @@ export function template(v) {
             </button>
           </div>
         </section>
+        <section id={"lazer"} style={__css("background:#7a2a21;color:#f3ece2;scroll-margin-top:70px")}>
+          <div
+            style={__css(
+              "max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,160px) 24px;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)",
+            )}
+          >
+            <div style={__css("display:flex;flex-direction:column;gap:24px;max-width:720px")}>
+              <span
+                style={__css(
+                  "font:700 13px 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:#e3b48f",
+                )}
+              >
+                {"Galeria"}
+              </span>
+              <h2
+                style={__css(
+                  "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;color:#f6eee4",
+                )}
+              >
+                {"Conheça cada canto da chácara."}
+              </h2>
+            </div>
+            <div className={"vb-acc-stage"}>
+              <div className={"vb-acc"} style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
+              {(Array.isArray(v.cats) ? v.cats : []).map((c, $index) => (
+                <React.Fragment key={$index}>
+                  <button
+                    type={"button"}
+                    aria-label={`Ver fotos: ${c.name ?? ""}`}
+                    onClick={c.open}
+                    onMouseEnter={c.hover}
+                    onFocus={c.hover}
+                    className={"lz-anim"}
+                    style={__css(
+                      `position:relative;flex:${c.flex ?? ""} 1 0;min-width:0;min-height:0;border:0;padding:0;margin:0;cursor:pointer;overflow:hidden;background:#5e2a22;text-align:left;opacity:${c.o ?? ""};transform:${c.tf ?? ""};transition:flex .9s cubic-bezier(.16,1,.3,1),opacity 1s ease-out ${c.delay ?? ""},transform 1.2s cubic-bezier(.16,1,.3,1) ${c.delay ?? ""}`,
+                    )}
+                  >
+                    <span
+                      style={__css(
+                        `position:absolute;inset:0;background:${c.bg ?? ""};background-size:cover;background-position:center;filter:${c.filter ?? ""};transform:scale(${c.scale ?? ""});transition:filter .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1)`,
+                      )}
+                    />
+                    <span
+                      style={__css(
+                        "position:absolute;inset:0;background:linear-gradient(to top,rgba(30,12,8,.78),rgba(30,12,8,0) 50%)",
+                      )}
+                    />
+                    <span
+                      className={"vb-acc-label"}
+                      style={__css(
+                        `position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;color:#fbf3ea;opacity:${c.labelO ?? ""};transform:translateY(${c.labelY ?? ""});transition:opacity .5s ease .2s,transform .7s cubic-bezier(.16,1,.3,1) .15s;white-space:nowrap`,
+                      )}
+                    >
+                      <span
+                        style={__css(
+                          "display:flex;align-items:center;gap:12px;font-family:'IM Fell English',serif;font-size:clamp(22px,2.2vw,30px)",
+                        )}
+                      >
+                        <span style={__css("width:2px;height:.9em;background:#e3b48f;flex:none")} />
+                        {__t(c.name)}
+                      </span>
+                      <span
+                        style={__css(
+                          "font:700 12px 'Courier Prime',monospace;letter-spacing:.16em;text-transform:uppercase;color:#e3b48f;padding-left:14px",
+                        )}
+                      >
+                        {__t(c.count)}
+                        {" fotos · ver galeria"}
+                      </span>
+                    </span>
+                  </button>
+                </React.Fragment>
+              ))}
+              </div>
+            </div>
+            <button
+              type={"button"}
+              className={"vb-all-btn"}
+              onClick={v.openAll}
+              style={__css(
+                "align-self:center;margin-top:clamp(8px,1.5vw,20px);display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-bottom:1px solid rgba(251,243,234,.55);padding:0 2px 12px;cursor:pointer;color:#fbf3ea;font:500 15px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase",
+              )}
+            >
+              <svg
+                aria-hidden={"true"}
+                width={"20"}
+                height={"20"}
+                viewBox={"0 0 24 24"}
+                fill={"none"}
+                stroke={"currentColor"}
+                strokeWidth={"1.6"}
+              >
+                <rect x={"4"} y={"4"} width={"6.5"} height={"6.5"} rx={"1"} />
+                <rect x={"13.5"} y={"4"} width={"6.5"} height={"6.5"} rx={"1"} />
+                <rect x={"4"} y={"13.5"} width={"6.5"} height={"6.5"} rx={"1"} />
+                <rect x={"13.5"} y={"13.5"} width={"6.5"} height={"6.5"} rx={"1"} />
+              </svg>
+              {"Ver todas as fotos"}
+              <span aria-hidden={"true"} style={__css("font-size:20px;letter-spacing:0")}>
+                {"→"}
+              </span>
+            </button>
+          </div>
+        </section>
         <section
           id={"criancas"}
           aria-labelledby={"kd-title"}
           style={__css(
-            "background:#7a2a21;color:#fbf3ea;scroll-margin-top:70px;overflow:hidden;position:relative;padding:clamp(80px,9vw,128px) 0 clamp(90px,10vw,140px)",
+            "background:#7a2a21;color:#fbf3ea;border-top:1px solid rgba(251,243,234,.18);scroll-margin-top:70px;overflow:hidden;position:relative;padding:clamp(80px,9vw,128px) 0 clamp(90px,10vw,140px)",
           )}
         >
           <button type={"button"} id={"kd-replay"} className={"kd-replay"} aria-label={"Repetir animação"}>
@@ -4680,15 +4627,6 @@ export function template(v) {
                 {"Onde as crianças passam o dia"}
               </h2>
             </div>
-            <p
-              style={__css(
-                "margin:0;max-width:380px;font-family:'Courier Prime',monospace;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:#e8dccb",
-              )}
-            >
-              {
-                "Piscina rasinha, coelhos para alimentar, parquinho e muito gramado. Espaço de sobra para brincar o dia inteiro."
-              }
-            </p>
           </div>
           <div className={"kd-wrap kd-drop kd-d2"}>
             <div className={"kd-cord"} aria-hidden={"true"} />
@@ -5754,50 +5692,25 @@ export function template(v) {
         <section id={"depoimentos"} style={__css("background:#f3ece2;scroll-margin-top:70px")}>
           <div
             style={__css(
-              "max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,150px) 24px;display:flex;flex-direction:column;gap:clamp(36px,4vw,48px)",
+              "max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,150px) 24px;display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)",
             )}
           >
-            <div
-              style={__css("display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px")}
-            >
-              <div style={__css("display:flex;flex-direction:column;gap:14px")}>
-                <span
-                  style={__css(
-                    "font:700 13px 'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;color:#7a2a21",
-                  )}
-                >
-                  {"Quem já ficou"}
-                </span>
-                <h2
-                  className={"vb-rev-h2"}
-                  style={__css(
-                    "position:relative;margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.02em;color:#2b1d17;padding-right:30px",
-                  )}
-                >
-                  {"Histórias de quem passou por aqui"}
-                </h2>
-              </div>
-              <div
-                className={"vb-rating-card"}
+            <div style={__css("display:flex;flex-direction:column;gap:14px")}>
+              <span
                 style={__css(
-                  "display:flex;align-items:center;gap:22px;background:#fbf6ef;border:1px solid rgba(122,42,33,.12);border-radius:14px;padding:20px 30px",
+                  "font:700 13px 'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;color:#7a2a21",
                 )}
               >
-                <span
-                  className={"vb-rating-num"}
-                  style={__css(
-                    "font-family:'IM Fell English',serif;font-size:60px;line-height:1;letter-spacing:-.02em;color:#7a2a21",
-                  )}
-                >
-                  {"4,97"}
-                </span>
-                <div style={__css("display:flex;flex-direction:column;gap:6px")}>
-                  <span aria-label={"Nota 4,97 de 5"} style={__css("color:#c0643f;font-size:17px;letter-spacing:4px")}>
-                    {"★★★★★"}
-                  </span>
-                  <span style={__css("font-size:14px;color:#6e5a4c")}>{"62 avaliações no Airbnb"}</span>
-                </div>
-              </div>
+                {"Quem já ficou"}
+              </span>
+              <h2
+                className={"vb-rev-h2"}
+                style={__css(
+                  "position:relative;margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.02em;color:#2b1d17;padding-right:30px",
+                )}
+              >
+                {"Histórias de quem passou por aqui"}
+              </h2>
             </div>
             <div
               style={__css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px")}
@@ -5862,17 +5775,6 @@ export function template(v) {
                 </React.Fragment>
               ))}
             </div>
-            <a
-              href={"https://www.airbnb.com.br/rooms/46820270"}
-              target={"_blank"}
-              rel={"noopener"}
-              style={__css(
-                "align-self:center;display:inline-flex;align-items:center;gap:10px;color:#2b1d17;font:500 13px 'Montserrat',sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #2b1d17;padding:0 2px 8px",
-              )}
-            >
-              {"Acessar Airbnb "}
-              <span aria-hidden={"true"}>{"↗"}</span>
-            </a>
           </div>
         </section>
         <section id={"regiao"} style={__css("background:#ece3d6;scroll-margin-top:70px")}>
@@ -5958,6 +5860,30 @@ export function template(v) {
                 </React.Fragment>
               ))}
             </div>
+            <button
+              type={"button"}
+              className={"shine gd-open"}
+              onClick={v.openTours}
+              style={__css(
+                "align-self:center;margin-top:clamp(4px,1.5vw,16px);display:inline-flex;align-items:center;gap:12px;background:transparent;border:1px solid rgba(122,42,33,.55);color:#7a2a21;padding:15px 28px;font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:999px",
+              )}
+            >
+              <svg
+                aria-hidden={"true"}
+                width={"18"}
+                height={"18"}
+                viewBox={"0 0 24 24"}
+                fill={"none"}
+                stroke={"currentColor"}
+                strokeWidth={"1.6"}
+                strokeLinecap={"round"}
+                strokeLinejoin={"round"}
+              >
+                <circle cx={"12"} cy={"12"} r={"9"} />
+                <polygon points={"16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"} />
+              </svg>
+              {"Agendar passeios"}
+            </button>
           </div>
         </section>
         <section id={"localizacao"} style={__css("background:#f3ece2;scroll-margin-top:70px")}>
@@ -6603,7 +6529,7 @@ export function template(v) {
                 </span>
               </div>
               <p style={__css("margin:0;font-size:15px;line-height:1.6;color:#f3d9c4;max-width:300px")}>
-                {"Chácara de temporada no Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas."}
+                {"Casa de praia com o encanto, o espaço e a liberdade de uma chácara — Condomínio Bosque Rio Mar, Barra de Santo Antônio, Alagoas."}
               </p>
               <div style={__css("display:flex;gap:12px;margin-top:4px")}>
                 <a
@@ -6653,23 +6579,6 @@ export function template(v) {
                     <circle cx={"17.3"} cy={"6.7"} r={".9"} fill={"currentColor"} stroke={"none"} />
                   </svg>
                 </a>
-                <a
-                  href={"https://www.airbnb.com.br/rooms/46820270"}
-                  target={"_blank"}
-                  rel={"noopener"}
-                  aria-label={"Airbnb"}
-                  style={__css(
-                    "width:54px;height:54px;border-radius:50%;border:1px solid rgba(243,217,196,.45);display:flex;align-items:center;justify-content:center;color:#fbf3ea;text-decoration:none",
-                  )}
-                >
-                  <img
-                    src={"/assets/airbnb-icon.webp"}
-                    alt={""}
-                    aria-hidden={"true"}
-                    draggable={"false"}
-                    style={__css("display:block;width:19px;height:auto")}
-                  />
-                </a>
               </div>
             </div>
             <div style={__css("display:flex;flex-direction:column;gap:10px")}>
@@ -6708,16 +6617,6 @@ export function template(v) {
               >
                 {"Também estamos no"}
               </span>
-              <a
-                href={"https://www.airbnb.com.br/rooms/46820270"}
-                target={"_blank"}
-                rel={"noopener"}
-                style={__css(
-                  "color:#fbf3ea;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(251,243,234,.45)",
-                )}
-              >
-                {"Airbnb"}
-              </a>
               <a
                 href={"https://www.instagram.com/casadepraia_maceio/"}
                 target={"_blank"}
@@ -7926,6 +7825,188 @@ export function template(v) {
               </div>
             </div>
           </>
+        ) : null}
+        {v.toursOpen ? (
+          <div
+            className={"gd-wrap"}
+            style={__css(
+              "position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)",
+            )}
+          >
+            <button
+              type={"button"}
+              aria-label={"Fechar passeios"}
+              onClick={v.closeTours}
+              style={__css(
+                "position:absolute;inset:0;background:rgba(43,29,23,.62);border:0;padding:0;cursor:pointer;backdrop-filter:blur(3px)",
+              )}
+            />
+            <div
+              role={"dialog"}
+              aria-modal={"true"}
+              aria-labelledby={"tr-title"}
+              className={"gd-card"}
+              style={__css(
+                "position:relative;width:min(760px,100%);max-height:min(720px,calc(100svh - 32px));display:flex;flex-direction:column;background:#f3ece2;box-shadow:0 30px 80px rgba(20,8,6,.35);overflow:hidden",
+              )}
+            >
+              <div
+                style={__css(
+                  "display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(18px,3vw,32px);border-bottom:1px solid rgba(122,42,33,.2)",
+                )}
+              >
+                <div style={__css("display:flex;flex-direction:column;gap:4px")}>
+                  <span
+                    style={__css(
+                      "font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#7a2a21",
+                    )}
+                  >
+                    {"Guia da região"}
+                  </span>
+                  <h2
+                    id={"tr-title"}
+                    style={__css(
+                      "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1;color:#2b1d17",
+                    )}
+                  >
+                    {"Agendar "}
+                    <em style={__css("color:#c0643f")}>{"passeios"}</em>
+                  </h2>
+                </div>
+                <button
+                  type={"button"}
+                  aria-label={"Fechar"}
+                  onClick={v.closeTours}
+                  style={__css(
+                    "width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(122,42,33,.35);color:#7a2a21;cursor:pointer;border-radius:999px",
+                  )}
+                >
+                  <svg
+                    aria-hidden={"true"}
+                    width={"18"}
+                    height={"18"}
+                    viewBox={"0 0 24 24"}
+                    fill={"none"}
+                    stroke={"currentColor"}
+                    strokeWidth={"1.8"}
+                    strokeLinecap={"round"}
+                  >
+                    <path d={"M6 6l12 12M18 6L6 18"} />
+                  </svg>
+                </button>
+              </div>
+              <div
+                style={__css(
+                  "flex:1;min-height:0;overflow:auto;padding:24px clamp(18px,3.4vw,36px) 32px;display:flex;flex-direction:column;gap:24px",
+                )}
+              >
+                <div
+                  style={__css(
+                    "background:#fbf6ef;border:1px solid rgba(122,42,33,.14);padding:clamp(18px,2.6vw,26px);display:flex;flex-direction:column;gap:12px",
+                  )}
+                >
+                  <span
+                    style={__css(
+                      "font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a4f37",
+                    )}
+                  >
+                    {"Passeio de jangada · Piscinas naturais"}
+                  </span>
+                  <h3
+                    style={__css(
+                      "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1;color:#2b1d17",
+                    )}
+                  >
+                    {"São Miguel dos Milagres · Nico"}
+                  </h3>
+                  <p
+                    style={__css(
+                      "margin:0;font-family:'Montserrat',sans-serif;font-size:15px;line-height:1.65;color:#4a3a32",
+                    )}
+                  >
+                    {
+                      "Destino imperdível para você que vem conhecer o litoral norte de Alagoas. Simplesmente espetacular! Passeio de jangada para conhecer as piscinas naturais com o Nico."
+                    }
+                  </p>
+                  <div style={__css("display:flex;flex-wrap:wrap;gap:10px;margin-top:4px")}>
+                    <a
+                      className={"shine"}
+                      href={"https://wa.me/5582994197209"}
+                      target={"_blank"}
+                      rel={"noopener"}
+                      style={__css(
+                        "display:inline-flex;align-items:center;gap:8px;background:#7a2a21;color:#fbf3ea;font:500 13.5px 'Montserrat',sans-serif;padding:11px 20px;border-radius:999px;text-decoration:none",
+                      )}
+                    >
+                      {"WhatsApp (82) 99419-7209"}
+                    </a>
+                    <a
+                      href={"https://www.instagram.com/jnpasseio/"}
+                      target={"_blank"}
+                      rel={"noopener"}
+                      style={__css(
+                        "display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(122,42,33,.45);color:#7a2a21;font:500 13.5px 'Montserrat',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none",
+                      )}
+                    >
+                      {"@jnpasseio"}
+                    </a>
+                  </div>
+                </div>
+                <div
+                  style={__css(
+                    "background:#fbf6ef;border:1px solid rgba(122,42,33,.14);padding:clamp(18px,2.6vw,26px);display:flex;flex-direction:column;gap:12px",
+                  )}
+                >
+                  <span
+                    style={__css(
+                      "font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a4f37",
+                    )}
+                  >
+                    {"Guia de Turismo · Carlos José · Cadastur 02.495182.43-6"}
+                  </span>
+                  <h3
+                    style={__css(
+                      "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1;color:#2b1d17",
+                    )}
+                  >
+                    {"Litoral Norte ao Sul · Junior"}
+                  </h3>
+                  <p
+                    style={__css(
+                      "margin:0;font-family:'Montserrat',sans-serif;font-size:15px;line-height:1.65;color:#4a3a32",
+                    )}
+                  >
+                    {
+                      "Para os visitantes que querem conhecer o melhor das praias do litoral norte ao sul, recomendamos falar com o Junior, o melhor guia da região. Ele é a pessoa que vai te proporcionar os melhores passeios e experiências da sua viagem."
+                    }
+                  </p>
+                  <div style={__css("display:flex;flex-wrap:wrap;gap:10px;margin-top:4px")}>
+                    <a
+                      className={"shine"}
+                      href={"https://wa.me/5582991945643"}
+                      target={"_blank"}
+                      rel={"noopener"}
+                      style={__css(
+                        "display:inline-flex;align-items:center;gap:8px;background:#7a2a21;color:#fbf3ea;font:500 13.5px 'Montserrat',sans-serif;padding:11px 20px;border-radius:999px;text-decoration:none",
+                      )}
+                    >
+                      {"WhatsApp (82) 99194-5643"}
+                    </a>
+                    <a
+                      href={"https://www.instagram.com/hdpasseio/"}
+                      target={"_blank"}
+                      rel={"noopener"}
+                      style={__css(
+                        "display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(122,42,33,.45);color:#7a2a21;font:500 13.5px 'Montserrat',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none",
+                      )}
+                    >
+                      {"@hdpasseio"}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         ) : null}
         <a
           className={"vb-wa-fab"}
