@@ -501,47 +501,64 @@ footer .rv,
   gap: clamp(14px, 1.8vw, 22px);
   padding-right: clamp(14px, 1.8vw, 22px);
   will-change: transform;
+  transition: none !important;
+  opacity: 1 !important;
 }
 .glc-card {
+  --glc-w: clamp(310px, 29vw, 410px);
   position: relative;
+  display: block;
   flex: none;
-  width: clamp(310px, 29vw, 410px);
-  height: auto;
-  aspect-ratio: 9 / 10;
+  width: var(--glc-w);
+  height: calc(var(--glc-w) * 1.111);
   border: 0;
   padding: 0;
   margin: 0;
   border-radius: 10px;
   overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
   background: #5e2a22;
   text-align: left;
   cursor: pointer;
   box-shadow: 0 18px 40px rgba(24, 8, 5, .28);
+  -webkit-tap-highlight-color: transparent;
 }
 .glc-wrap.glc-dragging .glc-card {
   cursor: grabbing;
 }
 .glc-bg-wrap {
+  display: block;
   position: absolute;
   inset: 0;
-  transition: transform .8s cubic-bezier(.16, 1, .3, 1);
-  will-change: transform;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  clip-path: inset(0 round 10px);
 }
-.glc-card:hover .glc-bg-wrap,
-.glc-card:focus-visible .glc-bg-wrap {
-  transform: scale(1.06);
+.glc-card:hover .glc-bg,
+.glc-card:focus-visible .glc-bg {
+  scale: 1.06;
 }
 .glc-bg {
+  display: block;
   position: absolute;
-  inset: 0;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
   background-size: cover;
   background-position: center;
-  transform: scale(1.28);
+  transform: scale(1.36);
+  scale: 1;
+  transition: scale .8s cubic-bezier(.16, 1, .3, 1);
   will-change: transform;
 }
 .glc-scrim {
   position: absolute;
   inset: 0;
+  border-radius: 10px;
+  clip-path: inset(0 round 10px);
   background: linear-gradient(
     to top,
     rgba(24, 10, 7, .9) 0%,
@@ -604,13 +621,305 @@ footer .rv,
 }
 @media (max-width: 640px) {
   .glc-card {
-    width: clamp(270px, 80vw, 340px);
-    height: auto;
-    aspect-ratio: 9 / 10;
+    --glc-w: clamp(260px, 78vw, 330px);
+    width: var(--glc-w);
+    height: calc(var(--glc-w) * 1.111);
   }
   .glc-info {
     left: 18px;
     right: 18px;
     bottom: 18px;
+  }
+}
+
+/* ===== Lightbox da Galeria (layout editorial Villa Bosque) ===== */
+.vblb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(34, 14, 10, .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.6vh, 26px) clamp(14px, 3vw, 36px);
+  overflow-y: auto;
+  animation: catFade .28s ease-out;
+}
+.vblb-shell {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.5vh, 16px);
+  margin: auto 0;
+}
+.vblb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px 14px;
+  text-align: center;
+  padding: 0 8px;
+}
+.vblb-counter {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: #e3b48f;
+}
+.vblb-catname {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(227, 180, 143, .85);
+}
+.vblb-caption {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: #f6eee4;
+}
+.vblb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.vblb-tab {
+  appearance: none;
+  border: 1px solid rgba(246, 238, 228, .26);
+  background: transparent;
+  color: #f6eee4;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+}
+.vblb-tab:hover {
+  border-color: rgba(227, 180, 143, .72);
+  color: #fbf3ea;
+}
+.vblb-tab.is-active {
+  background: #d99b66;
+  border-color: #d99b66;
+  color: #24100c;
+  font-weight: 700;
+}
+.vblb-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 16px;
+  max-width: 880px;
+  text-align: center;
+}
+.vblb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(246, 238, 228, .9);
+}
+.vblb-dot {
+  color: #d99b66;
+  font-size: 14px;
+  line-height: 1;
+}
+.vblb-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 880px);
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(227, 180, 143, .45) transparent;
+}
+.vblb-thumb {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 52px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+  opacity: .52;
+  background-size: cover;
+  background-position: center;
+  transition: opacity .22s ease, border-color .22s ease, transform .22s ease;
+}
+.vblb-thumb:hover {
+  opacity: .88;
+}
+.vblb-thumb.is-active {
+  opacity: 1;
+  border-color: #d99b66;
+}
+.vblb-thumb-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 10, 7, .38);
+  border-radius: 2px;
+}
+.vblb-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(210px, 46vh, 520px);
+}
+.vblb-img-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  max-width: 100%;
+}
+.vblb-media {
+  display: block;
+  max-width: min(92vw, 860px);
+  max-height: clamp(220px, 52vh, 540px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, .48);
+  background: #24100c;
+}
+.vblb-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fbf3ea;
+  background: rgba(34, 14, 10, .68);
+  border: 1px solid rgba(246, 238, 228, .22);
+  border-radius: 999px;
+  padding: 5px 11px;
+  pointer-events: none;
+  opacity: .85;
+  transition: opacity .2s ease;
+}
+.vblb-img-wrap:hover .vblb-zoom-hint {
+  opacity: 1;
+}
+.vblb-empty {
+  padding: 40px 28px;
+  border: 1px solid rgba(246, 238, 228, .2);
+  border-radius: 8px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #e3b48f;
+}
+.vblb-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 2px;
+}
+.vblb-btn {
+  appearance: none;
+  border: 1px solid rgba(246, 238, 228, .32);
+  background: transparent;
+  color: #f6eee4;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, transform .18s ease;
+}
+.vblb-btn:hover {
+  border-color: #d99b66;
+  background: rgba(217, 155, 102, .14);
+}
+.vblb-btn.is-primary {
+  background: #d99b66;
+  border-color: #d99b66;
+  color: #24100c;
+  font-weight: 700;
+  padding: 10px 26px;
+}
+.vblb-btn.is-primary:hover {
+  background: #e3b48f;
+  border-color: #e3b48f;
+}
+@media (max-width: 640px) {
+  .vblb-overlay {
+    justify-content: flex-start;
+    padding: 16px 12px 20px;
+  }
+  .vblb-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .vblb-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .vblb-tab {
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+  .vblb-items {
+    gap: 3px 12px;
+  }
+  .vblb-item {
+    font-size: 11.5px;
+  }
+  .vblb-thumb {
+    width: 60px;
+    height: 44px;
+  }
+  .vblb-stage {
+    min-height: 200px;
+  }
+  .vblb-media {
+    max-width: 94vw;
+    max-height: 44vh;
+  }
+  .vblb-btn {
+    padding: 9px 18px;
+    font-size: 12.5px;
   }
 }

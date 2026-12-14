@@ -2581,27 +2581,36 @@ class Component extends DCLogic {
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let off = 0,
       last = performance.now(),
+      activeId = null,
       drag = false,
+      locked = null,
       sx = 0,
+      sy = 0,
       so = 0,
       moved = 0,
       vel = 0,
       lx = 0,
       lt = 0,
       hover = false,
+      pauseUntil = 0,
       visible = true;
-    let cachedW = track.scrollWidth / 3;
-    let wrapW = wrap.clientWidth || window.innerWidth;
-    let cards = [...track.querySelectorAll(".glc-card")];
-    let bgs = cards.map((c) => c.querySelector(".glc-bg"));
-    let cardMetrics = cards.map((c) => ({ l: c.offsetLeft, hw: c.offsetWidth / 2 }));
+    let cachedW = 0,
+      wrapW = 0,
+      bgs = [],
+      cardMetrics = [];
     const updateW = () => {
-      cachedW = track.scrollWidth / 3;
       wrapW = wrap.clientWidth || window.innerWidth;
-      cards = [...track.querySelectorAll(".glc-card")];
+      const cards = [...track.querySelectorAll(".glc-card")];
+      const perSet = Math.floor(cards.length / 3);
+      cachedW =
+        perSet > 0 && cards[perSet]
+          ? cards[perSet].offsetLeft - cards[0].offsetLeft
+          : track.scrollWidth / 3;
       bgs = cards.map((c) => c.querySelector(".glc-bg"));
       cardMetrics = cards.map((c) => ({ l: c.offsetLeft, hw: c.offsetWidth / 2 }));
     };
+    updateW();
+    setTimeout(updateW, 300);
     this.glcResize = updateW;
     window.addEventListener("resize", updateW);
     const wrapOff = () => {
@@ -2617,10 +2626,11 @@ class Component extends DCLogic {
         const bg = bgs[i];
         if (!bg) continue;
         const m = cardMetrics[i];
+        if (!m || !m.hw) continue;
         const cx = m.l + off + m.hw;
         if (cx < -m.hw * 3 || cx > wrapW + m.hw * 3) continue;
         const norm = Math.max(-1, Math.min(1, (cx - vc) / span));
-        bg.style.transform = "translate3d(" + (-norm * 14).toFixed(2) + "%,0,0) scale(1.28)";
+        bg.style.transform = "translate3d(" + (-norm * 10).toFixed(2) + "%,0,0) scale(1.36)";
       }
     };
     const tick = (t) => {
@@ -2628,18 +2638,18 @@ class Component extends DCLogic {
         this.glcRaf = 0;
         return;
       }
-      const dt = Math.min(0.05, (t - last) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (t - last) / 1000));
       last = t;
+      if (!cachedW) updateW();
       if (!drag) {
-        if (!cachedW) updateW();
-        const speed = reduce || hover || this.state.catOpen ? 0 : -42;
-        if (Math.abs(vel) > 5) {
+        if (Math.abs(vel) > 8) {
           off += vel * dt;
-          vel *= Math.pow(0.05, dt);
+          vel *= Math.pow(0.08, dt);
         } else {
           vel = 0;
+          const speed = reduce || hover || this.state.catOpen || t < pauseUntil ? 0 : -60;
+          off += speed * dt;
         }
-        off += speed * dt;
       }
       wrapOff();
       track.style.transform = "translate3d(" + off.toFixed(2) + "px,0,0)";
@@ -2672,42 +2682,71 @@ class Component extends DCLogic {
       hover = false;
     });
     wrap.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      drag = true;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (activeId !== null) return;
+      activeId = e.pointerId;
+      drag = false;
+      locked = null;
       moved = 0;
       sx = lx = e.clientX;
+      sy = e.clientY;
       so = off;
       lt = performance.now();
       vel = 0;
-      startRaf();
     });
     this.glcMove = (e) => {
-      if (!drag) return;
+      if (e.pointerId !== activeId) return;
       const dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      if (!locked) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) {
+          activeId = null;
+          drag = false;
+          locked = "y";
+          wrap.classList.remove("glc-dragging");
+          return;
+        }
+        locked = "x";
+        drag = true;
+        wrap.classList.add("glc-dragging");
+        startRaf();
+      }
+      if (!drag) return;
       moved = Math.max(moved, Math.abs(dx));
-      if (moved > 6) wrap.classList.add("glc-dragging");
       off = so + dx;
       const now = performance.now();
       const d = now - lt;
-      if (d > 0) vel = 0.78 * (((e.clientX - lx) / d) * 1000) + 0.22 * vel;
-      lx = e.clientX;
-      lt = now;
+      if (d >= 6) {
+        const inst = Math.max(-1400, Math.min(1400, ((e.clientX - lx) / d) * 1000));
+        vel = 0.65 * inst + 0.35 * vel;
+        lx = e.clientX;
+        lt = now;
+      }
     };
-    this.glcUp = () => {
-      if (!drag) return;
+    this.glcUp = (e) => {
+      if (e && e.pointerId !== undefined && e.pointerId !== activeId) return;
+      const wasDragging = drag;
+      activeId = null;
       drag = false;
+      locked = null;
       wrap.classList.remove("glc-dragging");
-      if (performance.now() - lt > 90) vel = 0;
+      if (wasDragging) {
+        if (performance.now() - lt > 80) vel = 0;
+        pauseUntil = performance.now() + 650;
+      }
     };
-    window.addEventListener("pointermove", this.glcMove);
+    window.addEventListener("pointermove", this.glcMove, { passive: true });
     window.addEventListener("pointerup", this.glcUp);
     window.addEventListener("pointercancel", this.glcUp);
+    window.addEventListener("blur", this.glcUp);
     wrap.addEventListener(
       "click",
       (e) => {
-        if (moved > 6) {
+        if (moved > 8) {
           e.preventDefault();
           e.stopPropagation();
+          moved = 0;
         }
       },
       true,
@@ -2804,6 +2843,7 @@ class Component extends DCLogic {
     if (this.glcUp) {
       window.removeEventListener("pointerup", this.glcUp);
       window.removeEventListener("pointercancel", this.glcUp);
+      window.removeEventListener("blur", this.glcUp);
     }
     if (this.glcVisObs) this.glcVisObs.disconnect();
     if (this.glcRaf) cancelAnimationFrame(this.glcRaf);
@@ -2845,7 +2885,16 @@ class Component extends DCLogic {
     );
     this.rvObs = obs;
     const mark = (el, i) => {
-      if (!el || el.nodeType !== 1 || el.tagName === "svg" || el.tagName === "SC-IF" || el.tagName === "SC-FOR") return;
+      if (
+        !el ||
+        el.nodeType !== 1 ||
+        el.tagName === "svg" ||
+        el.tagName === "SC-IF" ||
+        el.tagName === "SC-FOR" ||
+        el.classList.contains("glc-wrap") ||
+        el.classList.contains("glc-track")
+      )
+        return;
       const st = el.getAttribute("style") || "";
       if (/opacity|transform/.test(st)) return;
       el.classList.add("rv");
@@ -3354,9 +3403,25 @@ class Component extends DCLogic {
           pi = Math.min(this.state.photoIdx, c.photos.length - 1),
           ph = c.photos[pi];
         const all = i === -1;
+        const pad2 = (x) => String(x).padStart(2, "0");
+        const tabPrefix =
+          c.name === "Quartos"
+            ? { EN: "Bedroom", ES: "Habitación" }[this.state.lang] || "Quarto"
+            : c.name === "Banheiros"
+              ? { EN: "Bathroom", ES: "Baño" }[this.state.lang] || "Banheiro"
+              : "";
         return {
+          idx: i,
           name: c.name,
           items: c.items,
+          tabs: tabPrefix
+            ? c.photos.map((_, j) => ({
+                idx: j,
+                name: `${tabPrefix} ${j + 1}`,
+                active: j === pi,
+                pick: () => this.setState({ photoIdx: j, catZoom: false, catZoom2x: false }),
+              }))
+            : [],
           pos: all
             ? { EN: "all", ES: "todas" }[this.state.lang] || "todas"
             : `${i + 1} ${{ EN: "of", ES: "de" }[this.state.lang] || "de"} ${n}`,
@@ -3375,13 +3440,14 @@ class Component extends DCLogic {
           mainCap: !!ph.src && !!ph.label && !ph.video,
           mainTag: this.tr(ph.tag || ""),
           hasTag: !!ph.src && !!ph.tag,
-          counter: `${pi + 1} / ${c.photos.length}`,
+          counter: `${pad2(pi + 1)} / ${pad2(c.photos.length)}`,
           thumbs: c.photos.map((t, j) => ({
             n: j + 1,
             vid: !!t.video,
             bg: this.photoBg(t),
-            ring: j === pi ? "2px solid #7a2a21" : "2px solid transparent",
-            o: j === pi ? 1 : 0.7,
+            active: j === pi,
+            ring: j === pi ? "2px solid #e3b48f" : "2px solid transparent",
+            o: j === pi ? 1 : 0.55,
             pick: () => this.setState({ photoIdx: j }),
           })),
         };
@@ -6777,223 +6843,106 @@ export function template(v) {
           </div>
         </footer>
         {v.catOpen ? (
-          <>
-            <div
-              role={"dialog"}
-              aria-modal={"true"}
-              aria-label={`Fotos: ${v.cat.name ?? ""}`}
-              style={__css(
-                "position:fixed;inset:0;z-index:50;background:rgba(24,10,7,.9);display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px);animation:catFade .4s ease-out",
-              )}
-            >
-              <button
-                type={"button"}
-                aria-label={"Fechar"}
-                onClick={v.closeCat}
-                style={__css("position:absolute;inset:0;background:none;border:0;cursor:zoom-out")}
-              />
-              <div
-                className={"cat-card"}
-                style={__css(
-                  "position:relative;width:100%;max-width:1200px;max-height:100%;overflow:auto;background:#f3ece2;display:flex;flex-wrap:wrap;animation:catRise .7s cubic-bezier(.16,1,.3,1)",
-                )}
-              >
-                <div
-                  className={"cat-side"}
-                  style={__css(
-                    "flex:1 1 300px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px",
-                  )}
-                >
-                  <div style={__css("display:flex;justify-content:space-between;align-items:center;gap:12px")}>
-                    <span
-                      style={__css(
-                        "font:700 12px 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:#8a4f37",
-                      )}
-                    >
-                      {"Galeria · "}
-                      {__t(v.cat.pos)}
-                    </span>
+          <div
+            role={"dialog"}
+            aria-modal={"true"}
+            aria-label={`Fotos: ${v.cat.name ?? ""}`}
+            className={"vblb-overlay"}
+            onClick={v.closeCat}
+          >
+            <div className={"vblb-shell"} onClick={(e) => e.stopPropagation()}>
+              <div className={"vblb-head"}>
+                <span className={"vblb-counter"}>{__t(v.cat.counter)}</span>
+                <span className={"vblb-catname"}>{__t(v.cat.name)}</span>
+                {v.cat.mainLabel ? <span className={"vblb-caption"}>{__t(v.cat.mainLabel)}</span> : null}
+              </div>
+
+              {Array.isArray(v.cat.tabs) && v.cat.tabs.length > 0 ? (
+                <div className={"vblb-tabs"} role={"tablist"} aria-label={v.cat.name || "Opções"}>
+                  {v.cat.tabs.map((tb) => (
                     <button
+                      key={tb.idx}
                       type={"button"}
-                      aria-label={"Fechar galeria"}
-                      onClick={v.closeCat}
-                      style={__css(
-                        "width:40px;height:40px;border:1px solid rgba(43,29,23,.25);background:none;cursor:pointer;font-size:22px;line-height:1;color:#2b1d17",
-                      )}
+                      role={"tab"}
+                      aria-selected={tb.active ? "true" : "false"}
+                      onClick={tb.pick}
+                      className={`vblb-tab${tb.active ? " is-active" : ""}`}
                     >
-                      {"×"}
+                      {__t(tb.name)}
                     </button>
-                  </div>
-                  <h3
-                    style={__css(
-                      "margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1;color:#2b1d17",
-                    )}
-                  >
-                    {__t(v.cat.name)}
-                  </h3>
-                  <div
-                    style={__css(
-                      "display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(43,29,23,.18);padding-top:14px",
-                    )}
-                  >
-                    {(Array.isArray(v.cat.items) ? v.cat.items : []).map((it, $index) => (
-                      <React.Fragment key={$index}>
-                        <span style={__css("font-size:15px;line-height:1.5;color:#4a3a32")}>{__t(it)}</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                  <div
-                    className={"cat-thumbs"}
-                    style={__css("display:grid;grid-template-columns:repeat(3,1fr);gap:8px")}
-                  >
-                    {(Array.isArray(v.cat.thumbs) ? v.cat.thumbs : []).map((t, $index) => (
-                      <React.Fragment key={$index}>
-                        <button
-                          type={"button"}
-                          aria-label={`Foto ${t.n ?? ""}`}
-                          onClick={t.pick}
-                          style={__css(
-                            `aspect-ratio:1;border:0;padding:0;cursor:pointer;background:${t.bg ?? ""};outline:${t.ring ?? ""};outline-offset:2px;opacity:${t.o ?? ""};transition:opacity .3s,outline-color .3s;position:relative`,
-                          )}
-                        >
-                          {t.vid ? (
-                            <>
-                              <span
-                                aria-hidden={"true"}
-                                style={__css(
-                                  "position:absolute;inset:0;display:flex;align-items:center;justify-content:center",
-                                )}
-                              >
-                                <span
-                                  style={__css(
-                                    "width:34px;height:34px;border-radius:50%;background:rgba(43,29,23,.62);display:flex;align-items:center;justify-content:center",
-                                  )}
-                                >
-                                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"#fbf3ea"}>
-                                    <path d={"M7 4.5v15l13-7.5z"} />
-                                  </svg>
-                                </span>
-                              </span>
-                            </>
-                          ) : null}
-                        </button>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                  <div
-                    style={__css("margin-top:auto;display:flex;justify-content:space-between;gap:12px;padding-top:8px")}
-                  >
-                    <button
-                      type={"button"}
-                      onClick={v.prevCat}
-                      style={__css(
-                        "background:none;border:0;padding:0;cursor:pointer;font:700 13px 'Courier Prime',monospace;color:#7a2a21",
-                      )}
-                    >
-                      {"← "}
-                      {__t(v.cat.prevName)}
-                    </button>
-                    <button
-                      type={"button"}
-                      onClick={v.nextCat}
-                      style={__css(
-                        "background:none;border:0;padding:0;cursor:pointer;font:700 13px 'Courier Prime',monospace;color:#7a2a21",
-                      )}
-                    >
-                      {__t(v.cat.nextName)}
-                      {" →"}
-                    </button>
-                  </div>
+                  ))}
                 </div>
-                <div
-                  className={"cat-main"}
-                  onClick={!v.cat.isVideo && v.cat.mainSrc ? v.openZoom : undefined}
-                  role={!v.cat.isVideo && v.cat.mainSrc ? "button" : undefined}
-                  aria-label={!v.cat.isVideo && v.cat.mainSrc ? "Ampliar foto" : undefined}
-                  style={__css(
-                    `flex:2 1 460px;position:relative;min-height:clamp(280px,56vh,640px);background:${v.cat.mainBg ?? ""};transition:background-color .4s;${!v.cat.isVideo && v.cat.mainSrc ? "cursor:zoom-in" : ""}`,
-                  )}
-                >
-                  {v.cat.isVideo ? (
-                    <>
-                      <video
-                        src={v.cat.mainVideo}
-                        poster={v.cat.mainPoster}
-                        autoPlay={true}
-                        muted={true}
-                        loop={true}
-                        playsInline={true}
-                        controls={true}
-                        style={__css(
-                          "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2b1d17",
-                        )}
-                      />
-                    </>
-                  ) : null}
-                  {v.cat.mainEmpty ? (
-                    <>
-                      <span
-                        style={__css(
-                          "position:absolute;left:16px;bottom:16px;font:700 12px 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#7a6250;background:rgba(243,236,226,.85);padding:6px 10px",
-                        )}
-                      >
-                        {__t(v.cat.mainLabel)}
-                        {" · foto em breve"}
+              ) : null}
+
+              {Array.isArray(v.cat.items) && v.cat.items.length > 0 ? (
+                <div className={"vblb-items"}>
+                  {v.cat.items.map((it, $index) => (
+                    <span key={$index} className={"vblb-item"}>
+                      <span className={"vblb-dot"} aria-hidden={"true"}>
+                        {"•"}
                       </span>
-                    </>
-                  ) : null}
+                      {__t(it)}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+
+              <div className={"vblb-thumbs"}>
+                {(Array.isArray(v.cat.thumbs) ? v.cat.thumbs : []).map((t, $index) => (
                   <button
+                    key={$index}
                     type={"button"}
-                    aria-label={"Foto anterior"}
-                    onClick={v.prevPhoto}
-                    style={__css(
-                      "position:absolute;left:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:rgba(243,236,226,.9);cursor:pointer;font-size:20px;color:#2b1d17",
-                    )}
+                    aria-label={`Foto ${t.n ?? ""}`}
+                    onClick={t.pick}
+                    className={`vblb-thumb${t.active ? " is-active" : ""}`}
+                    style={__css(`background:${t.bg ?? ""}`)}
                   >
-                    {"‹"}
+                    {t.vid ? (
+                      <span aria-hidden={"true"} className={"vblb-thumb-play"}>
+                        <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"#fbf3ea"}>
+                          <path d={"M7 4.5v15l13-7.5z"} />
+                        </svg>
+                      </span>
+                    ) : null}
                   </button>
-                  <button
-                    type={"button"}
-                    aria-label={"Próxima foto"}
-                    onClick={v.nextPhoto}
-                    style={__css(
-                      "position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:rgba(243,236,226,.9);cursor:pointer;font-size:20px;color:#2b1d17",
-                    )}
+                ))}
+              </div>
+
+              <div className={"vblb-stage"}>
+                {v.cat.isVideo ? (
+                  <video
+                    src={v.cat.mainVideo}
+                    poster={v.cat.mainPoster}
+                    autoPlay={true}
+                    muted={true}
+                    loop={true}
+                    playsInline={true}
+                    controls={true}
+                    className={"vblb-media"}
+                  />
+                ) : v.cat.mainSrc ? (
+                  <div
+                    className={"vblb-img-wrap"}
+                    onClick={v.openZoom}
+                    role={"button"}
+                    tabIndex={0}
+                    aria-label={"Ampliar foto"}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        v.openZoom();
+                      }
+                    }}
                   >
-                    {"›"}
-                  </button>
-                  {v.cat.hasTag ? (
-                    <>
-                      <span
-                        style={__css(
-                          "position:absolute;right:16px;top:16px;font:700 11px 'Courier Prime',monospace;letter-spacing:.16em;text-transform:uppercase;color:#fbf3ea;background:#7a2a21;padding:7px 12px",
-                        )}
-                      >
-                        {__t(v.cat.mainTag)}
-                      </span>
-                    </>
-                  ) : null}
-                  {v.cat.mainCap ? (
-                    <>
-                      <span
-                        style={__css(
-                          "position:absolute;left:16px;top:16px;font:700 12px 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#2b1d17;background:rgba(243,236,226,.92);padding:7px 12px",
-                        )}
-                      >
-                        {__t(v.cat.mainLabel)}
-                      </span>
-                    </>
-                  ) : null}
-                  {!v.cat.isVideo && v.cat.mainSrc ? (
-                    <span
-                      aria-hidden={"true"}
-                      style={__css(
-                        "position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;font:700 11px 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#fbf3ea;background:rgba(30,12,8,.62);padding:6px 10px;pointer-events:none",
-                      )}
-                    >
+                    <img
+                      src={v.cat.mainSrc}
+                      alt={v.cat.mainLabel || v.cat.name || ""}
+                      className={"vblb-media"}
+                    />
+                    <span className={"vblb-zoom-hint"} aria-hidden={"true"}>
                       <svg
-                        width={"14"}
-                        height={"14"}
+                        width={"13"}
+                        height={"13"}
                         viewBox={"0 0 24 24"}
                         fill={"none"}
                         stroke={"currentColor"}
@@ -7006,18 +6955,28 @@ export function template(v) {
                       </svg>
                       {"Ampliar"}
                     </span>
-                  ) : null}
-                  <span
-                    style={__css(
-                      "position:absolute;right:16px;bottom:16px;font:700 12px 'Courier Prime',monospace;letter-spacing:.1em;color:#fbf3ea;background:rgba(30,12,8,.6);padding:6px 10px",
-                    )}
-                  >
-                    {__t(v.cat.counter)}
-                  </span>
-                </div>
+                  </div>
+                ) : (
+                  <div className={"vblb-empty"}>
+                    {__t(v.cat.mainLabel)}
+                    {" · foto em breve"}
+                  </div>
+                )}
+              </div>
+
+              <div className={"vblb-actions"}>
+                <button type={"button"} onClick={v.prevPhoto} className={"vblb-btn"}>
+                  {"Anterior"}
+                </button>
+                <button type={"button"} onClick={v.closeCat} className={"vblb-btn is-primary"}>
+                  {"Fechar"}
+                </button>
+                <button type={"button"} onClick={v.nextPhoto} className={"vblb-btn"}>
+                  {"Próxima"}
+                </button>
               </div>
             </div>
-          </>
+          </div>
         ) : null}
         {v.catOpen && v.catZoom && v.cat.mainSrc && !v.cat.isVideo ? (
           <div
