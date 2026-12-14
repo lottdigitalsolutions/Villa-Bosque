@@ -2,6 +2,8 @@
 // Gerado a partir do protótipo (Claude Design): a lógica é a mesma classe do protótipo
 // e o template foi convertido para JSX. Edite aqui normalmente.
 import React from "react";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import { DCLogic, __t, __css } from "./dc-runtime.jsx";
 
 class Component extends DCLogic {
@@ -242,8 +244,30 @@ class Component extends DCLogic {
         "Campo de futebol": "Soccer field",
         "Campo e quadras": "Field and courts",
         "2 quartos": "2 bedrooms",
+        "O lugar é aconchegante, equipe super atenciosa e a praia maravilhosa!!!":
+          "The place is cozy, the team is super attentive, and the beach is wonderful!!!",
+        "A casa de Karyna é perfeita para dias de tranquilidade com a família ou amigos. A casa tem muitas opções de lazer e toda a estrutura. O campinho e a piscina são perfeitos para divertir crianças e adultos. O condomínio é tranquilo e possui outras opções de lazer.":
+          "Karyna's house is perfect for peaceful days with family or friends. The house has many leisure options and complete infrastructure. The soccer field and pool are perfect for entertaining kids and adults. The condominium is quiet and offers other leisure options.",
         "2 banheiros": "2 bathrooms",
         "Cozinha completa": "Full kitchen",
+        "Área de Lazer": "Leisure Area",
+        Experiências: "Experiences",
+        "Nossa Praia": "Our Beach",
+        "VER FOTOS": "VIEW PHOTOS",
+        "2 quartos, 2 banheiros, sala de estar, cozinha completa e churrasqueira.":
+          "2 bedrooms, 2 bathrooms, living room, full kitchen, and barbecue grill.",
+        "2 quartos, 2 banheiros, sala de estar e cozinha completa.":
+          "2 bedrooms, 2 bathrooms, living room, and full kitchen.",
+        "Piscina adulto e infantil com cascata, redário, quiosques e jardim.":
+          "Adult and kids' pool with waterfall, hammocks, gazebos, and garden.",
+        "4 quartos com ar-condicionado, camas de casal e de solteiro.":
+          "4 air-conditioned bedrooms with double and single beds.",
+        "4 banheiros com box de vidro, chuveiro elétrico e bancadas em granito.":
+          "4 bathrooms with glass shower enclosures and granite countertops.",
+        "Fogo de chão, criação de coelhos e aves, salão de jogos, campo e parquinho.":
+          "Fire pit, rabbits and birds, game room, soccer field, and playground.",
+        "A 400 m da praia paradisíaca da Barra de Santo Antônio e perto do Rio.":
+          "400 m from the paradise beach of Barra de Santo Antônio and near the river.",
         "Casa Principal": "Main House",
         Anexo: "Annex",
         "Casa maravilhosa, ambientes internos e externos muito acolhedores e tranquilos. Todos os presentes ficaram querendo retornar outras vezes, Karyna está de parabéns por ter um ambiente tão agradável. Assim como o tratamento dela, carismática e prestativa em todos os momentos, o que facilitou cada vez mais a estadia. Estamos todos ansiosos para voltar!":
@@ -626,8 +650,30 @@ class Component extends DCLogic {
         "Campo de futebol": "Cancha de fútbol",
         "Campo e quadras": "Cancha y pistas",
         "2 quartos": "2 habitaciones",
+        "O lugar é aconchegante, equipe super atenciosa e a praia maravilhosa!!!":
+          "El lugar es acogedor, el equipo súper atento y la playa maravillosa!!!",
+        "A casa de Karyna é perfeita para dias de tranquilidade com a família ou amigos. A casa tem muitas opções de lazer e toda a estrutura. O campinho e a piscina são perfeitos para divertir crianças e adultos. O condomínio é tranquilo e possui outras opções de lazer.":
+          "La casa de Karyna es perfecta para días de tranquilidad con la familia o amigos. La casa tiene muchas opciones de ocio y toda la estructura. La canchita y la piscina son perfectas para divertir a niños y adultos. El condominio es tranquilo y cuenta con otras opciones de ocio.",
         "2 banheiros": "2 baños",
         "Cozinha completa": "Cocina completa",
+        "Área de Lazer": "Área de Ocio",
+        Experiências: "Experiencias",
+        "Nossa Praia": "Nuestra Playa",
+        "VER FOTOS": "VER FOTOS",
+        "2 quartos, 2 banheiros, sala de estar, cozinha completa e churrasqueira.":
+          "2 habitaciones, 2 baños, sala de estar, cocina completa y parrilla.",
+        "2 quartos, 2 banheiros, sala de estar e cozinha completa.":
+          "2 habitaciones, 2 baños, sala de estar y cocina completa.",
+        "Piscina adulto e infantil com cascata, redário, quiosques e jardim.":
+          "Piscina para adultos y niños con cascada, hamacas, quioscos y jardín.",
+        "4 quartos com ar-condicionado, camas de casal e de solteiro.":
+          "4 habitaciones con aire acondicionado, camas matrimoniales e individuales.",
+        "4 banheiros com box de vidro, chuveiro elétrico e bancadas em granito.":
+          "4 baños con mampara de vidrio, ducha eléctrica y encimeras de granito.",
+        "Fogo de chão, criação de coelhos e aves, salão de jogos, campo e parquinho.":
+          "Fogón, crianza de conejos y aves, salón de juegos, cancha y parque infantil.",
+        "A 400 m da praia paradisíaca da Barra de Santo Antônio e perto do Rio.":
+          "A 400 m de la playa paradisíaca de Barra de Santo Antônio y cerca del río.",
         "Casa Principal": "Casa Principal",
         Anexo: "Anexo",
         "Casa maravilhosa, ambientes internos e externos muito acolhedores e tranquilos. Todos os presentes ficaram querendo retornar outras vezes, Karyna está de parabéns por ter um ambiente tão agradável. Assim como o tratamento dela, carismática e prestativa em todos os momentos, o que facilitou cada vez mais a estadia. Estamos todos ansiosos para voltar!":
@@ -924,48 +970,86 @@ class Component extends DCLogic {
     });
     this.cats = [
       {
-        name: "Casa Principal",
-        cover: "lazer-n01.webp",
-        items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa"],
-        photos: [
-          im("lazer-n01.webp", "Piscina infantil com cascata"),
-          im("lazer-n09.webp", "Piscina adulto e infantil vista de cima"),
-          im("cozinha-n01.webp", "Cozinha", null, "int"),
-          im("cozinha-n02.webp", "Sala de estar", null, "int"),
-          im("cozinha-n03.webp", "Sala com TV", null, "int"),
-          im("quarto-n01.webp", "Cama de casal e de solteiro"),
-          im("quarto-n03.webp", "Duas camas de casal, com TV"),
-          im("quarto-n04.webp", "Cama de casal e duas de solteiro"),
-          im("quarto-n05.webp", "Duas camas de casal e uma de solteiro"),
-          im("banheiro-n01.webp", "Banheiro com barras de apoio"),
-          im("banheiro-n02.webp", "Banheiro com janela e box de vidro"),
-          im("banheiro-n03.webp", "Bancada em granito e box de vidro"),
-          im("banheiro-n05.webp", "Pia e box de vidro"),
-          im("lazer-n02.webp", "Redário", "82% center"),
-          im("lazer-n04.webp", "Fogo de chão"),
-          im("lazer-n05.webp", "Jardim e piscina à noite"),
-          im("lazer-n06.webp", "Lounge para leitura e descanso"),
-          im("lazer-n08.webp", "Rede no jardim"),
-        ],
-      },
-      {
         name: "Anexo",
         cover: "cozinha-n04.webp",
+        desc: "2 quartos, 2 banheiros, sala de estar, cozinha completa e churrasqueira.",
         items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa", "Churrasqueira"],
         photos: [
           im("cozinha-n04.webp", "Espaço gourmet com churrasqueira", null, "ext"),
           im("cozinha-n05.webp", "Pia e bancada do espaço gourmet", null, "ext"),
           im("cat-cozinha.webp", "Churrasqueira", null, "ext"),
           im("cozinha-n06.webp", "Sala na varanda", null, "ext"),
+          im("quarto-n04.webp", "Quarto do anexo"),
+          im("quarto-n05.webp", "Quarto amplo do anexo"),
+        ],
+      },
+      {
+        name: "Casa Principal",
+        cover: "hero-chacara-2.webp",
+        desc: "2 quartos, 2 banheiros, sala de estar e cozinha completa.",
+        items: ["2 quartos", "2 banheiros", "Sala de estar", "Cozinha completa"],
+        photos: [
+          im("hero-chacara-2.webp", "Fachada da Casa Principal e piscina"),
+          im("cozinha-n01.webp", "Cozinha completa", null, "int"),
+          im("cozinha-n02.webp", "Sala de estar", null, "int"),
+          im("cozinha-n03.webp", "Sala com TV", null, "int"),
+          im("lazer-n06.webp", "Lounge para leitura e descanso"),
+        ],
+      },
+      {
+        name: "Área de Lazer",
+        cover: "lazer-n01.webp",
+        desc: "Piscina adulto e infantil com cascata, redário, quiosques e jardim.",
+        items: [
+          "Piscina adulto e infantil privativa, com cascata",
+          "Redário e rede de descanso no jardim",
+          "Quiosques e amplo gramado",
+        ],
+        photos: [
+          im("lazer-n01.webp", "Piscina infantil com cascata"),
+          im("lazer-n09.webp", "Piscina adulto e infantil vista de cima"),
+          im("lazer-n02.webp", "Redário", "82% center"),
           im("lazer-n03.webp", "Quiosque no jardim", "center 88%"),
+          im("lazer-n05.webp", "Jardim e piscina à noite"),
           im("lazer-n07.webp", "Quiosques ao redor da piscina"),
-          im("esporte-m01.webp", "Campo de futebol"),
-          im("esporte-m02.webp", "Salão de jogos com sinuca e totó"),
-          im("esporte-m03.webp", "Parquinho"),
-          im("esporte-m04.webp", "Parquinho na sombra"),
-          im("esporte-m05.webp", "Slackline"),
-          im("esporte-m06.webp", "Jogos de tabuleiro e frescobol"),
-          im("esporte-m07.webp", "Sinuca no salão de jogos, à noite"),
+          im("lazer-n08.webp", "Rede no jardim"),
+        ],
+      },
+      {
+        name: "Quartos",
+        cover: "quarto-n03.webp",
+        desc: "4 quartos com ar-condicionado, camas de casal e de solteiro.",
+        items: ["4 quartos com ar-condicionado", "11 camas", "16 adultos, até 20 com crianças"],
+        photos: [
+          im("quarto-n01.webp", "Cama de casal e de solteiro"),
+          im("quarto-n03.webp", "Duas camas de casal, com TV"),
+          im("quarto-n04.webp", "Cama de casal e duas de solteiro"),
+          im("quarto-n05.webp", "Duas camas de casal e uma de solteiro"),
+        ],
+      },
+      {
+        name: "Banheiros",
+        cover: "banheiro-n02.webp",
+        desc: "4 banheiros com box de vidro, chuveiro elétrico e bancadas em granito.",
+        items: ["4 banheiros", "Box de vidro e chuveiro elétrico", "Bancadas em granito"],
+        photos: [
+          im("banheiro-n01.webp", "Banheiro com barras de apoio"),
+          im("banheiro-n02.webp", "Banheiro com janela e box de vidro"),
+          im("banheiro-n03.webp", "Bancada em granito e box de vidro"),
+          im("banheiro-n05.webp", "Pia e box de vidro"),
+        ],
+      },
+      {
+        name: "Experiências",
+        cover: "animais-n01.webp",
+        desc: "Fogo de chão, criação de coelhos e aves, salão de jogos, campo e parquinho.",
+        items: [
+          "Fogo de chão para noites inesquecíveis",
+          "Criação de coelhos e aves em viveiro coberto",
+          "Campo de futebol, salão de jogos, parquinho e slackline",
+        ],
+        photos: [
+          im("lazer-n04.webp", "Fogo de chão"),
           im("animais-n01.webp", "Viveiro com coelhos e patos"),
           im("animais-n02.webp", "Hora de alimentar os coelhos"),
           {
@@ -975,6 +1059,28 @@ class Component extends DCLogic {
             pos: "center",
             tag: "",
           },
+          im("esporte-m01.webp", "Campo de futebol"),
+          im("esporte-m02.webp", "Salão de jogos com sinuca e totó"),
+          im("esporte-m03.webp", "Parquinho"),
+          im("esporte-m04.webp", "Parquinho na sombra"),
+          im("esporte-m05.webp", "Slackline"),
+          im("esporte-m06.webp", "Jogos de tabuleiro e frescobol"),
+          im("esporte-m07.webp", "Sinuca no salão de jogos, à noite"),
+        ],
+      },
+      {
+        name: "Nossa Praia",
+        cover: "destaque-praia-hq.webp",
+        desc: "A 400 m da praia paradisíaca da Barra de Santo Antônio e perto do Rio.",
+        items: [
+          "A 400 m da praia da Barra de Santo Antônio",
+          "Praia preservada com coqueiros e mar tranquilo",
+          "Próxima ao Rio Santo Antônio",
+        ],
+        photos: [
+          im("destaque-praia-hq.webp", "Praia com piscinas naturais no litoral norte"),
+          im("guia-praia-barra-hq.webp", "Praia de Barra de Santo Antônio"),
+          im("guia-rio-2.webp", "Rio Santo Antônio"),
         ],
       },
     ];
@@ -1127,20 +1233,6 @@ class Component extends DCLogic {
       if (s !== this.state.scrolled) upd.scrolled = s;
       if (dom.lazer && !this.state.lazerIn && dom.lazer.getBoundingClientRect().top < window.innerHeight * 0.75)
         upd.lazerIn = true;
-      if (!this.state.wide && dom.accStage) {
-        if (this._accTapY !== undefined && Math.abs(window.scrollY - this._accTapY) > 30) {
-          this._accTapY = undefined;
-        }
-        if (this._accTapY === undefined) {
-          const rs = dom.accStage.getBoundingClientRect();
-          const vh = window.innerHeight || 700;
-          const stickyH = Math.min(680, Math.max(460, vh - 104));
-          const travel = Math.max(1, rs.height - stickyH);
-          const t = Math.min(1, Math.max(0, (76 - rs.top) / travel));
-          const idx = Math.min(this.cats.length - 1, Math.floor(t * this.cats.length));
-          if (idx !== this.state.catActive) upd.catActive = idx;
-        }
-      }
       if (Object.keys(upd).length) this.setState(upd);
     };
   }
@@ -2477,11 +2569,197 @@ class Component extends DCLogic {
     if (h) this.nsObs.observe(h, { childList: true, subtree: true });
     run();
   }
+  setupGalCarousel() {
+    if (typeof window === "undefined" || this.glcOn) return;
+    const sec = document.getElementById("lazer");
+    const wrap = sec && sec.querySelector(".glc-wrap");
+    const track = sec && sec.querySelector(".glc-track");
+    if (!sec || !wrap || !track) return;
+    this.glcOn = true;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let off = 0,
+      last = performance.now(),
+      drag = false,
+      sx = 0,
+      so = 0,
+      moved = 0,
+      vel = 0,
+      lx = 0,
+      lt = 0,
+      hover = false,
+      visible = true;
+    let cachedW = track.scrollWidth / 3;
+    let wrapW = wrap.clientWidth || window.innerWidth;
+    let cards = [...track.querySelectorAll(".glc-card")];
+    let bgs = cards.map((c) => c.querySelector(".glc-bg"));
+    let cardMetrics = cards.map((c) => ({ l: c.offsetLeft, hw: c.offsetWidth / 2 }));
+    const updateW = () => {
+      cachedW = track.scrollWidth / 3;
+      wrapW = wrap.clientWidth || window.innerWidth;
+      cards = [...track.querySelectorAll(".glc-card")];
+      bgs = cards.map((c) => c.querySelector(".glc-bg"));
+      cardMetrics = cards.map((c) => ({ l: c.offsetLeft, hw: c.offsetWidth / 2 }));
+    };
+    this.glcResize = updateW;
+    window.addEventListener("resize", updateW);
+    const wrapOff = () => {
+      if (cachedW > 0) {
+        while (off <= -cachedW) off += cachedW;
+        while (off > 0) off -= cachedW;
+      }
+    };
+    const updateParallax = () => {
+      const vc = wrapW * 0.5;
+      const span = Math.max(240, wrapW * 0.72);
+      for (let i = 0; i < bgs.length; i++) {
+        const bg = bgs[i];
+        if (!bg) continue;
+        const m = cardMetrics[i];
+        const cx = m.l + off + m.hw;
+        if (cx < -m.hw * 3 || cx > wrapW + m.hw * 3) continue;
+        const norm = Math.max(-1, Math.min(1, (cx - vc) / span));
+        bg.style.transform = "translate3d(" + (-norm * 14).toFixed(2) + "%,0,0) scale(1.28)";
+      }
+    };
+    const tick = (t) => {
+      if (!visible && !drag) {
+        this.glcRaf = 0;
+        return;
+      }
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      if (!drag) {
+        if (!cachedW) updateW();
+        const speed = reduce || hover || this.state.catOpen ? 0 : -42;
+        if (Math.abs(vel) > 5) {
+          off += vel * dt;
+          vel *= Math.pow(0.05, dt);
+        } else {
+          vel = 0;
+        }
+        off += speed * dt;
+      }
+      wrapOff();
+      track.style.transform = "translate3d(" + off.toFixed(2) + "px,0,0)";
+      if (!reduce) updateParallax();
+      this.glcRaf = requestAnimationFrame(tick);
+    };
+    const startRaf = () => {
+      if (!this.glcRaf) {
+        last = performance.now();
+        this.glcRaf = requestAnimationFrame(tick);
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      this.glcVisObs = new IntersectionObserver(
+        (es) => {
+          visible = es[0].isIntersecting;
+          if (visible) {
+            updateW();
+            startRaf();
+          }
+        },
+        { rootMargin: "200px 0px" },
+      );
+      this.glcVisObs.observe(sec);
+    }
+    wrap.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") hover = true;
+    });
+    wrap.addEventListener("pointerleave", () => {
+      hover = false;
+    });
+    wrap.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = true;
+      moved = 0;
+      sx = lx = e.clientX;
+      so = off;
+      lt = performance.now();
+      vel = 0;
+      startRaf();
+    });
+    this.glcMove = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - sx;
+      moved = Math.max(moved, Math.abs(dx));
+      if (moved > 6) wrap.classList.add("glc-dragging");
+      off = so + dx;
+      const now = performance.now();
+      const d = now - lt;
+      if (d > 0) vel = 0.78 * (((e.clientX - lx) / d) * 1000) + 0.22 * vel;
+      lx = e.clientX;
+      lt = now;
+    };
+    this.glcUp = () => {
+      if (!drag) return;
+      drag = false;
+      wrap.classList.remove("glc-dragging");
+      if (performance.now() - lt > 90) vel = 0;
+    };
+    window.addEventListener("pointermove", this.glcMove);
+    window.addEventListener("pointerup", this.glcUp);
+    window.addEventListener("pointercancel", this.glcUp);
+    wrap.addEventListener(
+      "click",
+      (e) => {
+        if (moved > 6) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
+    startRaf();
+  }
+  setupMap() {
+    if (typeof window === "undefined" || this._map) return;
+    const el = document.getElementById("vb-gmap");
+    if (!el) return;
+    const pos = [-9.420595, -35.5119049];
+    const map = L.map(el, {
+      center: pos,
+      zoom: 16,
+      scrollWheelZoom: false,
+      attributionControl: false,
+    });
+    L.tileLayer("https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+      maxZoom: 20,
+      subdomains: ["mt0", "mt1", "mt2", "mt3"],
+    }).addTo(map);
+    const icon = L.divIcon({
+      className: "vb-map-pin",
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
+      html: `<div style="position:relative;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#7a2a21;color:#fbf3ea;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(43,29,23,.32);margin-bottom:6px;white-space:nowrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 20V11" stroke="#e3b48f" stroke-width="2" stroke-linecap="round"/><path d="M12 3C7.5 8 7.5 13 12 13C16.5 13 16.5 8 12 3Z" fill="#e3b48f"/></svg>
+          <span style="font-family:'IM Fell English',serif;font-size:17px;line-height:1">Villa Bosque</span>
+        </div>
+        <svg width="36" height="44" viewBox="0 0 36 44" style="display:block;filter:drop-shadow(0 6px 10px rgba(43,29,23,.35))">
+          <ellipse cx="18" cy="40" rx="10" ry="3.5" fill="#7a2a21" opacity=".28">
+            <animate attributeName="rx" values="6;14;6" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".4;0;.4" dur="2.2s" repeatCount="indefinite"/>
+          </ellipse>
+          <path d="M18 39 C11 29 4 23 4 15 a14 14 0 0 1 28 0 C32 23 25 29 18 39z" fill="#7a2a21" stroke="#fbf3ea" stroke-width="2"/>
+          <path d="M18 22 V15" stroke="#e3b48f" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M18 7 C13 11.5 13 16 18 16 C23 16 23 11.5 18 7z" fill="#e3b48f"/>
+        </svg>
+      </div>`,
+    });
+    const marker = L.marker(pos, { icon }).addTo(map);
+    marker.on("click", () => {
+      map.setView(pos, Math.max(map.getZoom(), 17), { animate: true });
+    });
+    this._map = map;
+  }
   componentDidMount() {
     setTimeout(() => this.setupReveal(), 60);
     setTimeout(() => this.setupNavSpy(), 130);
     this.setupSmooth();
     setTimeout(() => this.setupKids(), 70);
+    setTimeout(() => this.setupGalCarousel(), 80);
+    setTimeout(() => this.setupMap(), 90);
     this.setupI18n();
     setTimeout(() => this.applyLang(), 80);
     window.addEventListener("keydown", this.onKey);
@@ -2519,6 +2797,18 @@ class Component extends DCLogic {
     if (this.kdKey) document.removeEventListener("keydown", this.kdKey);
     if (this.kdObs) this.kdObs.disconnect();
     clearTimeout(this.kdT);
+    if (this.glcResize) window.removeEventListener("resize", this.glcResize);
+    if (this.glcMove) window.removeEventListener("pointermove", this.glcMove);
+    if (this.glcUp) {
+      window.removeEventListener("pointerup", this.glcUp);
+      window.removeEventListener("pointercancel", this.glcUp);
+    }
+    if (this.glcVisObs) this.glcVisObs.disconnect();
+    if (this.glcRaf) cancelAnimationFrame(this.glcRaf);
+    if (this._map) {
+      this._map.remove();
+      this._map = null;
+    }
     if (this.rvObs) this.rvObs.disconnect();
     if (this.i18nObs) this.i18nObs.disconnect();
     window.removeEventListener("keydown", this.onKey);
@@ -2540,8 +2830,6 @@ class Component extends DCLogic {
     if (typeof window === "undefined" || !("IntersectionObserver" in window) || this.rvObs) return;
     const skip = ["topo", "sobre", "galeria", "criancas"];
     const roots = [...document.querySelectorAll("section")].filter((x) => !skip.includes(x.id));
-    const ft = document.querySelector("footer");
-    if (ft) roots.push(ft);
     const obs = new IntersectionObserver(
       (es) => {
         es.forEach((e) => {
@@ -2980,12 +3268,12 @@ class Component extends DCLogic {
           who: "Cecília",
         },
         {
-          q: "A experiência da estadia foi extremamente satisfatória, vivemos dias felizes e de descanso na casa. O espaço é exatamente igual às fotos, muito limpo, organizado e com diversas opções de lazer para tirar as crianças das telas. A piscina é outro ponto forte, sempre com uma temperatura agradável e durante a noite a água fica ainda mais quentinha, parecendo ser aquecida. A anfitriã, Karyna, estava sempre em prontidão para qualquer necessidade que surgisse. Do mesmo modo, o zelador, Antônio, e a cozinheira, Maria, foram cordiais e muito solícitos. O condomínio é tranquilo e arborizado, próximo à praia, entretanto o trecho não nos agradou muito, pois apesar de ser um lugar bonito, por ser próximo ao rio, a água estava um pouco turva e com vegetações, o que não tornou o banho tão convidativo. Entretanto, isso não foi um grande empecilho, pois a casa fica bem próxima a duas outras praias (cerca de 4 km). Enfim, a experiência foi excelente e queremos voltar outras vezes.",
-          who: "Carmem",
+          q: "O lugar é aconchegante, equipe super atenciosa e a praia maravilhosa!!!",
+          who: "Aline",
         },
         {
-          q: "Minha experiência com a família foi ótima, recomendo o lugar e voltarei um dia. A casa fica em um ponto estratégico para quem quer explorar a região, pois em cerca de 2 horas de carro você consegue chegar nas melhores praias da região Norte de Maceió. A casa tem uma piscina infantil bem grande, os animais, o playground, então é bem pensada para quem vai em família. O condomínio é super tranquilo e não ouvimos barulhos externos. O caseiro e a responsável pela limpeza foram muito proativos, deram dicas da casa e dos arredores. No geral, a casa fez da experiência algo muito agradável.",
-          who: "Rodolfo",
+          q: "A casa de Karyna é perfeita para dias de tranquilidade com a família ou amigos. A casa tem muitas opções de lazer e toda a estrutura. O campinho e a piscina são perfeitos para divertir crianças e adultos. O condomínio é tranquilo e possui outras opções de lazer.",
+          who: "Marcio",
         },
       ].map((r, i) => {
         const open = this.state.reviewOpen === i;
@@ -3017,36 +3305,15 @@ class Component extends DCLogic {
         const n = g % 2 ? "A" : "B";
         return { move: `ctaMove${n} 2.6s ease-in-out forwards`, squash: `ctaSq${n} 2.6s linear forwards` };
       })(),
-      cats: this.cats.map((c, i) => {
-        const act = this.state.catActive === i,
-          on = this.state.lazerIn;
-        return {
-          name: c.name,
-          count: c.photos.length,
-          flex: act ? (wide ? 1.55 : 1.85) : 1,
-          bg: c.cover
-            ? `url('/assets/${c.cover}') center / cover no-repeat`
-            : "repeating-linear-gradient(135deg,#8c3a30 0 12px,#85342a 12px 24px)",
-          filter: act ? "brightness(1)" : "brightness(.76)",
-          scale: act ? "1" : "1.05",
-          labelO: act ? 1 : 0.8,
-          labelY: act ? "0" : "4px",
-          o: on ? 1 : 0,
-          tf: on ? "none" : "translateY(60px)",
-          delay: (i * 0.14).toFixed(2) + "s",
-          hover: () => {
-            if (wide && this.state.catActive !== i) this.setState({ catActive: i });
-          },
-          open: () => {
-            if (this.state.catActive !== i) {
-              this._accTapY = typeof window !== "undefined" ? window.scrollY : undefined;
-              this.setState({ catActive: i });
-              return;
-            }
-            this.openCat(i);
-          },
-        };
-      }),
+      cats: this.cats.map((c, i) => ({
+        name: c.name,
+        desc: c.desc || "",
+        count: c.photos.length,
+        bg: c.cover
+          ? `url('/assets/${c.cover}') center / cover no-repeat`
+          : "repeating-linear-gradient(135deg,#8c3a30 0 12px,#85342a 12px 24px)",
+        open: () => this.openCat(i),
+      })),
       catOpen: this.state.catOpen,
       catZoom: this.state.catZoom,
       catZoom2x: this.state.catZoom2x,
@@ -4449,13 +4716,13 @@ export function template(v) {
             </button>
           </div>
         </section>
-        <section id={"lazer"} style={__css("background:#7a2a21;color:#f3ece2;scroll-margin-top:70px")}>
+        <section id={"lazer"} style={__css("background:#7a2a21;color:#f3ece2;scroll-margin-top:70px;overflow:hidden")}>
           <div
             style={__css(
-              "max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,160px) 24px;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)",
+              "max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) 24px 0;display:flex;flex-direction:column;gap:24px",
             )}
           >
-            <div style={__css("display:flex;flex-direction:column;gap:24px;max-width:720px")}>
+            <div style={__css("display:flex;flex-direction:column;gap:20px;max-width:720px")}>
               <span
                 style={__css(
                   "font:700 13px 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:#e3b48f",
@@ -4471,65 +4738,67 @@ export function template(v) {
                 {"Conheça cada canto da chácara."}
               </h2>
             </div>
-            <div className={"vb-acc-stage"}>
-              <div className={"vb-acc"} style={__css(`display:flex;flex-direction:${v.accDir ?? ""};gap:10px;height:${v.accH ?? ""}`)}>
-              {(Array.isArray(v.cats) ? v.cats : []).map((c, $index) => (
-                <React.Fragment key={$index}>
-                  <button
-                    type={"button"}
-                    aria-label={`Ver fotos: ${c.name ?? ""}`}
-                    onClick={c.open}
-                    onMouseEnter={c.hover}
-                    onFocus={c.hover}
-                    className={"lz-anim"}
-                    style={__css(
-                      `position:relative;flex:${c.flex ?? ""} 1 0;min-width:0;min-height:0;border:0;padding:0;margin:0;cursor:pointer;overflow:hidden;background:#5e2a22;text-align:left;opacity:${c.o ?? ""};transform:${c.tf ?? ""};transition:flex .9s cubic-bezier(.16,1,.3,1),opacity 1s ease-out ${c.delay ?? ""},transform 1.2s cubic-bezier(.16,1,.3,1) ${c.delay ?? ""}`,
-                    )}
-                  >
-                    <span
-                      style={__css(
-                        `position:absolute;inset:0;background:${c.bg ?? ""};background-size:cover;background-position:center;filter:${c.filter ?? ""};transform:scale(${c.scale ?? ""});transition:filter .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1)`,
-                      )}
-                    />
-                    <span
-                      style={__css(
-                        "position:absolute;inset:0;background:linear-gradient(to top,rgba(30,12,8,.78),rgba(30,12,8,0) 50%)",
-                      )}
-                    />
-                    <span
-                      className={"vb-acc-label"}
-                      style={__css(
-                        `position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;color:#fbf3ea;opacity:${c.labelO ?? ""};transform:translateY(${c.labelY ?? ""});transition:opacity .5s ease .2s,transform .7s cubic-bezier(.16,1,.3,1) .15s;white-space:nowrap`,
-                      )}
+          </div>
+          <div className={"glc-wrap"}>
+            <div className={"glc-track"}>
+              {[0, 1, 2].map((dup) => (
+                <React.Fragment key={dup}>
+                  {(Array.isArray(v.cats) ? v.cats : []).map((c, $index) => (
+                    <button
+                      key={`${dup}-${$index}`}
+                      type={"button"}
+                      aria-hidden={dup > 0 ? "true" : undefined}
+                      tabIndex={dup > 0 ? -1 : undefined}
+                      aria-label={`Ver fotos: ${c.name ?? ""}`}
+                      onClick={c.open}
+                      className={"glc-card"}
                     >
-                      <span
-                        style={__css(
-                          "display:flex;align-items:center;gap:12px;font-family:'IM Fell English',serif;font-size:clamp(22px,2.2vw,30px)",
-                        )}
-                      >
-                        <span style={__css("width:2px;height:.9em;background:#e3b48f;flex:none")} />
-                        {__t(c.name)}
+                      <span className={"glc-bg-wrap"}>
+                        <span className={"glc-bg"} style={__css(`background:${c.bg ?? ""}`)} />
                       </span>
-                      <span
-                        style={__css(
-                          "font:700 12px 'Courier Prime',monospace;letter-spacing:.16em;text-transform:uppercase;color:#e3b48f;padding-left:14px",
-                        )}
-                      >
-                        {__t(c.count)}
-                        {" fotos · ver galeria"}
+                      <span className={"glc-scrim"} aria-hidden={"true"} />
+                      <span className={"glc-info"}>
+                        <span className={"glc-title"}>{__t(c.name)}</span>
+                        <span className={"glc-desc"}>
+                          <span style={__css("color:#e3b48f;margin-right:4px")}>{"•"}</span>
+                          {__t(c.count)}
+                          {" fotos · "}
+                          {__t(c.desc)}
+                        </span>
+                        <span className={"glc-cta"}>
+                          <svg
+                            aria-hidden={"true"}
+                            width={"13"}
+                            height={"13"}
+                            viewBox={"0 0 24 24"}
+                            fill={"none"}
+                            stroke={"currentColor"}
+                            strokeWidth={"2"}
+                            strokeLinecap={"round"}
+                            strokeLinejoin={"round"}
+                          >
+                            <path d={"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"} />
+                          </svg>
+                          {"VER FOTOS"}
+                        </span>
                       </span>
-                    </span>
-                  </button>
+                    </button>
+                  ))}
                 </React.Fragment>
               ))}
-              </div>
             </div>
+          </div>
+          <div
+            style={__css(
+              "max-width:1240px;margin:0 auto;padding:0 24px clamp(72px,9vw,120px);display:flex;justify-content:center",
+            )}
+          >
             <button
               type={"button"}
               className={"vb-all-btn"}
               onClick={v.openAll}
               style={__css(
-                "align-self:center;margin-top:clamp(8px,1.5vw,20px);display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-bottom:1px solid rgba(251,243,234,.55);padding:0 2px 12px;cursor:pointer;color:#fbf3ea;font:500 15px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase",
+                "display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-bottom:1px solid rgba(251,243,234,.55);padding:0 2px 12px;cursor:pointer;color:#fbf3ea;font:500 15px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase",
               )}
             >
               <svg
@@ -4828,9 +5097,9 @@ export function template(v) {
             <div
               role={"img"}
               data-gal-bg={"1"}
-              aria-label={"Praia com piscinas naturais no litoral norte de Alagoas"}
+              aria-label={"Vista aérea da Barra de Santo Antônio e do encontro do mar com o rio"}
               style={__css(
-                `position:absolute;inset:0;z-index:4;background:#2b4a52 url('/assets/destaque-praia-hq.webp') center/cover no-repeat;transform:${v.gf.tf ?? ""};transform-origin:center;will-change:transform`,
+                `position:absolute;inset:0;z-index:4;background:#2b4a52 url('/assets/destaque-praia-aerea.jpg') center/cover no-repeat;transform:${v.gf.tf ?? ""};transform-origin:center;will-change:transform`,
               )}
             />
             <div
@@ -5940,203 +6209,10 @@ export function template(v) {
             <div
               className={"vb-map-box"}
               style={__css(
-                "position:relative;aspect-ratio:2/1;min-height:300px;border:1px solid rgba(122,42,33,.14);overflow:hidden;background:#efe5d6",
+                "position:relative;aspect-ratio:2/1;min-height:360px;border:1px solid rgba(122,42,33,.14);overflow:hidden;background:#efe5d6",
               )}
             >
-              <svg
-                role={"img"}
-                aria-label={
-                  "Mapa ilustrativo do Condomínio Bosque Rio Mar, perto da Praia da Barra de Santo Antônio e do encontro do mar com o Rio Santo Antônio"
-                }
-                viewBox={"0 0 1500 1072"}
-                preserveAspectRatio={"xMidYMax slice"}
-                style={__css("display:block;width:100%;height:100%")}
-              >
-                <rect width={"1500"} height={"1072"} fill={"#e7e2cf"} />
-                <rect width={"1500"} height={"1072"} fill={"#4d5a3c"} opacity={".10"} />
-                <path
-                  d={
-                    "M704 0 L744 80 L760 180 L768 340 L800 450 L860 490 L940 500 L1040 564 L1150 600 L1184 644 L1120 700 L1020 770 L910 876 L810 990 L744 1072 L1498 1072 L1498 0z"
-                  }
-                  fill={"#c0643f"}
-                  opacity={".2"}
-                />
-                <path
-                  d={
-                    "M704 0 L744 80 L760 180 L768 340 L800 450 L860 490 L940 500 L1040 564 L1150 600 L1184 644 L1120 700 L1020 770 L910 876 L810 990 L744 1072"
-                  }
-                  fill={"none"}
-                  stroke={"#e3b48f"}
-                  strokeWidth={"10"}
-                  strokeLinejoin={"round"}
-                />
-                <path
-                  d={"M890 0 L1310 0 L1280 80 L1230 180 L1170 270 L1090 350 L1030 390 L960 350 L910 280 L880 160z"}
-                  fill={"#e7e2cf"}
-                />
-                <path
-                  d={"M890 0 L1310 0 L1280 80 L1230 180 L1170 270 L1090 350 L1030 390 L960 350 L910 280 L880 160z"}
-                  fill={"#4d5a3c"}
-                  opacity={".10"}
-                />
-                <path
-                  d={"M1290 0 L1250 120 L1200 220"}
-                  fill={"none"}
-                  stroke={"#f3ece2"}
-                  strokeWidth={"10"}
-                  strokeLinecap={"round"}
-                />
-                <path d={"M940 0 L1220 0 L1190 100 L1120 200 L1040 200 L960 120z"} fill={"#f6f1e8"} />
-                <path d={"M950 20 L1200 0"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M950 56 L1200 36"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M950 92 L1200 72"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M950 128 L1200 108"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M950 164 L1200 144"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M960 0 L980 200"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M1004 0 L1024 200"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M1048 0 L1068 200"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M1092 0 L1112 200"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M1136 0 L1156 200"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path d={"M1180 0 L1200 200"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                <path
-                  d={
-                    "M90 570 L200 480 L320 400 L460 280 L580 136 L660 116 L730 190 L770 350 L810 464 L910 536 L924 600 L880 770 L770 880 L600 876 L440 810 L300 700 L160 636z"
-                  }
-                  fill={"#f6f1e8"}
-                />
-                <clipPath id={"blobClip"}>
-                  <path
-                    d={
-                      "M90 570 L200 480 L320 400 L460 280 L580 136 L660 116 L730 190 L770 350 L810 464 L910 536 L924 600 L880 770 L770 880 L600 876 L440 810 L300 700 L160 636z"
-                    }
-                  />
-                </clipPath>
-                <g clipPath={"url(#blobClip)"}>
-                  <path d={"M500 460 L910 454"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 512 L910 506"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 564 L910 558"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 616 L910 610"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 668 L910 662"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 720 L910 714"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 772 L910 766"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M500 824 L910 818"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M540 470 L534 840"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M620 470 L614 840"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M700 470 L694 840"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M780 470 L774 840"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M860 470 L854 840"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M600 220 L744 216"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M600 264 L744 260"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M600 308 L744 304"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M600 352 L744 348"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                  <path d={"M600 396 L744 392"} stroke={"#fbf8f2"} strokeWidth={"5"} />
-                </g>
-                <path
-                  d={"M0 640 C120 600 240 610 330 600"}
-                  fill={"none"}
-                  stroke={"#fbf8f2"}
-                  strokeWidth={"8"}
-                  strokeLinecap={"round"}
-                />
-                <path
-                  d={"M0 900 C200 880 420 870 830 860"}
-                  fill={"none"}
-                  stroke={"#fbf8f2"}
-                  strokeWidth={"8"}
-                  strokeLinecap={"round"}
-                />
-                <path
-                  d={"M120 0 C160 120 150 260 60 380"}
-                  fill={"none"}
-                  stroke={"#fbf8f2"}
-                  strokeWidth={"8"}
-                  strokeLinecap={"round"}
-                />
-                <path
-                  d={"M110 1080 C220 860 300 720 370 640 C430 580 520 520 600 430 C680 330 740 160 760 0"}
-                  fill={"none"}
-                  stroke={"#e6d8c5"}
-                  strokeWidth={"22"}
-                  strokeLinecap={"round"}
-                />
-                <path
-                  d={"M110 1080 C220 860 300 720 370 640 C430 580 520 520 600 430 C680 330 740 160 760 0"}
-                  fill={"none"}
-                  stroke={"#fbf6ef"}
-                  strokeWidth={"14"}
-                  strokeLinecap={"round"}
-                />
-                <g>
-                  <circle cx={"1092"} cy={"540"} r={"15"} fill={"#7a2a21"} />
-                  <circle cx={"1092"} cy={"540"} r={"5.5"} fill={"none"} stroke={"#fbf3ea"} strokeWidth={"2.2"} />
-                </g>
-                <text
-                  x={"1124"}
-                  y={"532"}
-                  style={__css("font-family:Montserrat,sans-serif;font-size:27px;fill:#7a2a21;font-weight:500")}
-                >
-                  {"Encontro do mar com"}
-                </text>
-                <text
-                  x={"1124"}
-                  y={"566"}
-                  style={__css("font-family:Montserrat,sans-serif;font-size:27px;fill:#7a2a21;font-weight:500")}
-                >
-                  {"o Rio Santo Antônio"}
-                </text>
-                <g>
-                  <circle cx={"800"} cy={"990"} r={"15"} fill={"#7a2a21"} />
-                  <circle cx={"800"} cy={"990"} r={"5.5"} fill={"none"} stroke={"#fbf3ea"} strokeWidth={"2.2"} />
-                </g>
-                <text
-                  x={"770"}
-                  y={"980"}
-                  textAnchor={"end"}
-                  style={__css("font-family:Montserrat,sans-serif;font-size:27px;fill:#7a2a21;font-weight:500")}
-                >
-                  {"Praia da Barra de"}
-                </text>
-                <text
-                  x={"770"}
-                  y={"1014"}
-                  textAnchor={"end"}
-                  style={__css("font-family:Montserrat,sans-serif;font-size:27px;fill:#7a2a21;font-weight:500")}
-                >
-                  {"Santo Antônio"}
-                </text>
-                <text
-                  x={"1130"}
-                  y={"820"}
-                  style={__css(
-                    "font-family:Courier Prime,monospace;font-size:24px;fill:#7a2a21;opacity:.6;letter-spacing:2px",
-                  )}
-                >
-                  {"Rio Santo Antônio"}
-                </text>
-                <g>
-                  <ellipse cx={"452"} cy={"594"} rx={"26"} ry={"9"} fill={"#7a2a21"} opacity={".18"}>
-                    <animate attributeName={"rx"} values={"16;36;16"} dur={"2.4s"} repeatCount={"indefinite"} />
-                    <animate attributeName={"opacity"} values={".35;0;.35"} dur={"2.4s"} repeatCount={"indefinite"} />
-                  </ellipse>
-                  <path
-                    d={"M452 590 C436 566 416 550 416 526 a36 36 0 0 1 72 0 C488 550 468 566 452 590z"}
-                    fill={"#7a2a21"}
-                  />
-                  <g transform={"translate(452 530)"}>
-                    <path d={"M0 16 V2"} stroke={"#e3b48f"} strokeWidth={"3.2"} strokeLinecap={"round"} />
-                    <path d={"M0 -20 C-14 -10 -14 2 0 2 C14 2 14 -10 0 -20z"} fill={"#e3b48f"} />
-                  </g>
-                  <rect x={"162"} y={"498"} width={"236"} height={"52"} rx={"26"} fill={"#7a2a21"} />
-                  <text
-                    x={"280"}
-                    y={"532"}
-                    textAnchor={"middle"}
-                    style={__css("font-family:IM Fell English,serif;font-size:27px;fill:#fbf3ea")}
-                  >
-                    {"Villa Bosque"}
-                  </text>
-                </g>
-              </svg>
+              <div id={"vb-gmap"} style={__css("width:100%;height:100%;z-index:1")} />
               <a
                 className={"vb-map-btn"}
                 href={
@@ -6144,7 +6220,7 @@ export function template(v) {
                 }
                 target={"_blank"}
                 style={__css(
-                  "position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;background:#fbf6ef;border:1px solid rgba(122,42,33,.2);color:#7a2a21;font:500 12px 'Montserrat',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;text-decoration:none",
+                  "position:absolute;right:16px;bottom:16px;z-index:450;display:inline-flex;align-items:center;gap:8px;background:#fbf6ef;border:1px solid rgba(122,42,33,.2);color:#7a2a21;font:500 12px 'Montserrat',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;text-decoration:none",
                 )}
               >
                 {"Ver no mapa "}
@@ -6313,19 +6389,23 @@ export function template(v) {
             </div>
             <div className={"vb-ig-grid"} style={__css("flex:1.4 1 420px;display:flex;flex-wrap:wrap;gap:18px")}>
               <a
-                href={"https://www.instagram.com/p/Da-1N3GBku9/"}
+                href={"https://www.instagram.com/reels/C6eKGIBL545/"}
                 target={"_blank"}
                 rel={"noopener"}
-                aria-label={"Abrir post da piscina no Instagram"}
+                aria-label={"Abrir reel da Villa Bosque no Instagram"}
                 style={__css(
                   "flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:12px;color:#fbf3ea;text-decoration:none",
                 )}
               >
-                <div
-                  style={__css(
-                    "position:relative;aspect-ratio:4/5;background:#e3d7c6 url('/assets/ig-post-1-hq.webp') center/cover no-repeat",
-                  )}
-                >
+                <div style={__css("position:relative;aspect-ratio:4/5;background:#2b1d17;overflow:hidden")}>
+                  <video
+                    src={"/assets/ig-reel-1.mp4"}
+                    autoPlay={true}
+                    muted={true}
+                    loop={true}
+                    playsInline={true}
+                    style={__css("position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block")}
+                  />
                   <span
                     style={__css(
                       "position:absolute;right:12px;top:12px;color:#fbf3ea;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))",
@@ -6369,17 +6449,17 @@ export function template(v) {
                 </span>
               </a>
               <a
-                href={"https://www.instagram.com/p/DcvzhTmFlXU/?img_index=1"}
+                href={"https://www.instagram.com/p/Da-1N3GBku9/"}
                 target={"_blank"}
                 rel={"noopener"}
-                aria-label={"Abrir post do fogo de chão no Instagram"}
+                aria-label={"Abrir post da piscina no Instagram"}
                 style={__css(
                   "flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:12px;color:#fbf3ea;text-decoration:none",
                 )}
               >
                 <div
                   style={__css(
-                    "position:relative;aspect-ratio:4/5;background:#e3d7c6 url('/assets/ig-post-2-hq.webp') center/cover no-repeat",
+                    "position:relative;aspect-ratio:4/5;background:#e3d7c6 url('/assets/ig-post-1-hq.webp') center/cover no-repeat",
                   )}
                 >
                   <span
